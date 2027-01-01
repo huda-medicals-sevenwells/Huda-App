@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { Info } from 'lucide-react';
 import type { HubTab } from '../lib/routes';
 
 interface HubDropdownMenuProps {
@@ -6,18 +7,19 @@ interface HubDropdownMenuProps {
   activeHub: HubTab;
   onClose: () => void;
   onSelectHub: (hub: HubTab) => void;
+  onOpenSectionInfo?: (hub: Exclude<HubTab, 'partner'>) => void;
 }
 
 const HUB_ITEMS: { id: HubTab; label: string; activeClass: string; hoverClass: string }[] = [
   {
     id: 'medical',
-    label: 'Medical',
+    label: 'Pharmacy',
     activeClass: 'bg-[#0F8B8D]/12 text-[#0B6F71] font-bold',
     hoverClass: 'hover:bg-[#E3F3F1] text-[#0B2323]',
   },
   {
     id: 'lab',
-    label: 'Lab Test',
+    label: 'Lab Tests',
     activeClass: 'bg-[#2563eb]/12 text-[#1d4ed8] font-bold',
     hoverClass: 'hover:bg-blue-50 text-[#0B2323]',
   },
@@ -35,19 +37,19 @@ const HUB_ITEMS: { id: HubTab; label: string; activeClass: string; hoverClass: s
   },
   {
     id: 'parcel',
-    label: 'Parcel',
+    label: 'Courier',
     activeClass: 'bg-[#7c3aed]/12 text-[#6d28d9] font-bold',
     hoverClass: 'hover:bg-violet-50 text-[#0B2323]',
   },
   {
     id: 'cab',
-    label: 'Cab & Auto',
+    label: 'Rides',
     activeClass: 'bg-[#059669]/12 text-[#047857] font-bold',
     hoverClass: 'hover:bg-emerald-50 text-[#0B2323]',
   },
   {
     id: 'print',
-    label: 'Print Desk',
+    label: 'Printing',
     activeClass: 'bg-[#ca8a04]/15 text-[#926103] font-bold',
     hoverClass: 'hover:bg-amber-50 text-[#0B2323]',
   },
@@ -58,6 +60,7 @@ export function HubDropdownMenu({
   activeHub,
   onClose,
   onSelectHub,
+  onOpenSectionInfo,
 }: HubDropdownMenuProps) {
   useEffect(() => {
     if (!open) return;
@@ -105,6 +108,23 @@ export function HubDropdownMenu({
             </button>
           );
         })}
+
+        {onOpenSectionInfo && activeHub !== 'partner' && (
+          <div className="mt-1 pt-1 border-t border-neutral-100">
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => {
+                onClose();
+                onOpenSectionInfo(activeHub);
+              }}
+              className="w-full px-3 py-2 rounded-lg text-xs font-semibold text-[#0B5B5D] hover:bg-[#E3F3F1] flex items-center gap-2 whitespace-nowrap transition-colors cursor-pointer"
+            >
+              <Info className="w-3.5 h-3.5 shrink-0" />
+              <span>About {HUB_ITEMS.find((h) => h.id === activeHub)?.label || 'section'}</span>
+            </button>
+          </div>
+        )}
       </div>
     </>
   );

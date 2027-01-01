@@ -42,8 +42,8 @@ interface SectionMeta {
 
 const SECTION_META: Record<InfoSectionTab, SectionMeta> = {
   medical: {
-    title: 'Huda Medicals',
-    subtitle: 'Pharmacy, FMCG, surgical supplies & tele-counseling',
+    title: 'Huda Pharmacy',
+    subtitle: 'Huda Medicals · Medicines, FMCG & tele-counseling',
     headerBg: 'bg-[#0B5B5D]',
     badgeText: 'text-[#5eead4]',
     complianceTab: 'rx',
@@ -51,7 +51,7 @@ const SECTION_META: Record<InfoSectionTab, SectionMeta> = {
     icon: HeartPulse,
   },
   lab: {
-    title: 'Lab Test',
+    title: 'Lab Tests',
     subtitle: 'Local diagnostic labs, home sample pickup & reports',
     headerBg: 'bg-[#1e3a8a]',
     badgeText: 'text-[#93c5fd]',
@@ -78,7 +78,7 @@ const SECTION_META: Record<InfoSectionTab, SectionMeta> = {
     icon: UtensilsCrossed,
   },
   parcel: {
-    title: 'Parcel',
+    title: 'Courier',
     subtitle: 'Local pickup & drop delivery across nearby areas',
     headerBg: 'bg-[#5b21b6]',
     badgeText: 'text-[#c4b5fd]',
@@ -87,7 +87,7 @@ const SECTION_META: Record<InfoSectionTab, SectionMeta> = {
     icon: Package,
   },
   cab: {
-    title: 'Cab & Auto',
+    title: 'Rides',
     subtitle: 'Local autos, cabs & airport transfers',
     headerBg: 'bg-[#065f46]',
     badgeText: 'text-[#6ee7b7]',
@@ -96,7 +96,7 @@ const SECTION_META: Record<InfoSectionTab, SectionMeta> = {
     icon: Car,
   },
   print: {
-    title: 'Print Desk',
+    title: 'Printing',
     subtitle: 'Self-service document printing at Seven Wells',
     headerBg: 'bg-[#111111]',
     badgeText: 'text-[#facc15]',
@@ -308,7 +308,7 @@ export function SectionInfoModal({
           {openHub === 'lab' && (
             <>
               <section className="space-y-1.5">
-                <h3 className="font-bold text-neutral-900">How Lab Test works</h3>
+                <h3 className="font-bold text-neutral-900">How Lab Tests work</h3>
                 <p>
                   Connect directly with independent partner diagnostic labs serving Seven Wells and
                   nearby areas for walk-in tests or home sample collection.
@@ -333,7 +333,7 @@ export function SectionInfoModal({
                   <b className="block text-neutral-900">Reports &amp; counter print</b>
                   <span>
                     Receive digital PDF reports directly from the lab. You can print reports anytime
-                    at the Huda Print Desk.
+                    at Huda Printing.
                   </span>
                 </div>
               </section>
@@ -419,7 +419,7 @@ export function SectionInfoModal({
           {openHub === 'parcel' && (
             <>
               <section className="space-y-1.5">
-                <h3 className="font-bold text-neutral-900">How Parcel works</h3>
+                <h3 className="font-bold text-neutral-900">How Courier works</h3>
                 <p>
                   Connect with independent local riders and goods carriers (two-wheeler, auto, or
                   mini truck) for point-to-point pickup and drop across Seven Wells and Chennai.
@@ -453,7 +453,7 @@ export function SectionInfoModal({
           {openHub === 'cab' && (
             <>
               <section className="space-y-1.5">
-                <h3 className="font-bold text-neutral-900">How Cab &amp; Auto works</h3>
+                <h3 className="font-bold text-neutral-900">How Rides work</h3>
                 <p>
                   Connect directly with independent local auto rickshaw, hatchback, sedan, and SUV
                   drivers for city rides and airport transfers.

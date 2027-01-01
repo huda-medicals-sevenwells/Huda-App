@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronDown, ClipboardList, Info, MapPin, User as UserIcon } from 'lucide-react';
+import { Bell, ChevronDown, ClipboardList, Info, MapPin, User as UserIcon } from 'lucide-react';
 import { onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth';
 import {
   collection,
@@ -42,6 +42,14 @@ import { LocationModal } from './components/LocationModal';
 import { ShopInfoMenu } from './components/ShopInfoMenu';
 import { SectionInfoModal, type InfoSectionTab } from './components/SectionInfoModal';
 import { HubDropdownMenu } from './components/HubDropdownMenu';
+import { HudaLogo } from './components/HudaLogo';
+import {
+  NotificationsModal,
+  cleanUpdates,
+  readSeenNotifIds,
+  saveSeenNotifIds,
+  type HubUpdateItem,
+} from './components/NotificationsModal';
 import { ProfileDrawer } from './components/ProfileDrawer';
 import { WelcomePromptBanner } from './components/WelcomePromptBanner';
 import { OfflineIndicator } from './components/OfflineIndicator';
@@ -134,6 +142,11 @@ function PrintDeskApp() {
   const [medicalMenuOpen, setMedicalMenuOpen] = useState(false);
   const [hubDropdownOpen, setHubDropdownOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+  const [notifOpen, setNotifOpen] = useState(false);
+  const [hubUpdates, setHubUpdates] = useState<HubUpdateItem[]>([]);
+  const [hubUpdatesLoading, setHubUpdatesLoading] = useState(false);
+  const [hubUpdatesError, setHubUpdatesError] = useState(false);
+  const [seenNotifIds, setSeenNotifIds] = useState<string[]>(() => readSeenNotifIds());
   const [complianceTab, setComplianceTab] = useState<ComplianceTab | null>(null);
   const [sectionInfoTab, setSectionInfoTab] = useState<InfoSectionTab | null>(null);
   const [posterSection, setPosterSection] = useState<'shop' | 'partners'>('shop');
@@ -163,6 +176,22 @@ function PrintDeskApp() {
 
   const medicalIframeRef = useRef<HTMLIFrameElement | null>(null);
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
+  const headerRef = useRef<HTMLElement | null>(null);
+  const [headerHeight, setHeaderHeight] = useState(56);
+  const [headerHidden, setHeaderHidden] = useState(false);
+
+  const anyOverlayOpen =
+    medicalMenuOpen ||
+    hubDropdownOpen ||
+    profileMenuOpen ||
+    notifOpen ||
+    locationModalOpen ||
+    rxUploadModal.open ||
+    pharmacyPortalOpen ||
+    Boolean(receiptJob) ||
+    Boolean(previewJob) ||
+    Boolean(complianceTab) ||
+    Boolean(sectionInfoTab);
 
   const isAdmin = Boolean(
     user && user.emailVerified && user.email?.toLowerCase() === OWNER_EMAIL.toLowerCase(),
@@ -538,6 +567,7 @@ function PrintDeskApp() {
   const navigateTo = useCallback(
     (nextHub: HubTab, nextView: AppView = 'order', mode: 'push' | 'replace' = 'push') => {
       setActiveHub(nextHub);
+      setHeaderHidden(false);
       if (nextHub === 'print') {
         setView(nextView);
       }
@@ -675,6 +705,12 @@ function PrintDeskApp() {
           addresses: data.addresses,
           lists: data.lists,
         });
+      } else if (data.type === 'huda-scroll-dir' && activeHub === 'medical') {
+        if (data.dir === 'up') {
+          setHeaderHidden(false);
+        } else if (data.dir === 'down' && !anyOverlayOpen) {
+          setHeaderHidden(true);
+        }
       }
     };
     const onStorage = (event: StorageEvent) => {
@@ -688,7 +724,57 @@ function PrintDeskApp() {
       window.removeEventListener('message', onMessage);
       window.removeEventListener('storage', onStorage);
     };
-  }, [handleSignIn, handleSignOut, user, postToMedical, notify]);
+  }, [handleSignIn, handleSignOut, user, postToMedical, notify, activeHub, anyOverlayOpen]);
+
+  // Measure header height so hiding collapses cleanly with zero dead gap
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+    const measure = () => {
+      const h = el.offsetHeight;
+      if (h > 0) setHeaderHeight(h);
+    };
+    measure();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [activeHub, view]);
+
+  // Always show header when an overlay/menu is open or when switching tabs
+  useEffect(() => {
+    if (anyOverlayOpen) setHeaderHidden(false);
+  }, [anyOverlayOpen]);
+
+  useEffect(() => {
+    setHeaderHidden(false);
+  }, [activeHub, view]);
+
+  // Smoothly hide header on scroll down for non-medical tabs
+  useEffect(() => {
+    if (activeHub === 'medical') return;
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    let lastY = el.scrollTop;
+    const onScroll = () => {
+      const y = el.scrollTop;
+      const dy = y - lastY;
+      if (y <= 24) {
+        setHeaderHidden(false);
+        lastY = y;
+      } else if (dy < -8) {
+        setHeaderHidden(false);
+        lastY = y;
+      } else if (dy > 8 && y > 48 && !anyOverlayOpen) {
+        setHeaderHidden(true);
+        lastY = y;
+      } else if (Math.abs(dy) > 25) {
+        lastY = y;
+      }
+    };
+    el.addEventListener('scroll', onScroll, { passive: true });
+    return () => el.removeEventListener('scroll', onScroll);
+  }, [activeHub, anyOverlayOpen]);
 
   const handleUpdateJobStatus = async (job: PrintJob, nextStatus: JobStatus) => {
     const jobRef = doc(db, 'shops', DEFAULT_SHOP_ID, 'jobs', job.jobId);
@@ -752,11 +838,74 @@ function PrintDeskApp() {
   const medicalBuildTag = typeof __HUDA_BUILD_ID__ !== 'undefined' ? __HUDA_BUILD_ID__ : '1';
   const LOCAL_MEDICAL_PATH = `/medical/index.html?v=${encodeURIComponent(medicalBuildTag)}`;
 
+  const loadHubUpdates = useCallback(async () => {
+    setHubUpdatesLoading(true);
+    setHubUpdatesError(false);
+    try {
+      const res = await fetch('/medical/updates.json', { cache: 'no-cache' });
+      if (!res.ok) throw new Error('bad status');
+      const data = (await res.json()) as { updates?: unknown };
+      setHubUpdates(cleanUpdates(data?.updates));
+    } catch {
+      setHubUpdatesError(true);
+    } finally {
+      setHubUpdatesLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadHubUpdates();
+  }, [loadHubUpdates]);
+
+  const handleOpenNotifications = useCallback(() => {
+    setMedicalMenuOpen(false);
+    setHubDropdownOpen(false);
+    setProfileMenuOpen(false);
+    setNotifOpen((prev) => {
+      const next = !prev;
+      if (next && activeHub === 'medical') {
+        const ids = hubUpdates.map((u) => u.id);
+        if (ids.length > 0) {
+          saveSeenNotifIds(ids);
+          setSeenNotifIds(ids);
+        }
+      }
+      return next;
+    });
+  }, [activeHub, hubUpdates]);
+
+  const readyPrintJobCount = useMemo(
+    () => myJobs.filter((j) => j.status === 'ready').length,
+    [myJobs],
+  );
+
+  const activePrintJobsCount = useMemo(
+    () => myJobs.filter((j) => j.status !== 'completed' && j.status !== 'cancelled').length,
+    [myJobs],
+  );
+
+  const pendingPharmacyOrdersCount = useMemo(
+    () => myPharmacyOrders.filter((o) => o.status === 'pending').length,
+    [myPharmacyOrders],
+  );
+
+  const hasUnreadNotifs = useMemo(() => {
+    if (activeHub === 'medical') {
+      return hubUpdates.some((u) => !seenNotifIds.includes(u.id));
+    }
+    if (activeHub === 'print') {
+      return readyPrintJobCount > 0;
+    }
+    return false;
+  }, [activeHub, hubUpdates, seenNotifIds, readyPrintJobCount]);
+
   const handleSelectHub = (hub: HubTab) => {
     navigateTo(hub, hub === 'print' ? view : 'order');
     setMedicalMenuOpen(false);
     setHubDropdownOpen(false);
     setProfileMenuOpen(false);
+    setNotifOpen(false);
+    setHeaderHidden(false);
     if (scrollContainerRef.current) {
       scrollContainerRef.current.scrollTop = 0;
     }
@@ -798,23 +947,35 @@ function PrintDeskApp() {
                   : 'border-[#facc15]';
 
   const activeTabBadge: Record<HubTab, { label: string; badgeClass: string }> = {
-    medical: { label: 'Medical', badgeClass: 'bg-[#0F8B8D] text-white' },
-    lab: { label: 'Lab Test', badgeClass: 'bg-[#2563eb] text-white' },
+    medical: { label: 'Pharmacy', badgeClass: 'bg-[#0F8B8D] text-white' },
+    lab: { label: 'Lab Tests', badgeClass: 'bg-[#2563eb] text-white' },
     groceries: { label: 'Groceries', badgeClass: 'bg-[#ea580c] text-white' },
     food: { label: 'Food', badgeClass: 'bg-[#e11d48] text-white' },
-    parcel: { label: 'Parcel', badgeClass: 'bg-[#7c3aed] text-white' },
-    cab: { label: 'Cab & Auto', badgeClass: 'bg-[#059669] text-white' },
-    print: { label: 'Print Desk', badgeClass: 'bg-[#facc15] text-[#111111]' },
-    partner: { label: 'Partner', badgeClass: 'bg-[#063A3D] text-[#facc15]' },
+    parcel: { label: 'Courier', badgeClass: 'bg-[#7c3aed] text-white' },
+    cab: { label: 'Rides', badgeClass: 'bg-[#059669] text-white' },
+    print: { label: 'Printing', badgeClass: 'bg-[#facc15] text-[#111111]' },
+    partner: { label: 'Partners', badgeClass: 'bg-[#063A3D] text-[#facc15]' },
   };
 
   const activeTabInfo = activeTabBadge[activeHub];
   const firstName = user?.displayName?.trim().split(/\s+/)[0] || user?.email?.split('@')[0] || '';
 
+  const isHeaderHidden = headerHidden && !anyOverlayOpen;
+
   return (
     <div className="h-[100dvh] print:h-auto flex flex-col overflow-hidden print:overflow-visible bg-[#f7f6f2] text-[#111111]">
       {/* Redesigned Unified Huda Brand Header */}
-      <header className={`no-print relative z-40 shrink-0 shadow-sm border-b-2 ${hubAccentBorder}`}>
+      <header
+        ref={headerRef}
+        style={{
+          marginTop: isHeaderHidden ? -headerHeight : 0,
+          transform: isHeaderHidden ? 'translateY(-100%)' : 'translateY(0)',
+          opacity: isHeaderHidden ? 0 : 1,
+        }}
+        className={`no-print relative z-40 shrink-0 shadow-sm border-b-2 transition-[margin-top,transform,opacity] duration-200 ease-out will-change-[transform,margin-top] ${
+          isHeaderHidden ? 'pointer-events-none' : ''
+        } ${hubAccentBorder}`}
+      >
         {/* Unified Responsive Top Bar: compact dropdown on mobile, single-row e-commerce nav on md+ */}
         <div className="bg-white text-[#111111] border-b border-neutral-200">
           <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-2 md:gap-6">
@@ -825,29 +986,31 @@ function PrintDeskApp() {
                 onClick={() => {
                   setHubDropdownOpen(false);
                   setProfileMenuOpen(false);
+                  setNotifOpen(false);
                   setMedicalMenuOpen((prev) => !prev);
                 }}
                 aria-expanded={medicalMenuOpen}
                 aria-haspopup="dialog"
-                className="pl-0 pr-0 py-1 leading-none whitespace-nowrap shrink-0 cursor-pointer transition-opacity hover:opacity-90 active:scale-[0.98] flex items-center bg-transparent border-0"
+                className="pl-0 pr-1 py-1 leading-none whitespace-nowrap shrink-0 cursor-pointer transition-opacity hover:opacity-90 active:scale-[0.98] flex items-center bg-transparent border-0"
                 title="Huda — About, Partners & Contact"
               >
-                <img
-                  src="/huda-logo.jpg"
-                  alt="Huda"
-                  referrerPolicy="no-referrer"
-                  className="h-10 sm:h-12 md:h-13 w-auto object-contain bg-white"
-                />
+                <span className="sm:hidden">
+                  <HudaLogo compact />
+                </span>
+                <span className="hidden sm:inline-flex">
+                  <HudaLogo />
+                </span>
               </button>
 
-              {/* Mobile-only active sub-section dropdown + right-side info button (hidden on md+) */}
-              <div className="flex items-center gap-1.5 shrink-0 md:hidden">
+              {/* Mobile-only active sub-section dropdown (section info tucked inside menu to prevent crowding) */}
+              <div className="flex items-center shrink-0 md:hidden">
                 <div className="relative shrink-0">
                   <button
                     type="button"
                     onClick={() => {
                       setMedicalMenuOpen(false);
                       setProfileMenuOpen(false);
+                      setNotifOpen(false);
                       setSectionInfoTab(null);
                       setHubDropdownOpen((prev) => !prev);
                     }}
@@ -856,7 +1019,7 @@ function PrintDeskApp() {
                     title="Switch section"
                     className={`inline-flex items-center gap-1 overflow-hidden whitespace-nowrap shrink-0 rounded-md font-bold text-xs transition-colors duration-150 cursor-pointer ${
                       activeTabInfo.badgeClass
-                    } px-2.5 py-1`}
+                    } px-2.5 py-1.5`}
                   >
                     <span>{activeTabInfo.label}</span>
                     <ChevronDown
@@ -871,25 +1034,15 @@ function PrintDeskApp() {
                     activeHub={activeHub}
                     onClose={() => setHubDropdownOpen(false)}
                     onSelectHub={handleSelectHub}
-                  />
-                </div>
-
-                {activeHub !== 'partner' && (
-                  <button
-                    type="button"
-                    onClick={() => {
+                    onOpenSectionInfo={(hub) => {
                       setMedicalMenuOpen(false);
                       setHubDropdownOpen(false);
                       setProfileMenuOpen(false);
-                      setSectionInfoTab(activeHub);
+                      setNotifOpen(false);
+                      setSectionInfoTab(hub);
                     }}
-                    aria-label={`${activeTabInfo.label} info`}
-                    title={`${activeTabInfo.label} info`}
-                    className="w-7 h-7 rounded-full bg-neutral-900 border border-neutral-700 text-neutral-200 hover:text-white hover:border-[#facc15]/70 hover:bg-neutral-800 flex items-center justify-center shrink-0 transition-colors cursor-pointer"
-                  >
-                    <Info className="w-3.5 h-3.5" />
-                  </button>
-                )}
+                  />
+                </div>
               </div>
             </div>
 
@@ -900,13 +1053,13 @@ function PrintDeskApp() {
             >
               {(
                 [
-                  { id: 'medical', label: 'Medical', active: 'text-[#0B5B5D] border-[#0F8B8D] bg-teal-50/60 font-bold', idle: 'text-neutral-700 border-transparent hover:text-[#111111] hover:bg-neutral-100' },
-                  { id: 'lab', label: 'Lab Test', active: 'text-blue-700 border-[#2563eb] bg-blue-50/60 font-bold', idle: 'text-neutral-700 border-transparent hover:text-[#111111] hover:bg-neutral-100' },
+                  { id: 'medical', label: 'Pharmacy', active: 'text-[#0B5B5D] border-[#0F8B8D] bg-teal-50/60 font-bold', idle: 'text-neutral-700 border-transparent hover:text-[#111111] hover:bg-neutral-100' },
+                  { id: 'lab', label: 'Lab Tests', active: 'text-blue-700 border-[#2563eb] bg-blue-50/60 font-bold', idle: 'text-neutral-700 border-transparent hover:text-[#111111] hover:bg-neutral-100' },
                   { id: 'groceries', label: 'Groceries', active: 'text-orange-700 border-[#ea580c] bg-orange-50/60 font-bold', idle: 'text-neutral-700 border-transparent hover:text-[#111111] hover:bg-neutral-100' },
                   { id: 'food', label: 'Food', active: 'text-rose-700 border-[#e11d48] bg-rose-50/60 font-bold', idle: 'text-neutral-700 border-transparent hover:text-[#111111] hover:bg-neutral-100' },
-                  { id: 'parcel', label: 'Parcel', active: 'text-violet-700 border-[#7c3aed] bg-violet-50/60 font-bold', idle: 'text-neutral-700 border-transparent hover:text-[#111111] hover:bg-neutral-100' },
-                  { id: 'cab', label: 'Cab', active: 'text-emerald-700 border-[#059669] bg-emerald-50/60 font-bold', idle: 'text-neutral-700 border-transparent hover:text-[#111111] hover:bg-neutral-100' },
-                  { id: 'print', label: 'Print Desk', active: 'text-amber-800 border-[#ca8a04] bg-amber-50/60 font-bold', idle: 'text-neutral-700 border-transparent hover:text-[#111111] hover:bg-neutral-100' },
+                  { id: 'parcel', label: 'Courier', active: 'text-violet-700 border-[#7c3aed] bg-violet-50/60 font-bold', idle: 'text-neutral-700 border-transparent hover:text-[#111111] hover:bg-neutral-100' },
+                  { id: 'cab', label: 'Rides', active: 'text-emerald-700 border-[#059669] bg-emerald-50/60 font-bold', idle: 'text-neutral-700 border-transparent hover:text-[#111111] hover:bg-neutral-100' },
+                  { id: 'print', label: 'Printing', active: 'text-amber-800 border-[#ca8a04] bg-amber-50/60 font-bold', idle: 'text-neutral-700 border-transparent hover:text-[#111111] hover:bg-neutral-100' },
                 ] as { id: InfoSectionTab; label: string; active: string; idle: string }[]
               ).map((item) => {
                 const isActive = activeHub === item.id;
@@ -948,8 +1101,8 @@ function PrintDeskApp() {
               })}
             </nav>
 
-            {/* Right Zone: Owner Orders Portal (when owner), Location control + Profile button */}
-            <div className="flex items-center gap-2 lg:gap-2.5 shrink-0">
+            {/* Right Zone: Owner Orders Portal (sm+), Location, Notifications + Single Profile button */}
+            <div className="flex items-center gap-1 sm:gap-2 lg:gap-2.5 shrink-0">
               {isAdmin && (
                 <button
                   type="button"
@@ -957,14 +1110,15 @@ function PrintDeskApp() {
                     setMedicalMenuOpen(false);
                     setHubDropdownOpen(false);
                     setProfileMenuOpen(false);
+                    setNotifOpen(false);
                     setPharmacyPortalOpen(true);
                   }}
                   title="Open Pharmacy Orders & Cashback Portal"
                   aria-label="Open Pharmacy Orders & Cashback Portal"
-                  className="h-9 px-2.5 lg:px-3 rounded-full bg-[#facc15] text-[#111111] hover:bg-[#eab308] font-bold text-xs flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer"
+                  className="hidden sm:flex h-9 px-2.5 lg:px-3 rounded-full bg-[#facc15] text-[#111111] hover:bg-[#eab308] font-bold text-xs items-center gap-1.5 shrink-0 transition-colors cursor-pointer"
                 >
                   <ClipboardList className="w-4 h-4 shrink-0" />
-                  <span className="hidden sm:inline">Orders</span>
+                  <span>Orders</span>
                   {ownerPharmacyOrders.filter((o) => o.status === 'pending').length > 0 && (
                     <span className="px-1.5 py-0.5 rounded-full bg-[#111111] text-[#facc15] text-[10px] leading-none font-extrabold tabular-nums">
                       {ownerPharmacyOrders.filter((o) => o.status === 'pending').length}
@@ -973,39 +1127,60 @@ function PrintDeskApp() {
                 </button>
               )}
 
-              {/* Location Button: compact icon on mobile/tablet, Swiggy/Blinkit-style inline trigger on lg+ */}
+              {/* Location Button: clean icon on mobile/tablet, inline trigger on lg+ */}
               <button
                 type="button"
                 onClick={() => {
                   setMedicalMenuOpen(false);
                   setHubDropdownOpen(false);
                   setProfileMenuOpen(false);
+                  setNotifOpen(false);
                   setLocationModalOpen(true);
                 }}
                 aria-label={`Delivery location: ${locSummary.title}. Tap to change`}
                 title={`Deliver to: ${locSummary.title}`}
-                className="h-9 min-w-[36px] px-0 lg:px-3 rounded-full lg:rounded-xl bg-neutral-100 border border-neutral-300 hover:bg-neutral-200 flex items-center justify-center lg:justify-start gap-2 shrink-0 transition-colors duration-150 cursor-pointer max-w-[210px]"
+                className="h-9 w-9 lg:w-auto lg:px-3 rounded-full lg:rounded-xl bg-transparent lg:bg-neutral-100 border border-transparent lg:border-neutral-300 hover:bg-neutral-100 lg:hover:bg-neutral-200 flex items-center justify-center lg:justify-start gap-2 shrink-0 transition-colors duration-150 cursor-pointer max-w-[210px]"
               >
-                <MapPin className="w-4 h-4 text-[#0F8B8D] shrink-0" />
+                <MapPin className="w-[19px] h-[19px] lg:w-4 lg:h-4 text-[#0F8B8D] shrink-0" />
                 <span className="hidden lg:inline text-xs font-semibold text-neutral-800 truncate">
                   {locSummary.title}
                 </span>
                 <ChevronDown className="hidden lg:inline w-3.5 h-3.5 text-neutral-500 shrink-0" />
               </button>
 
-              {/* Top-Right Profile Button: avatar icon on mobile, avatar + name/Sign in on lg+ */}
+              {/* Top-Right Notifications Bell Button */}
+              <button
+                type="button"
+                onClick={handleOpenNotifications}
+                aria-expanded={notifOpen}
+                aria-haspopup="dialog"
+                aria-label={hasUnreadNotifs ? 'Notifications (new updates available)' : 'Notifications'}
+                title="Updates & notifications"
+                className="relative h-9 w-9 rounded-full bg-transparent lg:bg-neutral-100 border border-transparent lg:border-neutral-300 hover:bg-neutral-100 lg:hover:bg-neutral-200 flex items-center justify-center shrink-0 transition-colors duration-150 cursor-pointer text-neutral-700"
+              >
+                <Bell className="w-[19px] h-[19px] lg:w-4 lg:h-4" />
+                {hasUnreadNotifs && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#c1272d] ring-2 ring-white"
+                  />
+                )}
+              </button>
+
+              {/* Top-Right Single Profile Button: clean avatar on mobile, avatar + name/Sign in on lg+ */}
               <button
                 type="button"
                 onClick={() => {
                   setMedicalMenuOpen(false);
                   setHubDropdownOpen(false);
+                  setNotifOpen(false);
                   setProfileMenuOpen((prev) => !prev);
                 }}
                 aria-expanded={profileMenuOpen}
                 aria-haspopup="dialog"
                 aria-label={user ? `Profile menu for ${firstName || 'account'}` : 'Account menu'}
                 title={user ? (firstName || 'Profile') : 'Sign in / Profile'}
-                className="h-9 min-w-[36px] px-0 lg:pl-1.5 lg:pr-3 rounded-full bg-neutral-100 border border-neutral-300 hover:bg-neutral-200 flex items-center justify-center gap-2 shrink-0 transition-colors duration-150 cursor-pointer"
+                className="h-9 w-9 lg:w-auto lg:pl-1.5 lg:pr-3 rounded-full bg-transparent lg:bg-neutral-100 border border-transparent lg:border-neutral-300 hover:bg-neutral-100 lg:hover:bg-neutral-200 flex items-center justify-center gap-2 shrink-0 transition-colors duration-150 cursor-pointer"
               >
                 <span className="w-7 h-7 lg:w-6 lg:h-6 rounded-full flex items-center justify-center overflow-hidden shrink-0">
                   {user ? (
@@ -1376,6 +1551,7 @@ function PrintDeskApp() {
 
       <ProfileDrawer
         open={profileMenuOpen}
+        activeHub={activeHub}
         onClose={() => setProfileMenuOpen(false)}
         user={
           user
@@ -1387,10 +1563,13 @@ function PrintDeskApp() {
             : null
         }
         printJobCount={myJobs.length}
+        readyPrintJobCount={readyPrintJobCount}
         onSignIn={() => void handleSignIn()}
         onSignOut={() => void handleSignOut()}
         onOpenLocation={() => setLocationModalOpen(true)}
         onOpenPrintJobs={() => navigateTo('print', 'my-jobs')}
+        onOpenPrintOrder={() => navigateTo('print', 'order')}
+        onOpenPrintQueue={() => navigateTo('print', 'queue')}
         onOpenMedicalSection={handleOpenMedicalSection}
         onProfileChanged={(nextProfile) => {
           postToMedical({ type: 'huda-profile-updated' });
@@ -1417,6 +1596,22 @@ function PrintDeskApp() {
         pharmacyOrderCount={myPharmacyOrders.length}
         isAdmin={isAdmin}
         onOpenPharmacyOrders={() => setPharmacyPortalOpen(true)}
+      />
+
+      <NotificationsModal
+        open={notifOpen}
+        activeHub={activeHub}
+        updates={hubUpdates}
+        loading={hubUpdatesLoading}
+        error={hubUpdatesError}
+        seenIds={seenNotifIds}
+        readyPrintJobsCount={readyPrintJobCount}
+        activePrintJobsCount={activePrintJobsCount}
+        pendingPharmacyOrdersCount={pendingPharmacyOrdersCount}
+        onRetry={() => void loadHubUpdates()}
+        onClose={() => setNotifOpen(false)}
+        onOpenPharmacy={() => handleSelectHub('medical')}
+        onOpenPrintJobs={() => navigateTo('print', 'my-jobs')}
       />
 
       <RxUploadModal
@@ -1463,7 +1658,7 @@ function PrintDeskApp() {
       <OfflineIndicator isOnline={pwa.isOnline} />
 
       <WelcomePromptBanner
-        visible={authReady && !welcomeDismissed && !profileMenuOpen && !medicalMenuOpen && !locationModalOpen && !complianceTab && !sectionInfoTab}
+        visible={authReady && !welcomeDismissed && !profileMenuOpen && !notifOpen && !medicalMenuOpen && !locationModalOpen && !complianceTab && !sectionInfoTab}
         isSignedIn={Boolean(user)}
         isInstalled={pwa.isInstalled}
         isIOS={pwa.isIOS}

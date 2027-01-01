@@ -150,7 +150,7 @@ export function LabTestView({
   const hasTests = selected.length > 0 || customTest.trim().length > 0;
 
   const whatsappHref = useMemo(() => {
-    const labLabel = selectedPartner ? selectedPartner.name : 'Huda Lab Test';
+    const labLabel = selectedPartner ? selectedPartner.name : 'Huda Lab Tests';
     const modeLabel = selectedPartner
       ? selectedPartner.deliveryEnabled
         ? 'Home Sample / Lab Visit'
@@ -188,7 +188,7 @@ export function LabTestView({
           </div>
           <div>
             <h1 className="font-display text-xl sm:text-2xl lg:text-[28px] font-bold text-[#111111] leading-tight">
-              Huda Lab Test
+              Huda Lab Tests
             </h1>
             <p className="text-sm text-neutral-600 mt-1">
               Home sample collection · Digital PDF reports · Print ready at Seven Wells counter
@@ -209,7 +209,7 @@ export function LabTestView({
             onClick={onGoToMedical}
             className="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#E3F3F1] text-[#0B6F71] hover:bg-[#d2ebe8] transition-colors cursor-pointer"
           >
-            Browse Medical
+            Browse Pharmacy
           </button>
         </div>
       </div>
@@ -222,7 +222,7 @@ export function LabTestView({
               <Store className="w-4 h-4 text-[#2563eb]" />
               <span>Select local diagnostic lab ({partners.length})</span>
             </span>
-            <span className="text-[11px] text-neutral-500">Reports printable at Huda Print Desk</span>
+            <span className="text-[11px] text-neutral-500">Reports printable at Huda Printing</span>
           </div>
           <div className="flex gap-2.5 overflow-x-auto pb-1">
             {partners.map((p) => {

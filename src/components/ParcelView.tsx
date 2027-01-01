@@ -94,7 +94,7 @@ export function ParcelView({
   const canSubmit = pickupAddress.trim().length >= 5 && dropAddress.trim().length >= 5;
 
   const whatsappHref = useMemo(() => {
-    const label = selectedPartner ? selectedPartner.name : 'Huda Parcel Delivery';
+    const label = selectedPartner ? selectedPartner.name : 'Huda Courier';
     const weightLabel = WEIGHT_TIERS.find((w) => w.id === weight)?.label || weight;
     const vehLabel = PARCEL_VEHICLES.find((v) => v.id === parcelVehicle)?.label || parcelVehicle;
     const lines = [`*${label} — Parcel Request (via Huda App)*`];
@@ -127,7 +127,7 @@ export function ParcelView({
           </div>
           <div>
             <h1 className="font-display text-xl sm:text-2xl lg:text-[28px] font-bold text-[#111111] leading-tight">
-              Huda Parcel
+              Huda Courier
             </h1>
             <p className="text-sm text-neutral-600 mt-1">
               Local pickup &amp; drop delivery across Seven Wells &amp; nearby · Direct rider confirmation
@@ -140,7 +140,7 @@ export function ParcelView({
             onClick={onGoToCab}
             className="px-3.5 py-2 rounded-lg text-xs font-semibold bg-emerald-50 text-[#059669] hover:bg-emerald-100 transition-colors cursor-pointer"
           >
-            Book a Cab / Auto
+            Book a Ride
           </button>
           <button
             type="button"

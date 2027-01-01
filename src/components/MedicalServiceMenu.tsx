@@ -53,8 +53,8 @@ export function MedicalServiceMenu({ open, onClose, onSelectHub }: MedicalServic
               <MapPin className="w-4 h-4" />
             </span>
             <div>
-              <span className="block text-sm font-bold text-[#0B2323]">Medical</span>
-              <span className="block text-[11px] text-[#4F6868]">Pharmacy &amp; medicines</span>
+              <span className="block text-sm font-bold text-[#0B2323]">Pharmacy</span>
+              <span className="block text-[11px] text-[#4F6868]">Medicines &amp; health care</span>
             </div>
           </button>
 
@@ -71,7 +71,7 @@ export function MedicalServiceMenu({ open, onClose, onSelectHub }: MedicalServic
               <FlaskConical className="w-4 h-4" />
             </span>
             <div>
-              <span className="block text-sm font-bold text-[#0B2323]">Lab Test</span>
+              <span className="block text-sm font-bold text-[#0B2323]">Lab Tests</span>
               <span className="block text-[11px] text-[#4F6868]">Diagnostics &amp; reports</span>
             </div>
           </button>
@@ -107,7 +107,7 @@ export function MedicalServiceMenu({ open, onClose, onSelectHub }: MedicalServic
               <Printer className="w-4 h-4" />
             </span>
             <div>
-              <span className="block text-sm font-bold text-[#0B2323]">Print Desk</span>
+              <span className="block text-sm font-bold text-[#0B2323]">Printing</span>
               <span className="block text-[11px] text-[#4F6868]">Print, scan &amp; copy service</span>
             </div>
           </button>

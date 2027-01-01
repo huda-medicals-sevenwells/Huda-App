@@ -59,7 +59,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Grand+Hotel&family=Noto+Sans+Tamil:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&family=Grand+Hotel&family=Noto+Sans+Tamil:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-hand',window.localStorage.getItem('huda_hand_v1')==='right'?'right':'left');}catch(e){}</script>
 <script>try{var __t=window.localStorage.getItem('huda_theme_v1')||'light';var __d=__t==='dark'||(__t==='auto'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(__d)document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 <style>
@@ -1543,9 +1543,13 @@
   /* ---- Hub integration: hide duplicate top location strip, Insta-style wordmark dropdown, & install banner when embedded under main header ---- */
   html.in-hub #locStrip{ display:none !important; }
   html.in-hub #wmBtn, html.in-hub #wmMenu{ display:none !important; }
-  html.in-hub #profNavBtn{ display:none !important; }
+  html.in-hub #profNavBtn, html.in-hub #topProfBtn, html.in-hub #notifBtn, html.in-hub #hdr .hdr-right{ display:none !important; }
   html.in-hub #hdr{ padding-top:10px; }
   html.in-hub #instBar, html.in-hub #pfInstall{ display:none !important; }
+  #fabMore{ z-index:165; }
+  #fabMore.open{ transform:none !important; }
+  #fabMore .fab-t{ width:40px; height:40px; box-shadow:0 3px 10px rgba(11,35,35,0.22); }
+  #fabMore .fab-t svg{ width:19px; height:19px; }
   .pcard{ transition:transform .16s cubic-bezier(0.16,1,0.3,1), box-shadow .16s cubic-bezier(0.16,1,0.3,1); }
   @media (hover:hover) and (min-width:700px){
     .pcard:hover{ transform:translateY(-2px); box-shadow:0 10px 24px -10px rgba(11,35,35,0.22); }
@@ -1936,6 +1940,208 @@
   .ppack2{ font-size:calc(11px*var(--ts,1)); color:var(--muted); margin-top:2px; }
   .cp-ct{ font-size:12px; color:var(--muted); font-weight:500; }
   #hdr{ border-bottom:1px solid var(--border); box-shadow:none; }
+
+  /* =========================================================================
+     Unified Huda Hub Alignment (Typography, Palette, Slim Bottom Bar, Controls)
+     ========================================================================= */
+  :root{
+    --paper:#F7F6F2;
+    --ink:#111111;
+    --teal-deep:#063A3D;
+    --teal:#0F8B8D;
+    --teal-bright:#0F8B8D;
+    --muted:#525252;
+    --muted-light:#737373;
+    --surface-soft:#EAF4F4;
+    --surface-tint:#F4F9F9;
+    --border:rgba(17,17,17,0.09);
+    --border-strong:rgba(17,17,17,0.16);
+    --chip-ring:rgba(17,17,17,0.14);
+    --shadow-card:0 1px 2px rgba(17,17,17,0.04);
+    --shadow-float:0 6px 18px -6px rgba(17,17,17,0.22);
+  }
+  body{
+    font-family:'Plus Jakarta Sans','Noto Sans Tamil',system-ui,-apple-system,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+  }
+  h1, h2, h3, .offer-card h3, .oc-big, .pg-hd h2, .sh-t{
+    font-family:'Bricolage Grotesque','Plus Jakarta Sans','Noto Sans Tamil',system-ui,sans-serif;
+    letter-spacing:-0.015em;
+  }
+  .pname, .pplus, .pbuy, .gridbar h3, .gridbar .gsort,
+  .shop-trust .st-rx, .pf-acct-t b, .pf-acct-btn,
+  .cart-send, .sortpill, .srch-x, .fab, .ct-fab,
+  .wm-menu .wm-sec, .loc-label, .nav-btn, #tabsBar .chip,
+  .psz button, .psz .psel, .rx-mark, .sbar-in, .ts-main{
+    font-family:'Plus Jakarta Sans','Noto Sans Tamil',system-ui,sans-serif;
+  }
+
+  /* Slimmer bottom navigation bar than the 56px top bar */
+  @media (max-width:699px){
+    #botNav{
+      background:var(--white);
+      border-top:1px solid var(--border);
+      box-shadow:none;
+    }
+    #botNav .navrow{
+      padding:3px 6px;
+      min-height:44px;
+    }
+    #botNav .nav-btn{
+      height:38px;
+      padding:0;
+      margin:0 2px;
+      border-radius:10px;
+      color:var(--muted);
+      justify-content:center;
+    }
+    #botNav .nav-btn svg,
+    #botNav .nav-btn.home svg{
+      width:20px;
+      height:20px;
+      stroke-width:1.9;
+    }
+    #botNav .nav-btn.home{ color:var(--teal-deep); }
+    #botNav .nav-btn.home svg{ fill:currentColor; }
+    #botNav .nav-btn.sel{
+      background:rgba(15,139,141,0.10);
+      color:var(--teal-deep);
+    }
+    html[data-theme="dark"] #botNav .nav-btn.sel{
+      background:rgba(42,183,186,0.18);
+      color:#8AE0DE;
+    }
+    html[data-theme="dark"] #botNav .nav-btn.home{ color:#8AE0DE; }
+    #botNav .nav-btn .fav-dot{
+      top:6px;
+      right:calc(50% - 14px);
+    }
+    #hdr{
+      min-height:48px;
+      padding:6px 10px;
+      background:var(--white);
+    }
+    html.in-hub #hdr{ padding-top:6px; }
+    #hdr .hdr-search .top-srch{
+      height:36px;
+      border-radius:10px;
+      border:1px solid var(--border-strong);
+      background:var(--paper);
+      box-shadow:none;
+    }
+    #hdr .hdr-search .ts-main{
+      font-size:calc(12.5px*var(--ts,1));
+      font-weight:500;
+      color:var(--muted);
+    }
+    .fab-cart{ width:46px; height:46px; }
+    .fab-send{ width:38px; height:38px; }
+  }
+  @media (min-width:700px){
+    #botNav .nav-btn{
+      height:42px;
+      border-radius:10px;
+      font-size:calc(13.5px*var(--ts,1));
+      font-weight:500;
+      gap:14px;
+      color:var(--muted);
+    }
+    #botNav .nav-btn svg{ width:21px; height:21px; stroke-width:1.9; }
+    #botNav .nav-btn.sel{
+      background:rgba(15,139,141,0.10);
+      color:var(--teal-deep);
+      font-weight:600;
+    }
+    html[data-theme="dark"] #botNav .nav-btn.sel{
+      background:rgba(42,183,186,0.18);
+      color:#8AE0DE;
+    }
+  }
+
+  /* Calm hairline cards, consistent radii & button hierarchy matching Huda pages */
+  .shop-trust{
+    border-radius:10px;
+    padding:7px 12px;
+    font-size:calc(12px*var(--ts,1));
+    box-shadow:none;
+  }
+  .shop-trust .st-rx{
+    border-radius:8px;
+    padding:4px 10px;
+    font-weight:600;
+    font-size:calc(11.5px*var(--ts,1));
+    border-color:rgba(15,139,141,0.38);
+    background:rgba(15,139,141,0.08);
+    color:var(--teal-deep);
+  }
+  .gridbar h3, .gridbar .gsort{
+    height:34px;
+    min-height:34px;
+    border-radius:10px;
+    box-shadow:none;
+    font-size:calc(12px*var(--ts,1));
+    font-weight:600;
+    border-color:var(--border-strong);
+  }
+  .gridbar h3{ padding:0 12px !important; }
+  .gridbar .gsort{ padding:0 11px; color:var(--teal-deep); }
+  .pcard{
+    border-radius:12px !important;
+    border-color:var(--border);
+    box-shadow:0 1px 2px rgba(17,17,17,0.03);
+  }
+  .pimg{
+    border-radius:8px !important;
+    border-color:var(--border);
+  }
+  .pname{
+    font-size:calc(12.5px*var(--ts,1)) !important;
+    font-weight:600;
+    letter-spacing:-0.005em;
+  }
+  .sprice b{
+    font-size:calc(14px*var(--ts,1));
+    font-weight:700;
+  }
+  .pplus, .pbuy{
+    height:34px !important;
+    border-radius:8px !important;
+    font-size:calc(12px*var(--ts,1)) !important;
+    font-weight:600;
+  }
+  .pplus{
+    border:1.5px solid var(--teal-deep);
+    color:var(--teal-deep);
+    background:var(--white);
+  }
+  .pplus.has{
+    background:var(--teal-deep);
+    border-color:var(--teal-deep);
+    color:#FFFFFF;
+  }
+  .pbuy{
+    border:1px solid rgba(17,17,17,0.14);
+    background:#FBF7EC;
+    color:#5C4100;
+  }
+  .pbuy:hover:not(:disabled){ background:#F5ECD2; }
+  .sbar{ border-radius:10px; }
+  .top-bar .top-srch{
+    border-radius:10px;
+    border:1px solid var(--border-strong);
+    background:var(--paper);
+    box-shadow:none;
+  }
+  #tabsBar .chip{
+    font-size:calc(10.5px*var(--ts,1));
+    font-weight:500;
+    color:var(--muted);
+  }
+  #tabsBar .chip.on{ color:var(--teal-deep); font-weight:600; }
+  .pf-acct{ border-radius:12px; }
+  .pf-acct-btn{ border-radius:8px; font-weight:600; }
+  .cart-send{ border-radius:10px; font-weight:600; }
 </style>
 <script>
 (function(){ try { var t = window.localStorage.getItem('huda_textsize_v1'); var m = { large: 1.15, xlarge: 1.3 }; if (m[t]) document.documentElement.style.setProperty('--ts', m[t]); } catch (e) {} })();
@@ -4271,17 +4477,52 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   function closeContact(){ const o = document.getElementById('ctOv'); o.classList.remove('on'); o.setAttribute('aria-hidden', 'true'); }
   function focusSearch(){ document.body.classList.add('srch'); window.scrollTo(0, 0); setTimeout(function(){ try { document.getElementById('prodName').focus(); } catch (e) {} }, 50); }
   function closeSearch(){ document.body.classList.remove('srch'); try { clearSearch(); } catch (e) {} try { document.getElementById('prodName').blur(); } catch (e) {} }
-  // ---- Floating Send button: opens / closes the tiny call, WhatsApp, email and upload buttons ----
-  function fabClose(){ const m = document.getElementById('fabMore'), c = document.getElementById('fabCol'); if (!m || !m.classList.contains('open')) return; m.classList.remove('open'); if (c) c.classList.remove('open'); document.getElementById('fabSend').setAttribute('aria-expanded', 'false'); }
-  function fabToggle(){
-    const m = document.getElementById('fabMore'), c = document.getElementById('fabCol'), sb = (window.innerWidth >= 700 && document.getElementById('railSend')) || document.getElementById('fabSend'), on = !m.classList.contains('open');
-    if (on) { const r = sb.getBoundingClientRect(); m.style.left = Math.round(r.left + r.width / 2) + 'px'; if (window.innerWidth >= 700 && r.top < window.innerHeight / 2) { m.style.top = Math.round(r.bottom + 8) + 'px'; m.style.bottom = 'auto'; } else { m.style.top = 'auto'; m.style.bottom = Math.round(window.innerHeight - r.top + 8) + 'px'; } if (sb.id === 'railSend') { m.style.top = Math.round(r.top - 2) + 'px'; m.style.bottom = 'auto'; m.style.left = Math.round(r.right + 12 + (m.offsetWidth || 220) / 2) + 'px'; } }
-    m.classList.toggle('open', on); c.classList.toggle('open', on); sb.setAttribute('aria-expanded', on ? 'true' : 'false');
+  // ---- Paper-plane Contact button (#railSend): opens / closes the call, WhatsApp, email buttons ----
+  function fabClose(){
+    const m = document.getElementById('fabMore'), c = document.getElementById('fabCol'), sb = document.getElementById('railSend');
+    if (!m || !m.classList.contains('open')) return;
+    m.classList.remove('open');
+    if (c) c.classList.remove('open');
+    if (sb) sb.setAttribute('aria-expanded', 'false');
   }
-  document.addEventListener('click', function(e){ const m = document.getElementById('fabMore'); if (m && m.classList.contains('open') && !m.contains(e.target) && !e.target.closest('#fabSend, #railSend')) fabClose(); });
-  document.getElementById('fabMore').addEventListener('click', function(e){ if (e.target.closest('.fab-t')) setTimeout(fabClose, 0); });
+  function fabToggle(){
+    const m = document.getElementById('fabMore'), c = document.getElementById('fabCol'), sb = document.getElementById('railSend') || document.getElementById('fabSend');
+    if (!m || !sb) return;
+    const on = !m.classList.contains('open');
+    if (on) {
+      const r = sb.getBoundingClientRect();
+      const isDesk = window.innerWidth >= 700;
+      m.style.flexDirection = isDesk ? 'row' : 'column';
+      const w = isDesk ? 176 : 58;
+      const h = isDesk ? 58 : 168;
+      if (isDesk) {
+        const left = Math.min(window.innerWidth - w - 12, Math.max(12, Math.round(r.right + 12)));
+        const top = Math.min(window.innerHeight - h - 12, Math.max(12, Math.round(r.top + (r.height - h) / 2)));
+        m.style.left = left + 'px';
+        m.style.top = top + 'px';
+        m.style.bottom = 'auto';
+      } else {
+        const left = Math.min(window.innerWidth - w - 10, Math.max(10, Math.round(r.left + (r.width - w) / 2)));
+        const bottom = Math.max(10, Math.round(window.innerHeight - r.top + 10));
+        m.style.left = left + 'px';
+        m.style.top = 'auto';
+        m.style.bottom = bottom + 'px';
+      }
+    }
+    m.classList.toggle('open', on);
+    if (c) c.classList.toggle('open', on);
+    sb.setAttribute('aria-expanded', on ? 'true' : 'false');
+  }
+  document.addEventListener('click', function(e){
+    const m = document.getElementById('fabMore');
+    if (m && m.classList.contains('open') && !m.contains(e.target) && !e.target.closest('#fabSend, #railSend')) fabClose();
+  });
+  document.getElementById('fabMore').addEventListener('click', function(e){
+    if (e.target.closest('.fab-t')) setTimeout(fabClose, 0);
+  });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') fabClose(); });
   window.addEventListener('scroll', fabClose, { passive: true });
+  window.addEventListener('resize', fabClose, { passive: true });
   // One bottom button: a house on other pages (goes home); a grid at the home page (opens All categories)
   function atHome(){ return !subOpen && !cartOpen && !locOpen && !document.body.classList.contains('srch') && !document.getElementById('prodName').value; }
   function homeTap(){ if (atHome()) openSub('cats'); else navGo(goHome); }
@@ -5510,7 +5751,8 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     window.addEventListener('scroll', function(){
       const y = window.pageYOffset || document.documentElement.scrollTop || 0;
       const dy = y - lastY;
-      if (dy < -8) { emitDir('up'); lastY = y; }
+      if (y <= 16) { emitDir('up'); lastY = y; }
+      else if (dy < -8) { emitDir('up'); lastY = y; }
       else if (dy > 8 && y > 12) { emitDir('down'); lastY = y; }
       else if (Math.abs(dy) > 25) { lastY = y; }
     }, { passive: true });

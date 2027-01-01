@@ -81,7 +81,7 @@ export function CabView({
   const canSubmit = pickup.trim().length >= 3 && drop.trim().length >= 3;
 
   const whatsappHref = useMemo(() => {
-    const label = selectedPartner ? selectedPartner.name : 'Huda Cab & Auto Booking';
+    const label = selectedPartner ? selectedPartner.name : 'Huda Rides';
     const vehLabel = VEHICLES.find((v) => v.id === vehicle)?.label || vehicle;
     const lines = [`*${label} — Ride Request (via Huda App)*`];
     lines.push(`Vehicle: ${vehLabel}`);
@@ -109,7 +109,7 @@ export function CabView({
           </div>
           <div>
             <h1 className="font-display text-xl sm:text-2xl lg:text-[28px] font-bold text-[#111111] leading-tight">
-              Huda Cab &amp; Auto
+              Huda Rides
             </h1>
             <p className="text-sm text-neutral-600 mt-1">
               Local autos, cabs &amp; airport transfers · Direct driver fare confirmation · Seven Wells &amp; nearby
@@ -122,14 +122,14 @@ export function CabView({
             onClick={onGoToParcel}
             className="px-3.5 py-2 rounded-lg text-xs font-semibold bg-violet-50 text-[#7c3aed] hover:bg-violet-100 transition-colors cursor-pointer"
           >
-            Send a Parcel
+            Send via Courier
           </button>
           <button
             type="button"
             onClick={onGoToMedical}
             className="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#E3F3F1] text-[#0B6F71] hover:bg-[#d2ebe8] transition-colors cursor-pointer"
           >
-            Browse Medical
+            Browse Pharmacy
           </button>
         </div>
       </div>
@@ -204,7 +204,7 @@ export function CabView({
                 not officially cleared for commercial passenger rides in Tamil Nadu until state
                 aggregator rules are notified. Request a bike ride only from a commercially
                 authorized operator — or choose an <strong>Auto Rickshaw</strong> / use{' '}
-                <strong>Huda Parcel</strong> for two-wheeler delivery.
+                <strong>Huda Courier</strong> for two-wheeler delivery.
               </p>
             )}
           </div>

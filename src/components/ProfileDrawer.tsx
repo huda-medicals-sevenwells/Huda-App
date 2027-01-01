@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import {
   ArrowLeft,
+  Car,
   ChevronRight,
   Clock,
   CloudUpload,
@@ -8,25 +9,30 @@ import {
   Copy,
   Download,
   FileText,
+  FlaskConical,
   ListChecks,
   LogIn,
   LogOut,
   Mail,
   MapPin,
   MessageCircle,
+  Package,
   Printer,
   Share2,
   Shield,
+  ShoppingBasket,
   Sparkles,
   Star,
   Store,
   Trash2,
   Upload,
+  UtensilsCrossed,
   Wallet,
   X,
 } from 'lucide-react';
 import type { CustomerRecord } from '../types';
 import { loadAddressStore } from '../lib/location';
+import type { HubTab } from '../lib/routes';
 import type { ComplianceTab } from './ComplianceModal';
 import {
   buildHudaBackupText,
@@ -50,6 +56,7 @@ type DrawerView = 'main' | 'edit' | 'backup' | 'feedback';
 
 interface ProfileDrawerProps {
   open: boolean;
+  activeHub: HubTab;
   onClose: () => void;
   user: {
     displayName: string | null;
@@ -57,10 +64,13 @@ interface ProfileDrawerProps {
     photoURL: string | null;
   } | null;
   printJobCount: number;
+  readyPrintJobCount?: number;
   onSignIn: () => void;
   onSignOut: () => void;
   onOpenLocation: () => void;
   onOpenPrintJobs: () => void;
+  onOpenPrintOrder?: () => void;
+  onOpenPrintQueue?: () => void;
   onOpenMedicalSection: (section: 'orders' | 'fav') => void;
   onProfileChanged: (profile: HudaProfile) => void;
   onPrefsChanged: (prefs: HudaPrefs) => void;
@@ -89,15 +99,30 @@ function formatAgeSex(age: string, sex: HudaSex): string {
   return parts.join(' · ');
 }
 
+const HUB_PROFILE_LABELS: Record<HubTab, string> = {
+  medical: 'Pharmacy profile',
+  lab: 'Lab Tests profile',
+  groceries: 'Groceries profile',
+  food: 'Food profile',
+  parcel: 'Courier profile',
+  cab: 'Rides profile',
+  print: 'Printing profile',
+  partner: 'Partners profile',
+};
+
 export function ProfileDrawer({
   open,
+  activeHub,
   onClose,
   user,
   printJobCount,
+  readyPrintJobCount = 0,
   onSignIn,
   onSignOut,
   onOpenLocation,
   onOpenPrintJobs,
+  onOpenPrintOrder,
+  onOpenPrintQueue,
   onOpenMedicalSection,
   onProfileChanged,
   onPrefsChanged,
@@ -299,7 +324,7 @@ export function ProfileDrawer({
         ? 'Backup & restore'
         : view === 'feedback'
           ? 'Suggestions & feedback'
-          : 'My profile';
+          : HUB_PROFILE_LABELS[activeHub];
 
   return (
     <>
@@ -439,51 +464,308 @@ export function ProfileDrawer({
                 )}
               </div>
 
-              {/* Huda Cashback Wallet & Cloud Sync */}
-              <div className="rounded-2xl bg-gradient-to-br from-[#063A3D] to-[#0B5B5D] text-white p-4 space-y-2.5 shadow-sm">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#99f6e4]">
-                      <Wallet className="w-3.5 h-3.5" />
-                      <span>Huda Pharmacy Cashback</span>
+              {/* Section-specific card & links for the active Huda service tab */}
+              {activeHub === 'medical' && (
+                <>
+                  {/* Huda Pharmacy Cashback Wallet */}
+                  <div className="rounded-2xl bg-gradient-to-br from-[#063A3D] to-[#0B5B5D] text-white p-4 space-y-2.5 shadow-sm">
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#99f6e4]">
+                          <Wallet className="w-3.5 h-3.5" />
+                          <span>Huda Pharmacy Cashback</span>
+                        </div>
+                        <div className="text-2xl font-extrabold tracking-tight tabular-nums mt-0.5">
+                          ₹{Number(customerRecord?.cashbackBalance || 0).toFixed(0)}
+                        </div>
+                      </div>
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/15 text-[10.5px] font-semibold text-[#fef08a]">
+                        <Sparkles className="w-3 h-3" />
+                        <span>{user ? 'Google Synced' : 'Sign in to save'}</span>
+                      </span>
                     </div>
-                    <div className="text-2xl font-extrabold tracking-tight tabular-nums mt-0.5">
-                      ₹{Number(customerRecord?.cashbackBalance || 0).toFixed(0)}
+                    <div className="flex items-center gap-4 text-[11px] text-[#ccfbf1]">
+                      <span>Earned: ₹{Number(customerRecord?.totalCashbackEarned || 0).toFixed(0)}</span>
+                      <span>Used: ₹{Number(customerRecord?.totalCashbackRedeemed || 0).toFixed(0)}</span>
+                    </div>
+                    {customerRecord?.lastCashbackNote && (
+                      <p className="text-[11px] text-[#99f6e4] leading-snug">
+                        {customerRecord.lastCashbackNote}
+                      </p>
+                    )}
+                    {isAdmin && onOpenPharmacyOrders && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onClose();
+                          onOpenPharmacyOrders();
+                        }}
+                        className="w-full mt-1 py-2 px-3 rounded-xl bg-[#facc15] text-[#111111] hover:bg-[#eab308] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                      >
+                        <ClipboardList className="w-3.5 h-3.5" />
+                        <span>Owner: Pharmacy Orders &amp; Cashback</span>
+                      </button>
+                    )}
+                  </div>
+
+                  <div>
+                    <h3 className="text-[11px] font-bold uppercase tracking-wider text-neutral-500 px-1 mb-1.5">
+                      Pharmacy Activity
+                    </h3>
+                    <div className="rounded-2xl bg-white border border-neutral-200/80 divide-y divide-neutral-100 overflow-hidden shadow-sm">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onClose();
+                          onOpenMedicalSection('orders');
+                        }}
+                        className="w-full flex items-center gap-3 px-3.5 py-3 hover:bg-neutral-50 transition-colors text-left cursor-pointer"
+                      >
+                        <span className="w-8 h-8 rounded-lg bg-[#E3F3F1] text-[#0F8B8D] flex items-center justify-center shrink-0">
+                          <Clock className="w-4 h-4" />
+                        </span>
+                        <span className="flex-1 min-w-0">
+                          <span className="block text-sm font-semibold text-[#0B2323]">Previous medical orders</span>
+                          <span className="block text-[11px] text-neutral-500">
+                            {Math.max(counts.medicalOrders, pharmacyOrderCount) > 0
+                              ? `${Math.max(counts.medicalOrders, pharmacyOrderCount)} ${Math.max(counts.medicalOrders, pharmacyOrderCount) === 1 ? 'order' : 'orders'}${user ? ' · Google synced' : ''}`
+                              : user
+                                ? 'Synced with your Google Account'
+                                : 'Nothing yet'}
+                          </span>
+                        </span>
+                        <ChevronRight className="w-4 h-4 text-neutral-400 shrink-0" />
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onClose();
+                          onOpenMedicalSection('fav');
+                        }}
+                        className="w-full flex items-center gap-3 px-3.5 py-3 hover:bg-neutral-50 transition-colors text-left cursor-pointer"
+                      >
+                        <span className="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
+                          <ListChecks className="w-4 h-4" />
+                        </span>
+                        <span className="flex-1 min-w-0">
+                          <span className="block text-sm font-semibold text-[#0B2323]">My lists &amp; family lists</span>
+                          <span className="block text-[11px] text-neutral-500">
+                            {counts.lists > 0
+                              ? `${counts.lists} ${counts.lists === 1 ? 'list' : 'lists'}`
+                              : 'Family lists like Father or Mother'}
+                          </span>
+                        </span>
+                        <ChevronRight className="w-4 h-4 text-neutral-400 shrink-0" />
+                      </button>
                     </div>
                   </div>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/15 text-[10.5px] font-semibold text-[#fef08a]">
-                    <Sparkles className="w-3 h-3" />
-                    <span>{user ? 'Google Synced' : 'Sign in to save'}</span>
-                  </span>
-                </div>
-                <div className="flex items-center gap-4 text-[11px] text-[#ccfbf1]">
-                  <span>Earned: ₹{Number(customerRecord?.totalCashbackEarned || 0).toFixed(0)}</span>
-                  <span>Used: ₹{Number(customerRecord?.totalCashbackRedeemed || 0).toFixed(0)}</span>
-                </div>
-                {customerRecord?.lastCashbackNote && (
-                  <p className="text-[11px] text-[#99f6e4] leading-snug">
-                    {customerRecord.lastCashbackNote}
-                  </p>
-                )}
-                {isAdmin && onOpenPharmacyOrders && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onClose();
-                      onOpenPharmacyOrders();
-                    }}
-                    className="w-full mt-1 py-2 px-3 rounded-xl bg-[#facc15] text-[#111111] hover:bg-[#eab308] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
-                  >
-                    <ClipboardList className="w-3.5 h-3.5" />
-                    <span>Owner: Pharmacy Orders &amp; Cashback</span>
-                  </button>
-                )}
-              </div>
+                </>
+              )}
 
-              {/* My Huda Activity */}
+              {activeHub === 'print' && (
+                <div>
+                  <h3 className="text-[11px] font-bold uppercase tracking-wider text-neutral-500 px-1 mb-1.5">
+                    Printing Activity
+                  </h3>
+                  <div className="rounded-2xl bg-white border border-neutral-200/80 divide-y divide-neutral-100 overflow-hidden shadow-sm">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onClose();
+                        onOpenPrintJobs();
+                      }}
+                      className="w-full flex items-center gap-3 px-3.5 py-3 hover:bg-neutral-50 transition-colors text-left cursor-pointer"
+                    >
+                      <span className="w-8 h-8 rounded-lg bg-yellow-100 text-yellow-800 flex items-center justify-center shrink-0">
+                        <Printer className="w-4 h-4" />
+                      </span>
+                      <span className="flex-1 min-w-0">
+                        <span className="block text-sm font-semibold text-[#0B2323]">My Print Jobs</span>
+                        <span className="block text-[11px] text-neutral-500">
+                          {user
+                            ? printJobCount > 0
+                              ? `${printJobCount} ${printJobCount === 1 ? 'job' : 'jobs'}${readyPrintJobCount > 0 ? ` · ${readyPrintJobCount} ready` : ''}`
+                              : 'No print jobs yet'
+                            : 'Sign in to view your print jobs'}
+                        </span>
+                      </span>
+                      <ChevronRight className="w-4 h-4 text-neutral-400 shrink-0" />
+                    </button>
+                    {onOpenPrintOrder && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onClose();
+                          onOpenPrintOrder();
+                        }}
+                        className="w-full flex items-center gap-3 px-3.5 py-3 hover:bg-neutral-50 transition-colors text-left cursor-pointer"
+                      >
+                        <span className="w-8 h-8 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
+                          <Upload className="w-4 h-4" />
+                        </span>
+                        <span className="flex-1 min-w-0">
+                          <span className="block text-sm font-semibold text-[#0B2323]">Upload &amp; Order Print</span>
+                          <span className="block text-[11px] text-neutral-500">PDF, image, DOCX or TXT</span>
+                        </span>
+                        <ChevronRight className="w-4 h-4 text-neutral-400 shrink-0" />
+                      </button>
+                    )}
+                    {isAdmin && onOpenPrintQueue && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onClose();
+                          onOpenPrintQueue();
+                        }}
+                        className="w-full flex items-center gap-3 px-3.5 py-3 hover:bg-amber-50/70 transition-colors text-left cursor-pointer"
+                      >
+                        <span className="w-8 h-8 rounded-lg bg-[#111111] text-[#facc15] flex items-center justify-center shrink-0">
+                          <ClipboardList className="w-4 h-4" />
+                        </span>
+                        <span className="flex-1 min-w-0">
+                          <span className="block text-sm font-semibold text-[#0B2323]">Owner: Shop Queue</span>
+                          <span className="block text-[11px] text-neutral-500">Manage incoming counter prints</span>
+                        </span>
+                        <ChevronRight className="w-4 h-4 text-neutral-400 shrink-0" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {activeHub === 'lab' && (
+                <div>
+                  <h3 className="text-[11px] font-bold uppercase tracking-wider text-neutral-500 px-1 mb-1.5">
+                    Lab Tests Details
+                  </h3>
+                  <div className="rounded-2xl bg-white border border-neutral-200/80 p-3.5 space-y-2 shadow-sm">
+                    <div className="flex items-start gap-3">
+                      <span className="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
+                        <FlaskConical className="w-4 h-4" />
+                      </span>
+                      <div className="min-w-0 flex-1 text-xs text-neutral-600 space-y-1">
+                        <div className="text-sm font-semibold text-[#0B2323]">Patient details for lab reports</div>
+                        <div>
+                          {ageSexLine || 'Add age & sex for accurate lab slips'}
+                          {profile.phone ? ` · ${profile.phone}` : ''}
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setView('edit')}
+                          className="text-xs font-semibold text-[#2563eb] hover:underline cursor-pointer"
+                        >
+                          Update patient details →
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {activeHub === 'groceries' && (
+                <div>
+                  <h3 className="text-[11px] font-bold uppercase tracking-wider text-neutral-500 px-1 mb-1.5">
+                    Groceries Details
+                  </h3>
+                  <div className="rounded-2xl bg-white border border-neutral-200/80 p-3.5 flex items-start gap-3 shadow-sm">
+                    <span className="w-8 h-8 rounded-lg bg-orange-100 text-orange-700 flex items-center justify-center shrink-0">
+                      <ShoppingBasket className="w-4 h-4" />
+                    </span>
+                    <div className="min-w-0 flex-1 text-xs text-neutral-600 space-y-1">
+                      <div className="text-sm font-semibold text-[#0B2323]">Grocery delivery contact</div>
+                      <div>{profile.phone || 'Add your phone number for shop coordination'}</div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {activeHub === 'food' && (
+                <div>
+                  <h3 className="text-[11px] font-bold uppercase tracking-wider text-neutral-500 px-1 mb-1.5">
+                    Food Delivery Details
+                  </h3>
+                  <div className="rounded-2xl bg-white border border-neutral-200/80 p-3.5 flex items-start gap-3 shadow-sm">
+                    <span className="w-8 h-8 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
+                      <UtensilsCrossed className="w-4 h-4" />
+                    </span>
+                    <div className="min-w-0 flex-1 text-xs text-neutral-600 space-y-1">
+                      <div className="text-sm font-semibold text-[#0B2323]">Kitchen &amp; rider contact</div>
+                      <div>{profile.phone || 'Add your phone number for order updates'}</div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {activeHub === 'parcel' && (
+                <div>
+                  <h3 className="text-[11px] font-bold uppercase tracking-wider text-neutral-500 px-1 mb-1.5">
+                    Parcel Details
+                  </h3>
+                  <div className="rounded-2xl bg-white border border-neutral-200/80 p-3.5 flex items-start gap-3 shadow-sm">
+                    <span className="w-8 h-8 rounded-lg bg-violet-100 text-violet-700 flex items-center justify-center shrink-0">
+                      <Package className="w-4 h-4" />
+                    </span>
+                    <div className="min-w-0 flex-1 text-xs text-neutral-600 space-y-1">
+                      <div className="text-sm font-semibold text-[#0B2323]">Pickup &amp; courier contact</div>
+                      <div>{profile.phone || 'Add your phone number for parcel pickups'}</div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {activeHub === 'cab' && (
+                <div>
+                  <h3 className="text-[11px] font-bold uppercase tracking-wider text-neutral-500 px-1 mb-1.5">
+                    Cab &amp; Auto Details
+                  </h3>
+                  <div className="rounded-2xl bg-white border border-neutral-200/80 p-3.5 flex items-start gap-3 shadow-sm">
+                    <span className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                      <Car className="w-4 h-4" />
+                    </span>
+                    <div className="min-w-0 flex-1 text-xs text-neutral-600 space-y-1">
+                      <div className="text-sm font-semibold text-[#0B2323]">Rider contact</div>
+                      <div>{profile.phone || 'Add your phone number for driver callbacks'}</div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {activeHub === 'partner' && onOpenPartnerPortal && (
+                <div>
+                  <h3 className="text-[11px] font-bold uppercase tracking-wider text-neutral-500 px-1 mb-1.5">
+                    Partner Account
+                  </h3>
+                  <div className="rounded-2xl bg-white border border-neutral-200/80 overflow-hidden shadow-sm">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onClose();
+                        onOpenPartnerPortal();
+                      }}
+                      className="w-full flex items-center gap-3 px-3.5 py-3 hover:bg-teal-50/70 transition-colors text-left cursor-pointer"
+                    >
+                      <span className="w-8 h-8 rounded-lg bg-[#063A3D] text-[#facc15] flex items-center justify-center shrink-0">
+                        <Store className="w-4 h-4" />
+                      </span>
+                      <span className="flex-1 min-w-0">
+                        <span className="block text-sm font-semibold text-[#0B2323]">
+                          Merchant / Driver Portal
+                        </span>
+                        <span className="block text-[11px] text-neutral-500">
+                          Manage shop listings, food, parcel, auto or cab
+                        </span>
+                      </span>
+                      <ChevronRight className="w-4 h-4 text-neutral-400 shrink-0" />
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* Common Saved Addresses (shared across all Huda services) */}
               <div>
                 <h3 className="text-[11px] font-bold uppercase tracking-wider text-neutral-500 px-1 mb-1.5">
-                  My Huda
+                  Shared Across Huda
                 </h3>
                 <div className="rounded-2xl bg-white border border-neutral-200/80 divide-y divide-neutral-100 overflow-hidden shadow-sm">
                   <button
@@ -505,100 +787,6 @@ export function ProfileDrawer({
                     </span>
                     <ChevronRight className="w-4 h-4 text-neutral-400 shrink-0" />
                   </button>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onClose();
-                      onOpenPrintJobs();
-                    }}
-                    className="w-full flex items-center gap-3 px-3.5 py-3 hover:bg-neutral-50 transition-colors text-left cursor-pointer"
-                  >
-                    <span className="w-8 h-8 rounded-lg bg-yellow-100 text-yellow-800 flex items-center justify-center shrink-0">
-                      <Printer className="w-4 h-4" />
-                    </span>
-                    <span className="flex-1 min-w-0">
-                      <span className="block text-sm font-semibold text-[#0B2323]">Print Desk jobs</span>
-                      <span className="block text-[11px] text-neutral-500">
-                        {user
-                          ? printJobCount > 0
-                            ? `${printJobCount} ${printJobCount === 1 ? 'job' : 'jobs'}`
-                            : 'No print jobs yet'
-                          : 'Sign in to view your print jobs'}
-                      </span>
-                    </span>
-                    <ChevronRight className="w-4 h-4 text-neutral-400 shrink-0" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onClose();
-                      onOpenMedicalSection('orders');
-                    }}
-                    className="w-full flex items-center gap-3 px-3.5 py-3 hover:bg-neutral-50 transition-colors text-left cursor-pointer"
-                  >
-                    <span className="w-8 h-8 rounded-lg bg-[#E3F3F1] text-[#0F8B8D] flex items-center justify-center shrink-0">
-                      <Clock className="w-4 h-4" />
-                    </span>
-                    <span className="flex-1 min-w-0">
-                      <span className="block text-sm font-semibold text-[#0B2323]">Previous medical orders</span>
-                      <span className="block text-[11px] text-neutral-500">
-                        {Math.max(counts.medicalOrders, pharmacyOrderCount) > 0
-                          ? `${Math.max(counts.medicalOrders, pharmacyOrderCount)} ${Math.max(counts.medicalOrders, pharmacyOrderCount) === 1 ? 'order' : 'orders'}${user ? ' · Google synced' : ''}`
-                          : user
-                            ? 'Synced with your Google Account'
-                            : 'Nothing yet'}
-                      </span>
-                    </span>
-                    <ChevronRight className="w-4 h-4 text-neutral-400 shrink-0" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onClose();
-                      onOpenMedicalSection('fav');
-                    }}
-                    className="w-full flex items-center gap-3 px-3.5 py-3 hover:bg-neutral-50 transition-colors text-left cursor-pointer"
-                  >
-                    <span className="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
-                      <ListChecks className="w-4 h-4" />
-                    </span>
-                    <span className="flex-1 min-w-0">
-                      <span className="block text-sm font-semibold text-[#0B2323]">My lists &amp; family lists</span>
-                      <span className="block text-[11px] text-neutral-500">
-                        {counts.lists > 0
-                          ? `${counts.lists} ${counts.lists === 1 ? 'list' : 'lists'}`
-                          : 'Family lists like Father or Mother'}
-                      </span>
-                    </span>
-                    <ChevronRight className="w-4 h-4 text-neutral-400 shrink-0" />
-                  </button>
-
-                  {onOpenPartnerPortal && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        onClose();
-                        onOpenPartnerPortal();
-                      }}
-                      className="w-full flex items-center gap-3 px-3.5 py-3 hover:bg-teal-50/70 transition-colors text-left cursor-pointer"
-                    >
-                      <span className="w-8 h-8 rounded-lg bg-[#063A3D] text-[#facc15] flex items-center justify-center shrink-0">
-                        <Store className="w-4 h-4" />
-                      </span>
-                      <span className="flex-1 min-w-0">
-                        <span className="block text-sm font-semibold text-[#0B2323]">
-                          Merchant / Driver Portal
-                        </span>
-                        <span className="block text-[11px] text-neutral-500">
-                          Register shop, food, parcel, auto or cab services
-                        </span>
-                      </span>
-                      <ChevronRight className="w-4 h-4 text-neutral-400 shrink-0" />
-                    </button>
-                  )}
                 </div>
               </div>
 
@@ -634,31 +822,33 @@ export function ProfileDrawer({
                     </div>
                   </div>
 
-                  <div>
-                    <div className="text-xs font-semibold text-neutral-700 mb-1.5">Appearance (Medical)</div>
-                    <div className="grid grid-cols-3 gap-1.5">
-                      {(
-                        [
-                          { id: 'light', label: 'Light' },
-                          { id: 'dark', label: 'Dark' },
-                          { id: 'auto', label: 'Auto' },
-                        ] as { id: HudaTheme; label: string }[]
-                      ).map((opt) => (
-                        <button
-                          key={opt.id}
-                          type="button"
-                          onClick={() => updatePrefs({ theme: opt.id })}
-                          className={`py-1.5 px-2 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
-                            prefs.theme === opt.id
-                              ? 'bg-[#0a0a0a] text-white border-[#0a0a0a]'
-                              : 'bg-neutral-50 text-neutral-700 border-neutral-200 hover:bg-neutral-100'
-                          }`}
-                        >
-                          {opt.label}
-                        </button>
-                      ))}
+                  {activeHub === 'medical' && (
+                    <div>
+                      <div className="text-xs font-semibold text-neutral-700 mb-1.5">Appearance (Medical)</div>
+                      <div className="grid grid-cols-3 gap-1.5">
+                        {(
+                          [
+                            { id: 'light', label: 'Light' },
+                            { id: 'dark', label: 'Dark' },
+                            { id: 'auto', label: 'Auto' },
+                          ] as { id: HudaTheme; label: string }[]
+                        ).map((opt) => (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            onClick={() => updatePrefs({ theme: opt.id })}
+                            className={`py-1.5 px-2 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
+                              prefs.theme === opt.id
+                                ? 'bg-[#0a0a0a] text-white border-[#0a0a0a]'
+                                : 'bg-neutral-50 text-neutral-700 border-neutral-200 hover:bg-neutral-100'
+                            }`}
+                          >
+                            {opt.label}
+                          </button>
+                        ))}
+                      </div>
                     </div>
-                  </div>
+                  )}
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
@@ -1006,7 +1196,7 @@ export function ProfileDrawer({
               </div>
 
               <p className="text-[11px] text-neutral-500 px-1 leading-relaxed">
-                Saved once and shared across all Huda services (Medical, Lab Test, Groceries, Food, Parcel, Cab &amp; Print Desk) for faster requests, lab reports, and delivery contact. Stored only on this device.
+                Saved once and shared across all Huda services (Pharmacy, Lab Tests, Groceries, Food, Courier, Rides &amp; Printing) for faster requests, lab reports, and delivery contact. Stored only on this device.
               </p>
 
               <button
@@ -1130,14 +1320,14 @@ export function ProfileDrawer({
                     className="w-full px-3 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-[#0F8B8D] bg-white"
                   >
                     <option>General / App</option>
-                    <option>Medical</option>
-                    <option>Lab Test</option>
+                    <option>Pharmacy</option>
+                    <option>Lab Tests</option>
                     <option>Groceries</option>
                     <option>Food</option>
-                    <option>Parcel</option>
-                    <option>Cab &amp; Auto</option>
-                    <option>Print Desk</option>
-                    <option>Partner Portal</option>
+                    <option>Courier</option>
+                    <option>Rides</option>
+                    <option>Printing</option>
+                    <option>Partners</option>
                   </select>
                 </div>
 

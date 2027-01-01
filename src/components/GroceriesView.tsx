@@ -289,7 +289,7 @@ export function GroceriesView({
             onClick={onGoToMedical}
             className="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#E3F3F1] text-[#0B6F71] hover:bg-[#d2ebe8] transition-colors cursor-pointer"
           >
-            Browse Medical
+            Browse Pharmacy
           </button>
           <button
             type="button"
@@ -297,7 +297,7 @@ export function GroceriesView({
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-neutral-100 text-neutral-800 hover:bg-neutral-200 transition-colors cursor-pointer"
           >
             <Printer className="w-3.5 h-3.5" />
-            <span>Print Desk</span>
+            <span>Printing</span>
           </button>
         </div>
       </div>
