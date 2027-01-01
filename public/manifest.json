@@ -1,0 +1,58 @@
+{
+  "id": "/",
+  "name": "Huda App — Seven Wells & Nearby",
+  "short_name": "Huda App",
+  "description": "Connecting Seven Wells and nearby Chennai with local pharmacies, diagnostic labs, grocery stores, and print shops.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f6f2",
+  "theme_color": "#063A3D",
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Medical",
+      "short_name": "Medical",
+      "url": "/pharmacy",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Print Desk",
+      "short_name": "Print",
+      "url": "/print",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Lab Test",
+      "short_name": "Lab Test",
+      "url": "/lab",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Groceries",
+      "short_name": "Groceries",
+      "url": "/grocery",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192" }]
+    }
+  ]
+}

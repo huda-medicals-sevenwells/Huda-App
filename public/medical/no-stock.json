@@ -1,0 +1,51 @@
+{
+  "about": "Products the pharmacy does not have in stock right now. They are NOT shown on the site. To restock: update photo and price here, then move the entry into shop-products.json.",
+  "items": [
+    {
+      "id": "eno-regular",
+      "name": "Eno Regular Sachet",
+      "cat": "Digestion",
+      "ref": "Eno Regular Sachet",
+      "image": "images/shop/eno-regular.jpg",
+      "reference": {
+        "manufacturer": "Glaxo",
+        "mrp": 10.0,
+        "unit": "TABS"
+      },
+      "status": "no stock",
+      "removed_from_shop": "2026-12-22",
+      "note": "Not stocked right now. When stock arrives: add the photo (eno-regular.jpg), check the price, then move this entry back into shop-products.json."
+    },
+    {
+      "id": "b-sunflairttintedsunscreen",
+      "name": "Sunflair-t-tinted Sunscreen",
+      "cat": "Skin care",
+      "k": "fmcg",
+      "bill_name": "SUNFLAIR-T-TINTED SUNSCREEN",
+      "manufacturer": "VAKU",
+      "pack": "60 GMS",
+      "mrp": 395.0,
+      "special_price": 366,
+      "image": "images/shop/b-sunflairttintedsunscreen.jpg",
+      "status": "no stock",
+      "removed_from_shop": "2026-12-25",
+      "note": "Removed from the shop (no photo found, not stocked now). To restock: add the photo, check the price, then put this entry back into special-items.json (use the fields k, cat, bn, m, pk, mrp, sp)."
+    },
+    {
+      "id": "b-ribovin10mg",
+      "name": "Ribovin 10mg",
+      "cat": "Vitamins & energy",
+      "k": "med",
+      "bill_name": "RIBOVIN 10MG",
+      "manufacturer": "Medi Biotech India Pvt Ltd",
+      "pack": "10'S",
+      "mrp": 4.92,
+      "special_price": 4.92,
+      "composition": "Riboflavin 10 mg",
+      "image": "images/shop/b-ribovin10mg.jpg",
+      "status": "no stock",
+      "removed_from_shop": "2026-12-26",
+      "note": "Removed from the shop (no clean photo found). To restock: add a clean photo, check the price, then put this entry back into special-items.json."
+    }
+  ]
+}
