@@ -287,3 +287,118 @@ export const FINISHING_LABEL: Record<FinishingOption, string> = {
   softbind: 'Soft cover binding',
   laminate: 'Lamination',
 };
+
+export type PharmacyDeliveryMode = 'delivery' | 'pickup';
+export type PharmacyRxHow = 'none' | 'app' | 'store';
+export type PharmacyOrderStatus =
+  | 'pending'
+  | 'confirmed'
+  | 'preparing'
+  | 'ready'
+  | 'out_for_delivery'
+  | 'completed'
+  | 'cancelled';
+
+export interface CustomerRecord {
+  uid: string;
+  name: string;
+  email: string;
+  phone: string;
+  age: string;
+  sex: '' | 'Male' | 'Female' | 'Other';
+  defaultAddressLabel: string;
+  defaultAddressText: string;
+  cashbackBalance: number;
+  totalCashbackEarned: number;
+  totalCashbackRedeemed: number;
+  orderCount: number;
+  lastCashbackNote: string;
+  createdAt?: Timestamp | Date | null;
+  updatedAt?: Timestamp | Date | null;
+}
+
+export interface CustomerAddressDoc {
+  addrId: string;
+  customerId: string;
+  label: string;
+  text: string;
+  hasCoords: boolean;
+  lat: number;
+  lng: number;
+  isDefault: boolean;
+  updatedAt?: Timestamp | Date | null;
+}
+
+export interface CustomerMedListDoc {
+  listId: string;
+  customerId: string;
+  name: string;
+  who: string;
+  itemLines: string[];
+  updatedAt?: Timestamp | Date | null;
+}
+
+export interface PharmacyOrder {
+  orderId: string;
+  orderNumber: string;
+  customerId: string;
+  customerName: string;
+  customerEmail: string;
+  customerPhone: string;
+  patientName: string;
+  patientMeta: string;
+  doctorName: string;
+  deliveryMode: PharmacyDeliveryMode;
+  addressLabel: string;
+  addressText: string;
+  addressMapUrl: string;
+  itemLines: string[];
+  itemCount: number;
+  rxNeeded: boolean;
+  rxHow: PharmacyRxHow;
+  rxFileId: string;
+  rxFileName: string;
+  notes: string;
+  refillMonthly: boolean;
+  redeemRequested: boolean;
+  status: PharmacyOrderStatus;
+  billAmount: number;
+  cashbackEarned: number;
+  cashbackRedeemed: number;
+  paymentMethod: PaymentMethod;
+  paymentStatus: PaymentStatus;
+  ownerNote: string;
+  createdAt?: Timestamp | Date | null;
+  updatedAt?: Timestamp | Date | null;
+}
+
+export interface PharmacyOrderSubmitPayload {
+  localOrderNo?: string;
+  itemsSummaryLines: string[];
+  itemCount: number;
+  deliveryMode: PharmacyDeliveryMode;
+  addressLabel?: string;
+  addressText?: string;
+  addressMapUrl?: string;
+  patientName?: string;
+  patientMeta?: string;
+  doctorName?: string;
+  notes?: string;
+  refillMonthly?: boolean;
+  rxNeeded?: boolean;
+  rxHow?: PharmacyRxHow;
+  rxFileId?: string;
+  rxFileName?: string;
+  redeemRequested?: boolean;
+}
+
+export const PHARMACY_STATUS_LABEL: Record<PharmacyOrderStatus, string> = {
+  pending: 'Pending Review',
+  confirmed: 'Confirmed',
+  preparing: 'Packing Medicines',
+  ready: 'Ready for Pickup',
+  out_for_delivery: 'Out for Delivery',
+  completed: 'Completed',
+  cancelled: 'Cancelled',
+};
+

@@ -498,5 +498,291 @@ service cloud.firestore {
         && isValidUid(uid)
         && (request.auth.uid == uid || isAdmin());
     }
+
+    // ---- CustomerRecord validation blueprint ----
+    function isValidCustomerRecord(data, uid) {
+      return data.keys().hasAll([
+          'uid', 'name', 'email', 'phone', 'age', 'sex',
+          'defaultAddressLabel', 'defaultAddressText',
+          'cashbackBalance', 'totalCashbackEarned', 'totalCashbackRedeemed',
+          'orderCount', 'lastCashbackNote', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'name', 'email', 'phone', 'age', 'sex',
+          'defaultAddressLabel', 'defaultAddressText',
+          'cashbackBalance', 'totalCashbackEarned', 'totalCashbackRedeemed',
+          'orderCount', 'lastCashbackNote', 'createdAt', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == uid && isValidUid(data.uid)
+        && data.name is string && data.name.size() <= 80
+        && data.email is string && data.email.size() <= 100
+        && data.phone is string && data.phone.size() <= 20
+        && data.age is string && data.age.size() <= 10
+        && data.sex is string && data.sex in ['', 'Male', 'Female', 'Other']
+        && data.defaultAddressLabel is string && data.defaultAddressLabel.size() <= 30
+        && data.defaultAddressText is string && data.defaultAddressText.size() <= 250
+        && data.cashbackBalance is number && data.cashbackBalance >= 0 && data.cashbackBalance <= 100000
+        && data.totalCashbackEarned is number && data.totalCashbackEarned >= 0 && data.totalCashbackEarned <= 500000
+        && data.totalCashbackRedeemed is number && data.totalCashbackRedeemed >= 0 && data.totalCashbackRedeemed <= 500000
+        && data.orderCount is number && data.orderCount >= 0 && data.orderCount <= 100000
+        && data.lastCashbackNote is string && data.lastCashbackNote.size() <= 240
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCustomerAddress(data, uid, addrId) {
+      return data.keys().hasAll([
+          'addrId', 'customerId', 'label', 'text', 'hasCoords', 'lat', 'lng', 'isDefault', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'addrId', 'customerId', 'label', 'text', 'hasCoords', 'lat', 'lng', 'isDefault', 'updatedAt'
+        ])
+        && data.addrId is string && data.addrId == addrId && isValidId(data.addrId)
+        && data.customerId is string && data.customerId == uid && isValidUid(data.customerId)
+        && data.label is string && data.label.size() <= 30
+        && data.text is string && data.text.size() <= 250
+        && data.hasCoords is bool
+        && data.lat is number && data.lat >= -90 && data.lat <= 90
+        && data.lng is number && data.lng >= -180 && data.lng <= 180
+        && data.isDefault is bool
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCustomerMedList(data, uid, listId) {
+      return data.keys().hasAll([
+          'listId', 'customerId', 'name', 'who', 'itemLines', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'listId', 'customerId', 'name', 'who', 'itemLines', 'updatedAt'
+        ])
+        && data.listId is string && data.listId == listId && isValidId(data.listId)
+        && data.customerId is string && data.customerId == uid && isValidUid(data.customerId)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 40
+        && data.who is string && data.who.size() <= 30
+        && data.itemLines is list && data.itemLines.size() <= 40
+        && (data.itemLines.size() == 0 || data.itemLines[0] is string)
+        && data.updatedAt is timestamp;
+    }
+
+    // ---- Customers & Cashback Wallet (PII isolated to customer UID or pharmacy owner) ----
+    match /customers/{uid} {
+      allow get: if isVerified() && isValidUid(uid) && (request.auth.uid == uid || isAdmin());
+      allow list: if isVerified() && isAdmin();
+
+      allow create: if isVerified()
+        && isValidUid(uid)
+        && request.auth.uid == uid
+        && isValidCustomerRecord(incoming(), uid)
+        && incoming().cashbackBalance == 0
+        && incoming().totalCashbackEarned == 0
+        && incoming().totalCashbackRedeemed == 0
+        && incoming().orderCount == 0
+        && incoming().lastCashbackNote == ''
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerified()
+        && isValidUid(uid)
+        && isValidCustomerRecord(incoming(), uid)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (
+            request.auth.uid == uid
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'name', 'email', 'phone', 'age', 'sex',
+              'defaultAddressLabel', 'defaultAddressText', 'updatedAt'
+            ])
+          )
+          || (
+            isAdmin()
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'cashbackBalance', 'totalCashbackEarned', 'totalCashbackRedeemed',
+              'orderCount', 'lastCashbackNote', 'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if false;
+
+      match /addresses/{addrId} {
+        allow get: if isVerified()
+          && isValidUid(uid)
+          && isValidId(addrId)
+          && (request.auth.uid == uid || isAdmin());
+
+        allow list: if isVerified()
+          && isValidUid(uid)
+          && (request.auth.uid == uid || isAdmin());
+
+        allow create: if isVerified()
+          && isValidUid(uid)
+          && isValidId(addrId)
+          && request.auth.uid == uid
+          && isValidCustomerAddress(incoming(), uid, addrId)
+          && incoming().updatedAt == request.time
+          && existsAfter(/databases/$(database)/documents/customers/$(uid));
+
+        allow update: if isVerified()
+          && isValidUid(uid)
+          && isValidId(addrId)
+          && request.auth.uid == uid
+          && isValidCustomerAddress(incoming(), uid, addrId)
+          && incoming().addrId == existing().addrId
+          && incoming().customerId == existing().customerId
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'label', 'text', 'hasCoords', 'lat', 'lng', 'isDefault', 'updatedAt'
+          ]);
+
+        allow delete: if isVerified()
+          && isValidUid(uid)
+          && isValidId(addrId)
+          && (request.auth.uid == uid || isAdmin());
+      }
+
+      match /lists/{listId} {
+        allow get: if isVerified()
+          && isValidUid(uid)
+          && isValidId(listId)
+          && (request.auth.uid == uid || isAdmin());
+
+        allow list: if isVerified()
+          && isValidUid(uid)
+          && (request.auth.uid == uid || isAdmin());
+
+        allow create: if isVerified()
+          && isValidUid(uid)
+          && isValidId(listId)
+          && request.auth.uid == uid
+          && isValidCustomerMedList(incoming(), uid, listId)
+          && incoming().updatedAt == request.time
+          && existsAfter(/databases/$(database)/documents/customers/$(uid));
+
+        allow update: if isVerified()
+          && isValidUid(uid)
+          && isValidId(listId)
+          && request.auth.uid == uid
+          && isValidCustomerMedList(incoming(), uid, listId)
+          && incoming().listId == existing().listId
+          && incoming().customerId == existing().customerId
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'who', 'itemLines', 'updatedAt'
+          ]);
+
+        allow delete: if isVerified()
+          && isValidUid(uid)
+          && isValidId(listId)
+          && (request.auth.uid == uid || isAdmin());
+      }
+    }
+
+    // ---- PharmacyOrder validation blueprint ----
+    function isValidPharmacyOrder(data, orderId) {
+      return data.keys().hasAll([
+          'orderId', 'orderNumber', 'customerId', 'customerName', 'customerEmail',
+          'customerPhone', 'patientName', 'patientMeta', 'doctorName',
+          'deliveryMode', 'addressLabel', 'addressText', 'addressMapUrl',
+          'itemLines', 'itemCount', 'rxNeeded', 'rxHow', 'rxFileId', 'rxFileName',
+          'notes', 'refillMonthly', 'redeemRequested', 'status', 'billAmount',
+          'cashbackEarned', 'cashbackRedeemed', 'paymentMethod', 'paymentStatus',
+          'ownerNote', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'orderId', 'orderNumber', 'customerId', 'customerName', 'customerEmail',
+          'customerPhone', 'patientName', 'patientMeta', 'doctorName',
+          'deliveryMode', 'addressLabel', 'addressText', 'addressMapUrl',
+          'itemLines', 'itemCount', 'rxNeeded', 'rxHow', 'rxFileId', 'rxFileName',
+          'notes', 'refillMonthly', 'redeemRequested', 'status', 'billAmount',
+          'cashbackEarned', 'cashbackRedeemed', 'paymentMethod', 'paymentStatus',
+          'ownerNote', 'createdAt', 'updatedAt'
+        ])
+        && data.orderId is string && data.orderId == orderId && isValidId(data.orderId)
+        && data.orderNumber is string && data.orderNumber.size() >= 2 && data.orderNumber.size() <= 24 && data.orderNumber.matches('^[A-Z0-9\\-]+$')
+        && isValidUid(data.customerId)
+        && data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 80
+        && data.customerEmail is string && data.customerEmail.size() <= 100
+        && data.customerPhone is string && data.customerPhone.size() <= 20
+        && data.patientName is string && data.patientName.size() <= 60
+        && data.patientMeta is string && data.patientMeta.size() <= 80
+        && data.doctorName is string && data.doctorName.size() <= 60
+        && data.deliveryMode is string && data.deliveryMode in ['delivery', 'pickup']
+        && data.addressLabel is string && data.addressLabel.size() <= 30
+        && data.addressText is string && data.addressText.size() <= 250
+        && data.addressMapUrl is string && data.addressMapUrl.size() <= 160
+        && data.itemLines is list && data.itemLines.size() >= 1 && data.itemLines.size() <= 50 && data.itemLines[0] is string
+        && data.itemCount is number && data.itemCount >= 1 && data.itemCount <= 1000
+        && data.rxNeeded is bool
+        && data.rxHow is string && data.rxHow in ['none', 'app', 'store']
+        && data.rxFileId is string && data.rxFileId.size() <= 64 && data.rxFileId.matches('^[a-zA-Z0-9\\-]*$')
+        && data.rxFileName is string && data.rxFileName.size() <= 160
+        && data.notes is string && data.notes.size() <= 300
+        && data.refillMonthly is bool
+        && data.redeemRequested is bool
+        && data.status is string && data.status in [
+          'pending', 'confirmed', 'preparing', 'ready', 'out_for_delivery', 'completed', 'cancelled'
+        ]
+        && data.billAmount is number && data.billAmount >= 0 && data.billAmount <= 100000
+        && data.cashbackEarned is number && data.cashbackEarned >= 0 && data.cashbackEarned <= 10000
+        && data.cashbackRedeemed is number && data.cashbackRedeemed >= 0 && data.cashbackRedeemed <= 10000
+        && data.paymentMethod is string && data.paymentMethod in ['upi', 'cash']
+        && data.paymentStatus is string && data.paymentStatus in ['unpaid', 'paid']
+        && data.ownerNote is string && data.ownerNote.size() <= 300
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // ---- In-App Pharmacy Orders & Rx Photo Submissions ----
+    match /pharmacyOrders/{orderId} {
+      allow get: if isVerified()
+        && isValidId(orderId)
+        && (isAdmin() || existing().customerId == request.auth.uid);
+
+      allow list: if isVerified()
+        && (isAdmin() || existing().customerId == request.auth.uid);
+
+      allow create: if isVerified()
+        && isValidId(orderId)
+        && isValidPharmacyOrder(incoming(), orderId)
+        && incoming().customerId == request.auth.uid
+        && incoming().status == 'pending'
+        && incoming().billAmount == 0
+        && incoming().cashbackEarned == 0
+        && incoming().cashbackRedeemed == 0
+        && incoming().paymentStatus == 'unpaid'
+        && incoming().ownerNote == ''
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerified()
+        && isValidId(orderId)
+        && isValidPharmacyOrder(incoming(), orderId)
+        && incoming().orderId == existing().orderId
+        && incoming().orderNumber == existing().orderNumber
+        && incoming().customerId == existing().customerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (
+            isAdmin()
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'status', 'billAmount', 'cashbackEarned', 'cashbackRedeemed',
+              'paymentMethod', 'paymentStatus', 'ownerNote', 'updatedAt'
+            ])
+          )
+          || (
+            existing().customerId == request.auth.uid
+            && existing().status == 'pending'
+            && incoming().status == 'cancelled'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isVerified()
+        && isValidId(orderId)
+        && isAdmin();
+    }
   }
 }

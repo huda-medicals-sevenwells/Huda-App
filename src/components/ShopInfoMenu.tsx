@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ChevronRight, Info, Mail, MapPin, MessageCircle, Phone, ShieldCheck, UserPlus, Users } from 'lucide-react';
+import { ChevronRight, ClipboardList, Info, Mail, MapPin, MessageCircle, Phone, ShieldCheck, UserPlus, Users } from 'lucide-react';
 import type { ComplianceTab } from './ComplianceModal';
 
 interface ShopInfoMenuProps {
@@ -8,6 +8,8 @@ interface ShopInfoMenuProps {
   onOpenCompliance?: (tab: ComplianceTab) => void;
   onOpenPartners?: () => void;
   onOpenPartnerPortal?: () => void;
+  isAdmin?: boolean;
+  onOpenPharmacyOrders?: () => void;
 }
 
 type MenuSection = '' | 'partner' | 'about';
@@ -17,7 +19,7 @@ const SECTION_TITLES: Record<Exclude<MenuSection, ''>, string> = {
   about: 'About Huda',
 };
 
-export function ShopInfoMenu({ open, onClose, onOpenCompliance, onOpenPartners, onOpenPartnerPortal }: ShopInfoMenuProps) {
+export function ShopInfoMenu({ open, onClose, onOpenCompliance, onOpenPartners, onOpenPartnerPortal, isAdmin = false, onOpenPharmacyOrders }: ShopInfoMenuProps) {
   const [section, setSection] = useState<MenuSection>('');
 
   useEffect(() => {
@@ -66,6 +68,30 @@ export function ShopInfoMenu({ open, onClose, onOpenCompliance, onOpenPartners, 
             <span className="font-semibold text-[15px] text-[#0B2323]">
               {SECTION_TITLES[section]}
             </span>
+            {isAdmin && onOpenPharmacyOrders && (
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  handleClose();
+                  onOpenPharmacyOrders();
+                }}
+                className="w-full flex items-center gap-3 px-2.5 py-2.5 rounded-xl bg-amber-50/70 hover:bg-amber-100/70 transition-colors text-left cursor-pointer"
+              >
+                <span className="w-9 h-9 rounded-full bg-[#063A3D] text-[#facc15] flex items-center justify-center shrink-0">
+                  <ClipboardList className="w-4 h-4" />
+                </span>
+                <span className="flex-1 min-w-0">
+                  <span className="block text-sm font-bold text-[#0B2323]">
+                    Pharmacy Orders &amp; Cashback
+                  </span>
+                  <span className="block text-[11.5px] text-[#4F6868]">
+                    Process customer orders, Rx photos &amp; wallets
+                  </span>
+                </span>
+                <ChevronRight className="w-4 h-4 text-[#4F6868] shrink-0" />
+              </button>
+            )}
           </div>
         )}
 

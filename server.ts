@@ -223,7 +223,7 @@ function detectAllowedContentType(
 }
 
 function isOwnerAdmin(user: VerifiedUser): boolean {
-  return user.emailVerified && user.email === OWNER_EMAIL;
+  return user.emailVerified && user.email.toLowerCase() === OWNER_EMAIL.toLowerCase();
 }
 
 async function startServer(): Promise<void> {
@@ -439,6 +439,73 @@ async function startServer(): Promise<void> {
         `    <meta property="og:url" content="${absUrl}" />\n    <link rel="canonical" href="${absUrl}" />\n  </head>`,
       );
   };
+
+  // Google Play Store TWA (Trusted Web Activity) Digital Asset Links verification
+  app.get('/.well-known/assetlinks.json', (_req: Request, res: Response) => {
+    const pkg = (process.env.TWA_PACKAGE_NAME || '').trim();
+    const rawFingerprints = (process.env.TWA_SHA256_FINGERPRINTS || '').trim();
+    const fingerprints = rawFingerprints
+      .split(',')
+      .map((s) => s.trim())
+      .filter((s) => /^([0-9A-F]{2}:){31}[0-9A-F]{2}$/i.test(s));
+
+    res.setHeader('Cache-Control', 'no-cache');
+    if (!pkg || !/^[a-zA-Z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)+$/.test(pkg) || fingerprints.length === 0) {
+      res.json([]);
+      return;
+    }
+
+    res.json([
+      {
+        relation: ['delegate_permission/common.handle_all_urls'],
+        target: {
+          namespace: 'android_app',
+          package_name: pkg,
+          sha256_cert_fingerprints: fingerprints,
+        },
+      },
+    ]);
+  });
+
+  // Search & Google AdsBot crawler rules
+  app.get('/robots.txt', (req: Request, res: Response) => {
+    const origin = resolvePublicOrigin(req);
+    const lines = [
+      'User-agent: *',
+      'Allow: /',
+      'Disallow: /api/',
+      ...(origin ? [`Sitemap: ${origin}/sitemap.xml`] : []),
+    ];
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.type('text/plain').send(`${lines.join('\n')}\n`);
+  });
+
+  // Dynamic XML sitemap for Google Search & Google Ads landing pages
+  app.get('/sitemap.xml', (req: Request, res: Response) => {
+    const origin = resolvePublicOrigin(req);
+    if (!origin) {
+      res.status(404).type('text/plain').send('Origin unavailable');
+      return;
+    }
+    const routes = [
+      '/',
+      '/pharmacy',
+      '/lab',
+      '/grocery',
+      '/food',
+      '/parcel',
+      '/cab',
+      '/print',
+      '/partner',
+      '/medical/privacy.html',
+    ];
+    const urls = routes
+      .map((p) => `  <url><loc>${escapeHtmlAttr(`${origin}${p}`)}</loc></url>`)
+      .join('\n');
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.type('application/xml').send(xml);
+  });
 
   if (process.env.NODE_ENV === 'production') {
     const distDir = path.resolve(process.cwd(), 'dist');

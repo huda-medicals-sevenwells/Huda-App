@@ -1,6 +1,6 @@
 {
   "name": "Huda App",
-  "description": "Self-service QR document printing and live print shop counter queue.",
+  "description": "Huda (Arabic: Guidance / Right path) — Guidance for small businesses and basic daily needs of people (Pharmacy, Lab, Groceries, Food, Parcel, Cab, Print Desk).",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

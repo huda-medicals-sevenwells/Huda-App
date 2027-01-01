@@ -1122,15 +1122,33 @@
   /* ---- Profile: Previous orders and My lists are their own pages, no tabs (Dec 11) ---- */
   #favPage #favTabs{ display:none !important; }
   .od-card{ background:var(--white); border:1px solid rgba(11,35,35,0.1); border-radius:18px; padding:14px 14px 12px; margin-bottom:14px; }
-  .od-top{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+  .od-top{ display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
   .od-date{ font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(15px*var(--ts,1)); }
   .od-no{ font-size:calc(12.5px*var(--ts,1)); color:#4F6868; font-weight:600; }
-  .od-n{ font-size:calc(12.5px*var(--ts,1)); color:#4F6868; margin:2px 0 8px; }
+  .od-status{ display:inline-block; padding:3px 9px; border-radius:999px; font-size:calc(11px*var(--ts,1)); font-weight:700; background:#E3F3F1; color:#0B5B5D; }
+  .od-status.pending{ background:#FFF3D6; color:#8A5600; }
+  .od-status.confirmed,.od-status.preparing{ background:#E3EEF9; color:#1D4E89; }
+  .od-status.ready,.od-status.out_for_delivery{ background:#E1F5E8; color:#1B6B3A; }
+  .od-status.completed{ background:#0B5B5D; color:#FFFFFF; }
+  .od-status.cancelled{ background:#FBE5E5; color:#C1272D; }
+  .od-bill{ display:flex; flex-wrap:wrap; gap:8px 12px; margin:8px 0 4px; padding:8px 10px; border-radius:10px; background:var(--paper); font-size:calc(12px*var(--ts,1)); color:var(--ink); }
+  .od-bill b{ color:var(--teal-deep); }
+  .od-n{ font-size:calc(12.5px*var(--ts,1)); color:#4F6868; margin:4px 0 8px; }
   .od-it{ display:flex; justify-content:space-between; gap:10px; padding:7px 0; border-top:1px solid rgba(11,35,35,0.07); font-size:calc(14px*var(--ts,1)); }
   .od-it span:first-child{ min-width:0; overflow-wrap:anywhere; }
   .od-it span:last-child{ flex:0 0 auto; color:#4F6868; font-weight:600; }
   .od-act{ display:flex; flex-direction:column; gap:8px; margin-top:10px; }
   .od-act a.le-sec{ display:block; text-align:center; text-decoration:none; margin:0; }
+  .pf-wallet{ margin:0 0 14px; padding:14px; border-radius:16px; background:linear-gradient(135deg,#0B5B5D 0%,#0F8B8D 100%); color:#FFFFFF; }
+  .pf-wallet-top{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .pf-wallet-bal{ font-family:'Poppins',sans-serif; font-size:calc(26px*var(--ts,1)); font-weight:800; line-height:1.15; }
+  .pf-wallet-lbl{ font-size:calc(11.5px*var(--ts,1)); opacity:0.9; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; }
+  .pf-wallet-meta{ display:flex; gap:14px; margin-top:8px; font-size:calc(12px*var(--ts,1)); opacity:0.92; }
+  .rx-up-btn{ margin-top:8px; width:100%; padding:10px 14px; border-radius:10px; border:1.5px dashed var(--teal-deep); background:var(--surface-tint); color:var(--teal-deep); font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(13px*var(--ts,1)); cursor:pointer; }
+  .rx-attached{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px; padding:8px 10px; border-radius:10px; background:#E7F4EC; border:1px solid #8CC3A0; color:#1B6B3A; font-size:calc(12.5px*var(--ts,1)); font-weight:600; }
+  .rx-attached button{ border:none; background:none; color:#C1272D; font-weight:700; cursor:pointer; font-size:calc(12px*var(--ts,1)); }
+  .cb-redeem{ display:flex; align-items:center; gap:10px; margin-top:10px; padding:11px 13px; border-radius:12px; background:#FFF8EA; border:1px solid #E4A12B; color:#0B2323; font-size:calc(13px*var(--ts,1)); cursor:pointer; }
+  .cb-redeem input{ width:18px; height:18px; accent-color:var(--teal-deep); }
   /* ---- Category strip at the bottom (phones, Dec 18): sits above the bottom bar; hides on scroll down, returns on scroll up; swipe up on it opens All categories ---- */
   .cat-grab{ display:none; }
   @media (max-width: 699px){
@@ -1460,11 +1478,10 @@
     .wordmark{ order:1; flex:0 0 auto; width:var(--wmw); margin:0; text-align:left; }
     .locstrip{ order:2; position:static; flex:0 0 var(--locw); width:var(--locw); height:40px; margin:0; padding:0 8px; border:none; border-radius:8px; }
     .locstrip:hover{ background:rgba(11,35,35,0.06); }
-    #hdrUpBtn{ order:3; margin-left:auto; }
     #hdr::after{ content:''; order:4; flex:0 0 56px; }
     #hdr .hdr-right{ display:none; }
     .top-bar{ padding:0; height:0; background:none; box-shadow:none; pointer-events:none; z-index:60; }
-    .top-bar .top-srch{ position:fixed; pointer-events:auto; top:calc((var(--hdr-keep) - 40px) / 2); left:calc(var(--hp) + var(--wmw) + var(--locw) + 24px); right:calc(var(--hp) + 108px); width:auto; height:40px; max-width:none; margin:0; z-index:104; }
+    .top-bar .top-srch{ position:fixed; pointer-events:auto; top:calc((var(--hdr-keep) - 40px) / 2); left:calc(var(--hp) + var(--wmw) + var(--locw) + 24px); right:calc(var(--hp) + 64px); width:auto; height:40px; max-width:none; margin:0; z-index:104; }
     .top-bar .ts-main span{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .fab-col{ display:contents; }
     #fabSend{ display:none; }
@@ -1539,7 +1556,7 @@
   @media (min-width:700px){
     html.in-hub:root, html.in-hub{ --locw:0px; --wmw:0px; --rc-w:128px; }
     html.in-hub #hdr{ padding-top:0; }
-    html.in-hub .top-bar .top-srch{ left:calc(var(--hp) + 12px); right:calc(var(--hp) + 116px); }
+    html.in-hub .top-bar .top-srch{ left:calc(var(--hp) + 12px); right:calc(var(--hp) + 64px); }
     html.in-hub #shop{ padding-right:calc(var(--rc-w) + 8px); }
     html.in-hub #tabsBar .chip{ width:108px; }
   }
@@ -1598,18 +1615,18 @@
   }
 
   /* Storefront Trust Strip + Clean Inline Filter/Sort Toolbar */
-  .shop{ margin-top:0; padding-top:6px; padding-bottom:calc(var(--strip-h,0px) + 84px); }
+  .shop{ margin-top:0; padding-top:0 !important; padding-bottom:calc(var(--strip-h,0px) + 84px); }
   .wrap{ padding:12px 14px 18px; }
   .shop-trust{
     display:flex; align-items:center; justify-content:space-between; gap:8px;
     padding:8px 12px; margin-bottom:10px; border-radius:12px;
     background:var(--white); border:1px solid var(--border); box-shadow:var(--shadow-card);
-    font-size:calc(11.5px*var(--ts,1)); color:var(--muted); line-height:1.35;
+    font-size:calc(11.5px*var(--ts,1)); color:var(--muted); line-height:1.4;
   }
   .shop-trust .st-l{ display:flex; align-items:center; gap:7px; min-width:0; }
   .shop-trust .st-dot{ width:7px; height:7px; border-radius:50%; background:#19874C; flex:0 0 auto; box-shadow:0 0 0 3px rgba(25,135,76,0.16); }
   .shop-trust b{ color:var(--ink); font-weight:600; white-space:nowrap; }
-  .shop-trust .st-txt{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .shop-trust .st-txt{ white-space:normal !important; overflow:visible !important; text-overflow:clip !important; word-break:break-word; }
   .shop-trust .st-rx{
     flex:0 0 auto; border:1px solid var(--teal-deep); background:var(--surface-tint); color:var(--teal-deep);
     border-radius:8px; padding:4px 9px; font-family:'Poppins',sans-serif; font-weight:600;
@@ -1933,7 +1950,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 <div id="splash" aria-hidden="true">
   <div class="sp-bg"></div>
   <div class="sp-glow"></div>
-  <div class="sp-mark"><span class="sp-ring"></span><span class="sp-ring r2"></span><img class="sp-logo" alt="" width="240" height="240" src="data:image/webp;base64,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"></div>
+  <div class="sp-mark"><span class="sp-ring"></span><span class="sp-ring r2"></span><img class="sp-logo" alt="" width="240" height="240" src="data:image/webp;base64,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"></div>
   <div class="sp-txt"><div class="sp-name">Huda Medicals</div>
   <div class="sp-tag">Genuine medicines &middot; Affordable prices</div>
   <div class="sp-bar"><i></i></div></div>
@@ -1956,7 +1973,6 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 <div class="header" id="hdr">
   <h1 class="sr-only">Huda Medicals: Request a Product</h1>
   <button type="button" class="locstrip" id="locStrip" aria-haspopup="dialog" onclick="openLoc()" aria-label="Choose delivery location"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg><span class="ls-t" id="locStripT"><b>Add your delivery location</b></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-  <button type="button" class="profile-btn" id="hdrUpBtn" onclick="cfAsk('rx')" aria-label="Upload a file or prescription"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
   <a class="wordmark" href="#" id="wmBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="wmMenu" aria-label="Huda Medicals: menu" onclick="return toggleWm(event)"><span class="w1">Huda</span> <span class="w2">Medicals</span><span class="wm-c" aria-hidden="true"></span></a>
   <div class="wm-menu" id="wmMenu" role="menu" aria-label="Huda Medicals">
     <div class="wm-hd" id="wmHd"><button type="button" onclick="wmRow('')" aria-label="Back to menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span id="wmHdT"></span></div>
@@ -1986,9 +2002,9 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     <span class="loc-addr" id="locAddr" aria-live="polite">Add your location</span>
   </button>
   <div class="hdr-search" id="hdrSearch"></div>
-  <div class="hdr-right">
-
-<button type="button" class="profile-btn" id="notifBtn" aria-haspopup="dialog" onclick="openSub('notif')" aria-label="Updates and notifications"><i class="fav-dot" id="notifDot"></i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>
+  <div class="hdr-right" style="display:flex; align-items:center; gap:8px;">
+    <button type="button" class="profile-btn" id="notifBtn" aria-haspopup="dialog" onclick="openSub('notif')" aria-label="Updates and notifications" title="Notifications"><i class="fav-dot" id="notifDot"></i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>
+    <button type="button" class="profile-btn" id="topProfBtn" aria-haspopup="dialog" onclick="openSub('profile')" aria-label="My profile" title="Profile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></button>
   </div>
 </div>
 
@@ -1999,25 +2015,24 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 </div>
 
 <div class="fab-col" id="fabCol">
-  <button type="button" class="fab-send" id="fabSend" onclick="fabToggle()" aria-expanded="false" aria-controls="fabMore" aria-label="Contact the shop: call, message, email"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M21 3L10 13"/></svg></button>
   <button type="button" class="fab-cart" id="cartBtn" aria-haspopup="dialog" onclick="openCart()" aria-label="Cart, empty"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><span class="cart-badge" id="cartBadge" style="display:none">0</span></button>
 </div>
 
 <div class="top-bar" id="topBar">
 <div class="top-srch" id="topSrch">
-  <button type="button" class="ts-main" onclick="focusSearch()" aria-label="Search products"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search medicines</span></button>
+  <button type="button" class="ts-main" onclick="focusSearch()" aria-label="Search medicines or tap camera to upload Rx or product photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search medicines &middot; &#128247; Rx / photo</span></button>
   <button type="button" class="ts-i" onclick="focusSearch(); startVoice()" aria-label="Search by voice"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
-  <button type="button" class="ts-i" onclick="openPhotoChat()" aria-label="Send a photo of a prescription or product"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+  <button type="button" class="ts-i" onclick="openPhotoChat()" aria-label="Upload Rx or image of product" title="Upload Rx or image of product"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
 </div>
 </div>
 <div class="wrap" id="searchTop">
   <div class="sbar-wrap search-wrap">
     <div class="sbar">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input type="text" id="prodName" class="sbar-in" placeholder="Start typing to search..." autocomplete="off" aria-label="Product name">
+      <input type="text" id="prodName" class="sbar-in" placeholder="Search medicine or tap 📷 to upload Rx / product" autocomplete="off" aria-label="Product name">
       <button type="button" class="sbar-btn" id="clrBtn" onclick="clearSearch()" aria-label="Clear search and go back to categories" style="display:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <button type="button" class="sbar-btn" id="micBtn" onclick="startVoice()" aria-label="Search by voice" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
-      <button type="button" class="sbar-btn" id="camBtn" onclick="openPhotoChat()" aria-label="Send a photo of a prescription or product"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+      <button type="button" class="sbar-btn" id="camBtn" onclick="openPhotoChat()" aria-label="Upload Rx or image of product" title="Upload Rx or image of product"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
     </div>
     <div class="suggest-box" id="suggestBox"></div>
   </div>
@@ -2061,8 +2076,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   <section class="tabpanel on" id="panel-cat" role="region" aria-label="Categories and popular items">
   <div class="shop" id="shop">
     <div class="shop-trust" id="shopTrust">
-      <div class="st-l"><span class="st-dot" aria-hidden="true"></span><span class="st-txt"><b>Licensed Pharmacy</b> &middot; 24&times;7 Pharmacist Advice</span></div>
-      <button type="button" class="st-rx" onclick="cfAsk('rx')">Upload Rx</button>
+      <div class="st-l"><span class="st-dot" aria-hidden="true"></span><span class="st-txt"><b>Licensed Pharmacy</b> &middot; Genuine medicines &middot; Cashback on orders</span></div>
     </div>
     <div class="gridbar" id="gridBar"><h3 id="gridTitle" role="button" tabindex="0" aria-haspopup="dialog" onclick="openCats(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCats(this);}">All items</h3><button type="button" class="gsort" id="gridSort" aria-haspopup="dialog" onclick="openSortPop(this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg><span>Sort:</span> <span id="sortLbl">Popular</span></button></div>
     <div class="pgrid" id="shopGrid"></div>
@@ -2108,10 +2122,9 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   <div class="navrow">
     <button type="button" class="nav-btn home" id="homeBtn" onclick="homeTap()" aria-label="Home"><svg class="hb-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><svg class="hb-cats" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><span class="nb-t">Home</span></button>
     <button type="button" class="nav-btn" id="lastNavBtn" onclick="navGo(function(){ openRoMode('last'); })" aria-label="Last order"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg><span>Last order</span><span class="nb-t">Last order</span></button>
+    <button type="button" class="nav-btn" id="railSend" onclick="fabToggle()" aria-expanded="false" aria-controls="fabMore" aria-label="Contact the shop: call, message, email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M21 3L10 13"/></svg><span>Contact</span><span class="nb-t">Contact us</span></button>
     <button type="button" class="nav-btn" id="forNavBtn" onclick="navGo(function(){ openRoMode('foryou'); })" aria-label="For you: frequent items and suggestions"><i class="fav-dot" id="favDot"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z"/><path d="M19 17v4M17 19h4"/></svg><span>For you</span><span class="nb-t">For you</span></button>
     <button type="button" class="nav-btn" id="listNavBtn" onclick="navGo(function(){ openRoMode('lists'); })" aria-label="Lists: my lists and Buy later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Lists</span><span class="nb-t">Lists</span></button>
-        <button type="button" class="nav-btn nb-pc" id="railNotif" onclick="navGo(function(){ openSub('notif'); })" aria-haspopup="dialog" aria-label="Updates and notifications"><i class="fav-dot" id="notifDot2"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="nb-t">Notifications</span></button>
-    <button type="button" class="nav-btn nb-pc" id="railSend" onclick="fabToggle()" aria-expanded="false" aria-controls="fabMore" aria-label="Contact the shop: call, message, email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M21 3L10 13"/></svg><span class="nb-t">Contact us</span></button>
     <button type="button" class="nav-btn" id="profNavBtn" onclick="navGo(function(){ openSub('profile'); })" aria-haspopup="dialog" aria-label="My profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Profile</span><span class="nb-t">My profile</span></button>
   </div>
 </div>
@@ -2120,7 +2133,6 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     <a class="ct-fab ct-call" href="tel:+919962269992" onclick="closeContact(); return cfAsk('call')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>Call</span></a>
     <a class="ct-fab ct-wa" href="https://wa.me/919962269992?text=Hi%2C%20I%20need%20help%20with%20an%20order." target="_blank" rel="noopener" onclick="closeContact(); return cfAsk('wa')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg><span>Message</span></a>
     <a class="ct-fab ct-mail" href="mailto:hudamedicals.sevenwells@gmail.com?subject=Huda%20Medicals%20enquiry" onclick="closeContact(); return cfAsk('mail')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email</span></a>
-    <button type="button" class="ct-fab ct-up" onclick="closeContact(); cfAsk('rx')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span>Upload file</span></button>
   </div>
 </div>
 <div class="srt-ov" id="cpOv" onclick="closeCats()" aria-hidden="true"><div class="cp-box" id="cpBox" role="dialog" aria-label="Categories" onclick="event.stopPropagation()"></div></div>
@@ -2169,7 +2181,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 </div>
 <div class="locpage" id="ordersPage" role="dialog" aria-modal="true" aria-label="Previous orders" aria-hidden="true">
   <div class="lp-bar"><button type="button" class="lp-back" onclick="closeSub()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h2 class="lp-title">Previous orders</h2></div>
-  <div class="lp-body"><p class="freq-note" id="odNote">Your earlier orders, newest first. Saved only on this phone.</p><div id="ordersWrap"></div><div class="add-card" id="odEmpty" style="display:none"><p class="empty-note">Your orders will show here after you send your first request.</p></div></div>
+  <div class="lp-body"><p class="freq-note" id="odNote">Your earlier orders, newest first. Synced to your Google Account when signed in.</p><div id="ordersWrap"></div><div class="add-card" id="odEmpty" style="display:none"><p class="empty-note">Your orders will show here after you place your first order.</p></div></div>
 </div>
 <div class="locpage" id="favPage" role="dialog" aria-modal="true" aria-label="My lists" aria-hidden="true">
   <div class="lp-view on" id="favMain">
@@ -2224,6 +2236,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
         <button type="button" class="pf-edit" id="pfEditBtn" onclick="showPfView('edit')">Edit profile <span aria-hidden="true">›</span></button>
       </div>
       <div class="pf-acct" id="pfAcct"></div>
+      <div id="pfWallet"></div>
       <div id="pfLang" style="display:none">
         <h3 class="lp-h">Language</h3>
         <div class="fm-chips ts-chips" role="group" aria-label="Language" style="margin-top:0"><button type="button" class="fm-chip" id="lg-en" onclick="setLang('en')" aria-pressed="true">English</button><button type="button" class="fm-chip" id="lg-ta" onclick="setLang('ta')" aria-pressed="false">தமிழ்</button><button type="button" class="fm-chip" id="lg-hi" onclick="setLang('hi')" aria-pressed="false">हिन्दी</button></div>
@@ -2239,9 +2252,9 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
         <h3 class="lp-h">App</h3>
         <div class="lp-actions" style="margin-top:0"><div class="lp-row"><button type="button" class="lp-act" onclick="installTap()"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7"/><path d="M9 11.5l3 3 3-3"/></svg></span><span class="tx"><span class="tt">Install App</span><span class="st">Add Huda Medicals to your home screen</span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
       </div>
-      <h3 class="lp-h">Backup</h3>
-      <div class="lp-actions" style="margin-top:0"><div class="lp-row"><button type="button" class="lp-act" onclick="showPfView('backup')"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 19a4.5 4.5 0 0 1-.7-8.95A6 6 0 0 1 17.8 9.6 4.5 4.5 0 0 1 17 19z"/><path d="M12 16v-5"/><path d="M9.5 13.5 12 11l2.5 2.5"/></svg></span><span class="tx"><span class="tt">Export or restore lists</span><span class="st" id="pfBackupSub">Save or restore via WhatsApp</span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
-      <p class="lp-note">Your Huda account signs you in across all services. Lists, addresses and past orders are saved on this device.</p>
+      <h3 class="lp-h">Offline Backup</h3>
+      <div class="lp-actions" style="margin-top:0"><div class="lp-row"><button type="button" class="lp-act" onclick="showPfView('backup')"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 19a4.5 4.5 0 0 1-.7-8.95A6 6 0 0 1 17.8 9.6 4.5 4.5 0 0 1 17 19z"/><path d="M12 16v-5"/><path d="M9.5 13.5 12 11l2.5 2.5"/></svg></span><span class="tx"><span class="tt">Export or restore lists</span><span class="st" id="pfBackupSub">Optional offline copy</span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+      <p class="lp-note">When signed in with Google, your profile, addresses, saved lists, orders and cashback sync automatically across devices.</p>
       <div class="lp-actions">
         <div class="lp-row"><button type="button" class="lp-act" onclick="shareShop()"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></span><span class="tx"><span class="tt">Share app</span><span class="st">Send the Huda Medicals link to family and friends</span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
         <div class="lp-row"><a class="lp-act" href="https://g.page/r/CaUdogdMEBtbECE/review" target="_blank" rel="noopener" style="text-decoration:none; color:inherit;"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="#B8860B" stroke="#B8860B"/></svg></span><span class="tx"><span class="tt">Rate us on Google</span><span class="st">Your review helps others find us</span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
@@ -2318,7 +2331,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
         <p class="lp-note" id="fuInfo" style="margin:8px 0 0"></p>
       </div>
       <div class="cart-addr" id="cartAddr" data-step="3"></div>
-      <p class="lp-note" id="rxDelNote" data-step="3" style="display:none">Your cart has Rx (prescription) medicines. For home delivery, please send the prescription photo on WhatsApp first.</p>
+      <p class="lp-note" id="rxDelNote" data-step="3" style="display:none">Your cart has Rx (prescription) medicines. Upload your prescription photo right here in the app on the next step.</p>
       <label class="cart-remind" id="cartRemindBox" data-step="3" style="display:none"><input type="checkbox" id="cartRemind"><span>Remind me to refill these every month</span></label>
       <div class="cart-note" id="cartNoteBox" data-step="3" style="display:none">
         <label class="fm-lbl" for="cartNote" style="margin-top:0">Anything else we should know? <span style="font-weight:500;">(optional)</span></label>
@@ -2339,7 +2352,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
         <div class="rv-card" id="rvBody"></div>
         <div class="rx-box" id="rxBox" style="display:none"></div>
       </div>
-      <p class="cart-priv" id="cartPriv" data-step="4" style="display:none">Sending opens WhatsApp with your list and, if you added them, your name, phone and delivery address. Your lists, addresses and past orders stay only on this phone. <a href="privacy.html" style="color:#0B5B5D; font-weight:600;">Privacy policy</a></p>
+      <p class="cart-priv" id="cartPriv" data-step="4" style="display:none">Your order goes directly to Huda Medicals in the app and syncs to your Google Account when signed in. <a href="privacy.html" style="color:#0B5B5D; font-weight:600;">Privacy policy</a></p>
       
       <button type="button" class="tc-link" data-step="4" onclick="openTc()">Terms and conditions</button>
       </div>
@@ -2352,10 +2365,10 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 
 <div class="sheet-bg" id="cfSheet" aria-hidden="true">
   <div class="sheet" id="cfBox" role="dialog" aria-modal="true" aria-labelledby="cfTitle" tabindex="-1">
-    <h2 class="sh-h" id="cfTitle">Check before sending</h2>
-    <p class="sh-sub">This is what the shop will receive on WhatsApp. Nothing can be changed here.</p>
+    <h2 class="sh-h" id="cfTitle">Confirm your order</h2>
+    <p class="sh-sub">Review your order before sending it to Huda Medicals.</p>
     <div class="rv-card" id="cfBody"></div>
-    <div class="cf-btns"><button type="button" class="stp-b" onclick="closeConfirm()">Edit</button><button type="button" class="stp-n send" onclick="cfSend()"><svg width="17" height="17" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.32A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg> Send to WhatsApp</button></div>
+    <div class="cf-btns"><button type="button" class="stp-b" onclick="closeConfirm()">Edit</button><button type="button" class="stp-n send" onclick="cfSend()">Place Order in App</button></div>
   </div>
 </div>
 
@@ -2727,7 +2740,10 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   // Photo: opens the phone's share menu with the picked photo, so the customer chooses WhatsApp and the Huda chat.
   // camera button: opens the Huda WhatsApp chat, where the customer attaches the photo with the paperclip
   function openPhotoChat(){
-    if (!askOK('Open WhatsApp to send a photo?')) return;
+    if (window.parent && window.parent !== window) {
+      try { window.parent.postMessage({ type: 'huda-open-rx-upload', mode: 'standalone' }, hubOrigin()); return; } catch (e) {}
+    }
+    if (!askOK('Open WhatsApp to send a photo of your Rx or product?')) return;
     const t = 'Hi, I am sending a photo of my prescription or product.';
     window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(t), '_blank', 'noopener');
   }
@@ -3296,6 +3312,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     try { window.localStorage.setItem(ADDR_KEY, JSON.stringify({ sel: addrSel, list: addrs })); addrOK = true; } catch (e) { addrOK = false; }
     saveGpsSession();
     notifyHubLoc();
+    try { pushCustomerSyncSoon(); } catch (e) {}
   }
   function chosenAddr(){ return (!useGps && addrSel) ? (addrs.find(a => a.id === addrSel) || null) : null; }
   function renderHeader(){
@@ -3650,7 +3667,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       kEl.innerHTML = (OFFER_DETAILS
           ? (mks.indexOf('g') >= 0 ? '<p>' + MARK_HTML.g + OFFER_GEN + '</p>' : '') + (mks.indexOf('b') >= 0 ? '<p>' + MARK_HTML.b + OFFER_BR + '</p>' : '') + '<p>' + OFFER_MORE + '</p><p>' + OFFER_NOTE + '</p>'
           : ((mks.indexOf('g') >= 0 || mks.indexOf('b') >= 0) ? '<p>Discount on your bill: ask in the shop.</p>' : ''))
-        + '<p class="mk-conf">We will confirm availability and your total bill on WhatsApp.</p>';
+        + '<p class="mk-conf">We will confirm availability and your total bill right here in the app.</p>';
       kEl.style.display = '';
     } else kEl.style.display = 'none';
     try { paintSelAct(); renderCartViews(); } catch (e) {}
@@ -3663,78 +3680,182 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     try { paintSgSheet(); } catch (e) {}
   }
 
+  let attachedRx = null, syncedCustomer = null, cloudOrders = [], cbRedeemOn = false, orderSubmitting = false, pendingOrderResolve = null;
   function sendRequest(){
-    if (!items.length) return;
+    if (!items.length || orderSubmitting) return;
     const pr = stepProblem(); if (pr) { goProblem(pr); return; }   // patient, address and prescription consent are checked first
     if (!cfOK) { openConfirm(); return; }
     cfOK = false;
-    // WhatsApp formatting: *bold* for medicines and labels, _italic_ for notes (WhatsApp has no underline)
-    const wa = v => String(v).replace(/[*_~`]/g, '').trim();
-    const out = [];
-    if (items.length) {
-      const rno = nextRequestNo(); lastRno = rno;
-      try { window.localStorage.setItem(LASTREQ_KEY, JSON.stringify({ no: rno, t: Date.now() })); } catch (e) {}
-      out.push('*Medicine request #' + rno + '*', '');
-      items.forEach((it, i) => {
-        const spx = itemSpecial(it);
-        out.push('*' + (i + 1) + '. ' + wa(it.name) + '*' + (isRxItem(it) ? ' [Rx]' : '') + ' \u00d7' + (it.qty || 1) + (spx && !spx.rx && spOff(spx) ? ' \u00b7 \u20b9' + spx.sp + ' each (special price)' : ''));
-        if (it.swFrom && wa(it.swFrom)) out.push('_Switched from: ' + wa(it.swFrom) + ' (customer chose the cheaper generic)_');
-        if (it.pack && wa(it.pack)) out.push('_Note: ' + wa(it.pack) + '_');
-      });
-      const on = wa(document.getElementById('cartNote').value.replace(/\s+/g, ' '));
-      if (on) out.push('', '_Order note: ' + on + '_');
-    }
-    const info = [];
+    const rno = nextRequestNo(); lastRno = rno;
+    try { window.localStorage.setItem(LASTREQ_KEY, JSON.stringify({ no: rno, t: Date.now() })); } catch (e) {}
+    const on = String(document.getElementById('cartNote').value || '').replace(/\s+/g, ' ').trim().slice(0, 240);
     const pickup = getFulfil() === 'pickup';
-    info.push('*Order type:* ' + (pickup ? 'Pick up at shop' : 'Home delivery'));
-    if (document.getElementById('cartRemind').checked) info.push('*Refill reminder:* please remind me every month');
-    if (profile.name) info.push('*Name:* ' + wa(profile.name));
-    if (profile.phone) info.push('*Phone:* ' + wa(profile.phone));
-    const oi = getInfo(), hasRx = cartHasRx();
-    if (oi.name) info.push('*Patient:* ' + wa(oi.name) + (ageSex(oi.age, oi.sex, oi.u) ? ' (' + (oi.rel ? oi.rel + ', ' : '') + ageSex(oi.age, oi.sex, oi.u) + ')' : ''));
-    else if (ageSex(profile.age, profile.sex)) info.push('*Age / Sex:* ' + ageSex(profile.age, profile.sex));
-    if (oi.doc && hasRx) info.push('*Doctor:* ' + wa(oi.doc));
-    if (hasRx) info.push('*Prescription:* ' + (rxHow === 'store' ? 'customer will show it at the shop' : 'customer will send a photo on WhatsApp'));
+    const refillMonthly = !!document.getElementById('cartRemind').checked;
+    const oi = getInfo(), sp = selPerson(), hasRx = cartHasRx();
     const dest = chosenAddr();
-    const addrTxt = function(a){ return a.text.replace(/[*_~`]/g, '') + (a.ll && isFinite(a.ll.lat) && isFinite(a.ll.lng) ? '\nMap: https://www.google.com/maps?q=' + a.ll.lat + ',' + a.ll.lng : ''); };
-    if (pickup) { /* no delivery address needed for pickup */ }
-    else if (useGps && capturedLocation) info.push('*Location:* https://www.google.com/maps?q=' + capturedLocation.lat + ',' + capturedLocation.lng);
-    else if (dest) info.push('*Deliver to (' + wa(dest.label) + '):*\n' + addrTxt(dest));
-    if (info.length) out.push('', ...info);
-    const text = out.join('\n');
-    logOrder(items, lastRno); saveOrder(items);
-    renderLists();
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-    items.length = 0;
-    dismissToast();
-    document.getElementById('cartNote').value = ''; saveOrderNote();
-    document.getElementById('cartRemind').checked = false; rxHow = '';
-    render();
-    closeCart();
+    let addressLabel = '', addressText = '', addressMapUrl = '';
+    if (!pickup) {
+      if (useGps && capturedLocation) {
+        addressLabel = 'Current location';
+        addressText = 'GPS shared coordinates';
+        addressMapUrl = 'https://www.google.com/maps?q=' + capturedLocation.lat + ',' + capturedLocation.lng;
+      } else if (dest) {
+        addressLabel = String(dest.label || 'Saved').slice(0, 30);
+        addressText = String(dest.text || '').slice(0, 240);
+        if (dest.ll && isFinite(dest.ll.lat) && isFinite(dest.ll.lng)) {
+          addressMapUrl = 'https://www.google.com/maps?q=' + dest.ll.lat + ',' + dest.ll.lng;
+        }
+      }
+    }
+    const itemsSummaryLines = items.slice(0, 50).map((it, i) => {
+      let line = (i + 1) + '. ' + String(it.name || '').trim() + (isRxItem(it) ? ' [Rx]' : '') + ' \u00d7' + (it.qty || 1);
+      if (it.swFrom) line += ' (Generic alt for ' + String(it.swFrom).trim() + ')';
+      if (it.pack) line += ' [' + String(it.pack).trim() + ']';
+      return line.slice(0, 180);
+    });
+    const orderPayload = {
+      localOrderNo: rno,
+      itemsSummaryLines: itemsSummaryLines,
+      itemCount: items.reduce((sum, it) => sum + (it.qty || 1), 0),
+      deliveryMode: pickup ? 'pickup' : 'delivery',
+      addressLabel: addressLabel,
+      addressText: addressText,
+      addressMapUrl: addressMapUrl,
+      patientName: sp ? sp.name : '',
+      patientMeta: sp ? personSub(sp) : ageSex(profile.age, profile.sex),
+      doctorName: (oi.doc && hasRx) ? oi.doc : '',
+      notes: on,
+      refillMonthly: refillMonthly,
+      rxNeeded: hasRx,
+      rxHow: hasRx ? (rxHow || (attachedRx ? 'app' : (pickup ? 'store' : 'app'))) : 'none',
+      rxFileId: attachedRx ? attachedRx.rxFileId : '',
+      rxFileName: attachedRx ? attachedRx.rxFileName : '',
+      redeemRequested: !!(cbRedeemOn && syncedCustomer && syncedCustomer.cashbackBalance > 0),
+    };
+
+    const finishSuccess = (displayNo) => {
+      logOrder(items, displayNo || rno); saveOrder(items);
+      renderLists();
+      items.length = 0;
+      attachedRx = null; cbRedeemOn = false; rxHow = '';
+      dismissToast();
+      document.getElementById('cartNote').value = ''; saveOrderNote();
+      document.getElementById('cartRemind').checked = false;
+      render();
+      closeCart();
+      toast('Order #' + (displayNo || rno) + ' placed in app!');
+    };
+
+    if (window.parent && window.parent !== window) {
+      orderSubmitting = true;
+      toast('Placing order in app...');
+      const timer = setTimeout(() => {
+        if (!orderSubmitting) return;
+        orderSubmitting = false; pendingOrderResolve = null;
+        toast('Sign in with Google or try again to place your order.');
+      }, 14000);
+      pendingOrderResolve = (res) => {
+        clearTimeout(timer);
+        orderSubmitting = false; pendingOrderResolve = null;
+        if (res && res.ok) finishSuccess(res.orderNumber || rno);
+        else toast((res && res.error) ? res.error : 'Could not place order. Please sign in and retry.');
+      };
+      try {
+        window.parent.postMessage({ type: 'huda-submit-pharmacy-order', order: orderPayload }, hubOrigin());
+      } catch (e) {
+        clearTimeout(timer); orderSubmitting = false; pendingOrderResolve = null;
+        toast('Could not send order to app hub.');
+      }
+      return;
+    }
+
+    // Standalone fallback when opened outside Huda Hub
+    const out = ['*Medicine request #' + rno + '*', ''];
+    itemsSummaryLines.forEach(l => out.push(l));
+    if (on) out.push('', '_Note: ' + on + '_');
+    out.push('', '*Order type:* ' + (pickup ? 'Pick up at shop' : 'Home delivery'));
+    if (addressText) out.push('*Address:* ' + addressText + (addressMapUrl ? '\n' + addressMapUrl : ''));
+    window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(out.join('\n')), '_blank', 'noopener');
+    finishSuccess(rno);
   }
 
   document.getElementById('prodName').addEventListener('keydown', function(e){
     if (e.key === 'Enter') { e.preventDefault(); addRequest(); }
   });
 
-  // ---- Quick add shop: products come from shop-products.json; price/composition come from the same catalog the search uses ----
+  // ---- Quick add shop: products come from shop-products.json with instant embedded fallback ----
   const ICON_ALL = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2.2"/><path d="M17.5 3.8l3.6 6.2h-7.2z"/><circle cx="7" cy="17" r="3.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="2.2"/></svg>';
   const SHOP_CATS = [['Fever','\uD83C\uDF21\uFE0F'],['Pain relief','\uD83D\uDCAA'],['Cold & cough','\uD83E\uDD27'],['Digestion','\uD83C\uDF4B'],['Vitamins & energy','\u26A1'],['First aid','\uD83E\uDE79'],['Skin care','\uD83E\uDDF4'],['Eye, ear & mouth','\uD83D\uDC41\uFE0F'],['Baby care','\uD83D\uDC76'],['Daily needs','\uD83D\uDED2'],['Medical supplies','\uD83E\uDE7A']];
-  let shopProducts = [], shopCat = '';
+  const SHOP_PRODUCTS_FALLBACK = [
+    {"id":"dolo-650","name":"Dolo","cat":"Fever","ref":"Dolo 650mg","freq":true,"forms":[{"f":"Tablet","sizes":["500 mg","650 mg","1000 mg"],"def":"650 mg"},{"f":"Syrup","sizes":["60 ml"]}]},
+    {"id":"calpol-650","name":"Calpol","cat":"Fever","ref":"Calpol 650mg","freq":true,"forms":[{"f":"Tablet","sizes":["500 mg","650 mg"],"def":"650 mg"},{"f":"Syrup","sizes":["60 ml"]}]},
+    {"id":"crocin-650","name":"Crocin","cat":"Fever","ref":"Crocin 650mg","sizes":["500 mg","650 mg","1000 mg"],"def":"650 mg"},
+    {"id":"calpol-drops","name":"Calpol Drops 15 ml","cat":"Fever","ref":"Calpol Drops 15ml"},
+    {"id":"dr-morepen-thermometer","name":"Dr Morepen Digital Thermometer","cat":"Fever","ref":"","fmcg":true},
+    {"id":"volini-gel-30","name":"Volini Gel","cat":"Pain relief","ref":"Volini Gel 30gm","sizes":["10 g","15 g","30 g","50 g","75 g","100 g"],"def":"30 g"},
+    {"id":"moov-30","name":"Moov","cat":"Pain relief","ref":"Moov 30gm","sizes":["10 g","20 g","30 g","50 g","75 g"],"def":"30 g"},
+    {"id":"zandu-balm-30","name":"Zandu Balm","cat":"Pain relief","ref":"Zandu Balm 30gm","sizes":["10 g","30 g","50 g"],"def":"30 g"},
+    {"id":"iodex-balm","name":"Iodex Balm","cat":"Pain relief","ref":"","sizes":["8 g","16 g","40 g"],"def":"16 g"},
+    {"id":"volini-spray","name":"Volini Spray","cat":"Pain relief","ref":"","sizes":["15 g","35 g","60 g"],"def":"35 g"},
+    {"id":"knee-cap","name":"Knee Cap","cat":"Pain relief","ref":"","sizes":["S","M","L","XL"],"def":"M","fmcg":true},
+    {"id":"karvol-plus","name":"Karvol Plus","cat":"Cold & cough","ref":"Karvol Plus","freq":true},
+    {"id":"strepsils-orange","name":"Strepsils Orange","cat":"Cold & cough","ref":"Strepsils (Orange)"},
+    {"id":"vicks-vaporub","name":"Vicks VapoRub","cat":"Cold & cough","ref":"","sizes":["5 g","10 g","25 g","50 g","110 g"],"def":"25 g"},
+    {"id":"vicks-inhaler","name":"Vicks Inhaler","cat":"Cold & cough","ref":"Vicks Inhaler"},
+    {"id":"betadine-gargle","name":"Betadine Gargle","cat":"Cold & cough","ref":"","sizes":["50 ml","100 ml"],"def":"50 ml"},
+    {"id":"nasivion-saline-spray","name":"Nasivion Saline Nasal Spray","cat":"Cold & cough","ref":""},
+    {"id":"eno-lemon","name":"Eno Lemon Sachet","cat":"Digestion","ref":"Eno Lemon Sachet","freq":true},
+    {"id":"digene-gel-mint","name":"Digene Gel Mint","cat":"Digestion","ref":"Digene Gel (Mint) 200ml","freq":true,"sizes":["200 ml","450 ml"],"def":"200 ml"},
+    {"id":"gelusil-mps","name":"Gelusil MPS","cat":"Digestion","ref":"Gelusil MPS Tab","forms":[{"f":"Tablet","sizes":[]},{"f":"Liquid","sizes":["200 ml","400 ml"]}]},
+    {"id":"hajmola-130","name":"Hajmola","cat":"Digestion","ref":"Hajmola 130's","sizes":["50's","130's"],"def":"130's"},
+    {"id":"electral-orange","name":"Electral ORS Orange","cat":"Digestion","ref":"Electral 21.8gm Orange","forms":[{"f":"Powder","sizes":["4.4 g","21.8 g"],"def":"21.8 g"},{"f":"Liquid","sizes":["200 ml"]}]},
+    {"id":"pudin-hara-pearls","name":"Pudin Hara Pearls","cat":"Digestion","ref":"Pudin Hara Pearls (Dabur)"},
+    {"id":"cremaffin-mixed-fruit-sf","name":"Cremaffin Mixed Fruit Sugar-Free","cat":"Digestion","ref":"","sizes":["100 ml","170 ml"],"def":"100 ml"},
+    {"id":"glucon-d-orange","name":"Glucon-D Orange","cat":"Vitamins & energy","ref":"Glucon D 22gm Orange","sizes":["22 g","125 g","200 g","450 g","1 kg"],"def":"22 g","fmcg":true},
+    {"id":"zincovit-tabs","name":"Zincovit","cat":"Vitamins & energy","ref":"Zincovit Tabs","forms":[{"f":"Tablet","sizes":[]},{"f":"Syrup","sizes":["200 ml"]},{"f":"Drops","sizes":["15 ml"]}]},
+    {"id":"revital-30","name":"Revital","cat":"Vitamins & energy","ref":"Revital 30's","sizes":["30's","60's"],"def":"30's"},
+    {"id":"becosules-capsules","name":"Becosules Capsules","cat":"Vitamins & energy","ref":"Becosules"},
+    {"id":"limcee-orange-500","name":"Limcee Orange 500 mg","cat":"Vitamins & energy","ref":"Limcee"},
+    {"id":"neurobion-forte","name":"Neurobion Forte","cat":"Vitamins & energy","ref":"Neurobion Forte"},
+    {"id":"evion-400","name":"Evion","cat":"Vitamins & energy","ref":"Evion 400mg","sizes":["200 mg","400 mg","600 mg"],"def":"400 mg"},
+    {"id":"shelcal-500","name":"Shelcal","cat":"Vitamins & energy","ref":"Shelcal 500mg","sizes":["250 mg","500 mg"],"def":"500 mg"},
+    {"id":"supradyn-daily","name":"Supradyn Daily","cat":"Vitamins & energy","ref":"Supradyn"},
+    {"id":"dettol-125","name":"Dettol","cat":"First aid","ref":"Dettol 125ml","sizes":["60 ml","125 ml","250 ml","550 ml","1 L"],"def":"125 ml"},
+    {"id":"savlon-200","name":"Savlon","cat":"First aid","ref":"Savlon 200ml","sizes":["50 ml","100 ml","200 ml","500 ml","1 L"],"def":"200 ml"},
+    {"id":"betadine-oint-20","name":"Betadine Ointment","cat":"First aid","ref":"Betadine 20gm Ointment","sizes":["15 g","20 g","125 g"],"def":"20 g"},
+    {"id":"betadine-solution","name":"Betadine Solution","cat":"First aid","ref":"","sizes":["100 ml","500 ml"],"def":"100 ml"},
+    {"id":"burnol-cream","name":"Burnol Cream","cat":"First aid","ref":"","sizes":["10 g","20 g"],"def":"10 g"},
+    {"id":"hansaplast-washproof-bandages","name":"Hansaplast Washproof Bandages","cat":"First aid","ref":"","sizes":["10's","20's","100's"],"def":"10's","fmcg":true},
+    {"id":"wash-proof-adhesive-bandages","name":"Wash Proof Adhesive Bandages","cat":"First aid","ref":"","sizes":["10's","20's","100's"],"def":"100's","fmcg":true},
+    {"id":"gauze-swab","name":"Gauze Swab","cat":"First aid","ref":"","sizes":["5 cm","7.5 cm","10 cm"],"def":"7.5 cm","fmcg":true},
+    {"id":"roller-bandage","name":"Roller Bandage","cat":"First aid","ref":"","sizes":["5 cm","7.5 cm","10 cm","15 cm"],"def":"10 cm","fmcg":true},
+    {"id":"elastic-crepe-bandage","name":"Elastic Crepe Bandage","cat":"First aid","ref":"","sizes":["6 cm","8 cm","10 cm","15 cm"],"def":"10 cm","fmcg":true},
+    {"id":"microporous-surgical-tape","name":"Microporous Surgical Tape","cat":"First aid","ref":"","sizes":["1.25 cm","2.5 cm","5 cm","7.5 cm"],"def":"2.5 cm","fmcg":true},
+    {"id":"alcohol-swabs","name":"Alcohol Swabs","cat":"First aid","ref":"","fmcg":true},
+    {"id":"boroline-antiseptic-cream","name":"Boroline Antiseptic Cream","cat":"Skin care","ref":"","sizes":["21 g","40 g"],"def":"21 g"},
+    {"id":"lacto-calamine-lotion","name":"Lacto Calamine Lotion","cat":"Skin care","ref":"","sizes":["30 ml","60 ml","120 ml"],"def":"60 ml","fmcg":true},
+    {"id":"vaseline-skin-jelly","name":"Vaseline Skin Jelly","cat":"Skin care","ref":"","sizes":["7 g","21 g","42 g","85 g"],"def":"42 g","fmcg":true},
+    {"id":"nivea-soft-moisturizer","name":"Nivea Soft Moisturizer","cat":"Skin care","ref":"","sizes":["50 ml","100 ml","200 ml"],"def":"100 ml","fmcg":true},
+    {"id":"candid-dusting-powder","name":"Candid Dusting Powder","cat":"Skin care","ref":"Candid Dusting Powder","sizes":["30 g","60 g","100 g"],"def":"30 g"},
+    {"id":"odomos-liquid-45","name":"Odomos Liquid 45 ml","cat":"Skin care","ref":"Odomos Liquid 45ml","fmcg":true},
+    {"id":"pampers-active-l-18","name":"Pampers Active Baby Large","cat":"Baby care","ref":"Pampers Active Baby Large 18's","freq":true,"sizes":["18's","42's","50's","78's"],"def":"18's","fmcg":true},
+    {"id":"cerelac-multigrain-fruit","name":"Cerelac Multigrain Fruit","cat":"Baby care","ref":"Cerelac Multigrain Fruit","fmcg":true},
+    {"id":"himalaya-baby-soap","name":"Himalaya Gentle Baby Soap","cat":"Baby care","ref":"Himalaya Gentle Baby Soap 125gm","sizes":["75 g","125 g"],"def":"125 g","fmcg":true},
+    {"id":"vicks-babyrub","name":"Vicks Baby Rub","cat":"Baby care","ref":"Vicks Babyrub 50ml","sizes":["10 ml","25 ml","50 ml"],"def":"50 ml"},
+    {"id":"himalaya-baby-powder","name":"Himalaya Baby Powder","cat":"Baby care","ref":"","sizes":["50 g","100 g","200 g","400 g"],"def":"100 g","fmcg":true},
+    {"id":"johnsons-baby-oil","name":"Johnson’s Baby Oil","cat":"Baby care","ref":"","sizes":["50 ml","100 ml","200 ml"],"def":"100 ml","fmcg":true},
+    {"id":"dove-bar","name":"Dove Bar","cat":"Daily needs","ref":"","sizes":["50 g","75 g","100 g"],"def":"100 g","fmcg":true},
+    {"id":"pepsodent-germicheck","name":"Pepsodent Germicheck+","cat":"Daily needs","ref":"","sizes":["100 g","200 g"],"def":"100 g","fmcg":true},
+    {"id":"closeup-red-hot","name":"Closeup Red Hot","cat":"Daily needs","ref":"","sizes":["100 g","150 g"],"def":"100 g","fmcg":true},
+    {"id":"cadbury-dairy-milk","name":"Cadbury Dairy Milk","cat":"Daily needs","ref":"","fmcg":true},
+    {"id":"durex-extra-safe-condoms","name":"Durex Extra Safe Condoms","cat":"Daily needs","ref":"","sizes":["3's","10's"],"def":"3's","fmcg":true},
+    {"id":"ab-cotton","name":"AB Cotton","cat":"First aid","ref":"","sizes":["S","M"],"def":"S","fmcg":true},
+    {"id":"biocetamol-syrup","name":"Biocetamol Syrup","cat":"Fever","ref":"","sizes":["125 mg","250 mg (DS)"],"def":"250 mg (DS)","imgs":{"125 mg":"biocetamol-syrup-125"}},
+    {"id":"omnigel-spray","name":"Omnigel Spray","cat":"Pain relief","ref":"Omnigel Spray 20gm","sizes":["20 gm","35 gm","55 gm","75 gm"],"def":"20 gm"}
+  ];
+  let shopProducts = SHOP_PRODUCTS_FALLBACK.map(p => Object.assign({}, p));
 
-  let shopLoadState = 'loading';
-  function showShopStatus(msg, retry){
-    const sec = document.getElementById('shop');
-    const grid = document.getElementById('shopGrid');
-    const title = document.getElementById('gridTitle');
-    if (sec) sec.style.display = 'block';
-    if (title && retry) title.textContent = 'Popular items';
-    if (!grid) return;
-    grid.innerHTML = '<div class="add-card" style="width:100%;grid-column:1/-1;text-align:center;padding:24px 16px"><p class="empty-note" style="margin:0">'
-      + msg
-      + (retry ? '<br><button type="button" class="nt-retry" style="margin-top:12px" onclick="loadShopProducts(0)">Try again</button>' : '')
-      + '</p></div>';
-  }
+  let shopLoadState = 'ready';
   function fetchShopJson(url, timeoutMs){
     return new Promise(function(resolve, reject){
       let settled = false;
@@ -3767,14 +3888,17 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     });
   }
   function loadShopProducts(attempt){
-    shopLoadState = 'loading';
-    if (!shopProducts.length) showShopStatus('Loading pharmacy catalogue&hellip;', false);
+    if (!shopProducts.length) {
+      shopProducts = SHOP_PRODUCTS_FALLBACK.map(p => Object.assign({}, p));
+      shopProducts.forEach(shopNormForms);
+      renderShop();
+    }
     const urls = ['shop-products.json', '/medical/shop-products.json'];
     const targetUrl = urls[(attempt || 0) % urls.length];
     fetchShopJson(targetUrl, 6000)
       .then(d => {
         const list = Array.isArray(d) ? d : [];
-        if (!list.length) throw new Error('empty shop list');
+        if (!list.length) return;
         shopProducts = list;
         shopProducts.forEach(shopNormForms);
         shopLoadState = 'ready';
@@ -3782,17 +3906,16 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
         setTimeout(startCatalogOnce, 60);
       })
       .catch(() => {
-        if ((attempt || 0) < 3) {
-          setTimeout(function(){ loadShopProducts((attempt || 0) + 1); }, 300 * ((attempt || 0) + 1));
+        if ((attempt || 0) < 1) {
+          setTimeout(function(){ loadShopProducts((attempt || 0) + 1); }, 350);
           return;
         }
-        shopProducts = [];
-        shopLoadState = 'failed';
-        showShopStatus('Could not load medicines right now. Please check your connection and try again.', true);
+        shopProducts.forEach(shopNormForms);
+        shopLoadState = 'ready';
+        shopAttach();
         startCatalogOnce();
       });
   }
-  loadShopProducts(0);
   function shopFallback(){}
 
   // Once both files have loaded, copy price, composition and maker from the catalog entry named in "ref"
@@ -4189,13 +4312,30 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (top < lim) window.scrollTo(0, (window.pageYOffset || 0) + top - lim - 8);
   }
 
+  let shopCat = '';
+  function renderSubTabs(){
+    try {
+      const sub = document.getElementById('subTabs');
+      if (!sub) return;
+      sub.innerHTML = (sideCat() ? SHOP_CATS : [['', ICON_ALL]].concat(SHOP_CATS)).map(c => {
+        const first = c[0] ? shopProducts.find(p => p.cat === c[0]) : null;
+        const pic = first ? '<img src="images/shop/' + escapeHTML(first.id) + '.jpg" data-id="' + escapeHTML(first.id) + '" alt="" onerror="shopImgFail(this)">' : '';
+        return '<button type="button" class="chip' + (c[0] ? '' : ' allchip') + (shopCat === c[0] ? ' on' : '') + '" aria-pressed="' + (shopCat === c[0]) + '" onclick="' + (c[0] ? 'setShopCat(\'' + c[0].replace(/'/g, "\\'") + '\')' : 'catAllTap()') + '">'
+          + '<span class="ci" aria-hidden="true"><span class="e">' + c[1] + '</span>' + pic + '</span>'
+          + '<span class="cl">' + escapeHTML(c[0] || 'All') + '</span>'
+          + (c[0] ? '' : '<span class="ca" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>') + '</button>';
+      }).join('');
+      const on = sub.querySelector('.chip.on');
+      if (on) { if (sideCat()) sub.scrollLeft = on.offsetLeft - (sub.clientWidth - on.offsetWidth) / 2; else sub.scrollTop = on.offsetTop - (sub.clientHeight - on.offsetHeight) / 2; }
+      syncSubTabs();
+    } catch (e) {}
+  }
   function renderShop(){
     const sec = document.getElementById('shop');
     if (!sec) return;
     if (!shopProducts.length) {
-      if (shopLoadState === 'loading') showShopStatus('Loading pharmacy catalogue&hellip;', false);
-      else sec.style.display = 'none';
-      return;
+      shopProducts = SHOP_PRODUCTS_FALLBACK.map(p => Object.assign({}, p));
+      shopProducts.forEach(shopNormForms);
     }
     sec.style.display = 'block';
     const list = shopCat ? shopProducts.filter(p => p.cat === shopCat) : shopProducts;
@@ -4204,22 +4344,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     const sg = document.getElementById('shopGrid');
     if (sg) sg.innerHTML = sortShop(list).map(shopCard).join('');
     try { paintSort(); } catch (e) {}
-    try {
-      const sub = document.getElementById('subTabs');
-      if (sub) {
-        sub.innerHTML = (sideCat() ? SHOP_CATS : [['', ICON_ALL]].concat(SHOP_CATS)).map(c => {
-          const first = c[0] ? shopProducts.find(p => p.cat === c[0]) : null;
-          const pic = first ? '<img src="images/shop/' + escapeHTML(first.id) + '.jpg" data-id="' + escapeHTML(first.id) + '" alt="" onerror="shopImgFail(this)">' : '';
-          return '<button type="button" class="chip' + (c[0] ? '' : ' allchip') + (shopCat === c[0] ? ' on' : '') + '" aria-pressed="' + (shopCat === c[0]) + '" onclick="' + (c[0] ? 'setShopCat(\'' + c[0].replace(/'/g, "\\'") + '\')' : 'catAllTap()') + '">'
-            + '<span class="ci" aria-hidden="true"><span class="e">' + c[1] + '</span>' + pic + '</span>'
-            + '<span class="cl">' + escapeHTML(c[0] || 'All') + '</span>'
-            + (c[0] ? '' : '<span class="ca" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>') + '</button>';
-        }).join('');
-        const on = sub.querySelector('.chip.on');
-        if (on) { if (sideCat()) sub.scrollLeft = on.offsetLeft - (sub.clientWidth - on.offsetWidth) / 2; else sub.scrollTop = on.offsetTop - (sub.clientHeight - on.offsetHeight) / 2; }
-      }
-      syncSubTabs();
-    } catch (e) {}
+    renderSubTabs();
     try {
       const freq = shopProducts.filter(p => p.freq);
       const fw = document.getElementById('freqWrap'), fr = document.getElementById('freqRow');
@@ -4458,8 +4583,11 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   let curTab = 'cat', tabTouched = false;   // the page opens on Categories
   function syncSubTabs(){
     const sub = document.getElementById('subTabs');
-    const subOn = sub.childNodes.length > 0;
-    sub.classList.toggle('on', subOn); document.getElementById('tabsBar').style.display = subOn ? '' : 'none';
+    if (sub && !sub.childNodes.length && typeof renderSubTabs === 'function') { renderSubTabs(); return; }
+    const subOn = !!(sub && sub.childNodes.length > 0);
+    if (sub) sub.classList.toggle('on', subOn);
+    const bar = document.getElementById('tabsBar');
+    if (bar) bar.style.display = (subOn && curTab === 'cat') ? '' : 'none';
     document.documentElement.style.setProperty('--tabs-h', tabsH() + 'px'); document.documentElement.style.setProperty('--stick', (document.getElementById('hdr').offsetHeight + tabsH() + 8) + 'px'); setBn();
   }
   window.addEventListener('resize', syncSubTabs);
@@ -4962,6 +5090,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   function persistLists(){
     try { window.localStorage.setItem(LISTS_KEY, JSON.stringify(lists)); listsOK = true; }
     catch (e) { listsOK = false; toast("This browser can't save lists."); }
+    try { pushCustomerSyncSoon(); } catch (e) {}
   }
   function getList(id){ return lists.find(l => l.id === id); }
   function copyItem(it){
@@ -5222,6 +5351,21 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     hubUser = readHubUser();
     if (hubUser) applyHubUser(hubUser, false);
   }
+  let syncPushTimer = null;
+  function pushCustomerSyncSoon(){
+    if (!hubUser || !hubUser.signedIn || !(window.parent && window.parent !== window)) return;
+    clearTimeout(syncPushTimer);
+    syncPushTimer = setTimeout(function(){
+      try {
+        window.parent.postMessage({
+          type: 'huda-customer-sync-push',
+          profile: profile,
+          addresses: addrs,
+          lists: lists,
+        }, hubOrigin());
+      } catch (e) {}
+    }, 450);
+  }
   function saveProfile(){
     const pn = document.getElementById('pfName'), pp = document.getElementById('pfPhone');
     const ph = pp.value.replace(/[^0-9+ ]/g, '');
@@ -5231,6 +5375,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     profile = { name: pn.value.trim().slice(0, 40), phone: ph.trim().slice(0, 15), age: ag, sex: profile.sex || '', email: pe.value.trim().slice(0, 80), photo: profile.photo || '' };
     paintPfHead();
     try { window.localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch (e) {}
+    pushCustomerSyncSoon();
   }
 
   // ---- Age and sex (profile) ----
@@ -5287,6 +5432,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if ((orig && orig !== 'null' && e.origin !== orig) || !e.data || typeof e.data !== 'object') return;
     if (e.data.type === 'huda-auth-state') {
       applyHubUser(e.data.user || null, true);
+      paintPfWallet();
     } else if (e.data.type === 'huda-location-sync') {
       loadAddrs();
       renderLoc();
@@ -5311,6 +5457,39 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
           openSub(sec);
         } catch (err) {}
       }
+    } else if (e.data.type === 'huda-rx-attached') {
+      if (e.data.rxFileId) {
+        attachedRx = { rxFileId: String(e.data.rxFileId), rxFileName: String(e.data.rxFileName || 'Prescription photo') };
+        rxHow = 'app';
+        try { paintReview(); } catch (err) {}
+        toast('Prescription photo attached');
+      }
+    } else if (e.data.type === 'huda-pharmacy-order-saved') {
+      if (typeof pendingOrderResolve === 'function') pendingOrderResolve(e.data);
+    } else if (e.data.type === 'huda-pharmacy-sync') {
+      syncedCustomer = e.data.customer || null;
+      cloudOrders = Array.isArray(e.data.orders) ? e.data.orders : [];
+      if (syncedCustomer && syncedCustomer.name && !profile.name) {
+        profile.name = String(syncedCustomer.name).slice(0, 40);
+        if (syncedCustomer.phone && !profile.phone) profile.phone = String(syncedCustomer.phone).slice(0, 15);
+        try { window.localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch (err) {}
+      }
+      if (Array.isArray(e.data.addresses) && e.data.addresses.length && !addrs.length) {
+        addrs = e.data.addresses.slice(0, ADDR_MAX);
+        addrSel = addrs[0] ? addrs[0].id : null;
+        try { window.localStorage.setItem(ADDR_KEY, JSON.stringify({ sel: addrSel, list: addrs })); } catch (err) {}
+        renderHeader();
+      }
+      if (Array.isArray(e.data.lists) && e.data.lists.length && lists.length <= 1 && (!lists[0] || !lists[0].items.length)) {
+        lists = e.data.lists.slice(0, MAX_LISTS);
+        ensureWishlist();
+        try { window.localStorage.setItem(LISTS_KEY, JSON.stringify(lists)); } catch (err) {}
+        renderLists();
+      }
+      paintPfWallet();
+      if (subOpen === 'orders') renderOrders();
+      if (subOpen === 'profile') renderProfile();
+      if (cartOpen && cartStep === 4) paintReview();
     }
   });
   window.addEventListener('storage', function(e){
@@ -5530,7 +5709,8 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     }
     if (!pk && !chosenAddr() && !(useGps && capturedLocation)) return { step: 3, msg: 'Please add your delivery address.' };
     if (rx && !rxHow) return { step: 4, msg: 'Please choose how you will give the prescription.' };
-    if (rx && rxHow === 'store' && !pk) { rxHow = 'wa'; return { step: 4, msg: 'Home delivery needs the prescription on WhatsApp.' }; }
+    if (rx && rxHow === 'app' && !attachedRx && window.parent && window.parent !== window) return { step: 4, msg: 'Please upload your prescription photo.' };
+    if (rx && rxHow === 'store' && !pk) { rxHow = 'app'; return { step: 4, msg: 'Home delivery needs the prescription photo uploaded.' }; }
     return null;
   }
   function goProblem(pr){
@@ -5558,7 +5738,16 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   }
   function cartSendTap(){ if (!items.length) return; const pr = stepProblem(); if (pr) goProblem(pr); else if (cartStep !== 4) { const l = stepList(); let i = l.indexOf(cartStep); while (i < l.length - 1) { i++; setStep(l[i], true); } } else sendRequest(); }
   function rxPick(v){ rxHow = v; const e = document.getElementById('rxErr'); if (e) e.style.display = 'none'; paintReview(); }
-  // Review rows. ro = true gives the read-only version used in the "Check before sending" pop-up
+  function openRxUploadForCart(){
+    rxHow = 'app';
+    if (window.parent && window.parent !== window) {
+      try { window.parent.postMessage({ type: 'huda-open-rx-upload', mode: 'attach-cart' }, hubOrigin()); return; } catch (e) {}
+    }
+    openPhotoChat();
+  }
+  function clearAttachedRx(){ attachedRx = null; paintReview(); }
+  function toggleCbRedeem(checked){ cbRedeemOn = !!checked; }
+  // Review rows. ro = true gives the read-only version used in the "Confirm your order" pop-up
   function reviewHTML(ro){
     const pk = getFulfil() === 'pickup', rx = cartHasRx(), oi = getInfo(), sp = selPerson(), dest = chosenAddr();
     const row = function(k, v, go){ return '<div class="rv-row"><span class="rv-k">' + k + '</span><span class="rv-v">' + v + '</span>' + (go && !ro ? '<button type="button" class="rv-ch" onclick="' + go + '">Change</button>' : '') + '</div>'; };
@@ -5573,15 +5762,15 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (ro && profile.phone) h += row('Phone', escapeHTML(profile.phone));
     if (sp || rx) h += row('Patient', sp ? escapeHTML(sp.name) + '<small>' + escapeHTML(personSub(sp)) + '</small>' : '<small>Not chosen</small>', 'ptOpen()');
     if (rx) h += row('Doctor', oi.doc ? escapeHTML(oi.doc) : '<small>Not given</small>', 'setStep(2,false)');
-    if (ro && rx) h += row('Prescription', rxHow === 'store' ? 'I will show it at the shop' : 'I will send a photo on WhatsApp');
+    if (ro && rx) h += row('Prescription', rxHow === 'store' ? 'I will show it at the shop' : (attachedRx ? 'Attached: ' + escapeHTML(attachedRx.rxFileName) : 'Uploaded in app'));
     h += row('Order', pk ? 'Pick up at shop' : 'Home delivery', 'setStep(3,false)');
     if (!pk) h += row('Deliver to', dest ? escapeHTML(dest.label) + '<small>' + escapeHTML(oneLine(dest.text)) + '</small>' : (useGps && capturedLocation ? 'Your current location' : '<small>No address yet</small>'));
     if (document.getElementById('cartRemind').checked) h += row('Refill', 'Remind me every month');
+    if (cbRedeemOn && syncedCustomer && syncedCustomer.cashbackBalance > 0) h += row('Cashback', 'Use available \u20b9' + syncedCustomer.cashbackBalance);
     const nt = oneLine(document.getElementById('cartNote').value || ''); if (nt) h += row('Note', escapeHTML(nt));
     return h;
   }
   function rvDel(i){ if (items[i]) cartDelItems([items[i]]); }
-  // "Check before sending": the whole review, read only, before the WhatsApp message is made
   let cfOK = false;
   function openConfirm(){
     document.getElementById('cfBody').innerHTML = reviewHTML(true);
@@ -5594,12 +5783,19 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   function paintReview(){
     const body = document.getElementById('rvBody'), box = document.getElementById('rxBox'); if (!body) return;
     const pk = getFulfil() === 'pickup', rx = cartHasRx();
-    body.innerHTML = reviewHTML(false);
+    let cbHTML = '';
+    if (syncedCustomer && syncedCustomer.cashbackBalance > 0) {
+      cbHTML = '<label class="cb-redeem"><input type="checkbox" ' + (cbRedeemOn ? 'checked' : '') + ' onchange="toggleCbRedeem(this.checked)"><span><b>Redeem \u20b9' + syncedCustomer.cashbackBalance + ' cashback</b> on this bill</span></label>';
+    }
+    body.innerHTML = reviewHTML(false) + cbHTML;
     if (!rx) { box.style.display = 'none'; return; }
     box.style.display = '';
-    box.innerHTML = '<h4>Prescription needed</h4><p>Your cart has Rx medicines. We can give them only against a valid prescription, and our pharmacist will check it.</p>'
-      + '<label class="rx-opt"><input type="radio" name="rxR" value="wa"' + (rxHow === 'wa' ? ' checked' : '') + ' onchange="rxPick(\'wa\')"><span>I have a valid prescription and will send a photo of it on WhatsApp.</span></label>'
-      + '<label class="rx-opt' + (pk ? '' : ' off') + '"><input type="radio" name="rxR" value="store"' + (rxHow === 'store' ? ' checked' : '') + (pk ? '' : ' disabled') + ' onchange="rxPick(\'store\')"><span>I have a valid prescription and will show it at the shop.' + (pk ? '' : '<small>Only for pick up. Home delivery needs the prescription on WhatsApp first.</small>') + '</span></label>'
+    const attachHTML = attachedRx
+      ? '<div class="rx-attached"><span>&#10003; ' + escapeHTML(attachedRx.rxFileName) + '</span><button type="button" onclick="clearAttachedRx()">Remove</button></div>'
+      : '<button type="button" class="rx-up-btn" onclick="openRxUploadForCart()">&#128247; Upload Prescription Photo in App</button>';
+    box.innerHTML = '<h4>Prescription needed</h4><p>Your cart has Rx medicines. Upload a valid prescription photo here and our pharmacist will verify it.</p>'
+      + '<label class="rx-opt"><input type="radio" name="rxR" value="app"' + (rxHow === 'app' ? ' checked' : '') + ' onchange="rxPick(\'app\')"><span>Upload prescription photo in app' + attachHTML + '</span></label>'
+      + '<label class="rx-opt' + (pk ? '' : ' off') + '"><input type="radio" name="rxR" value="store"' + (rxHow === 'store' ? ' checked' : '') + (pk ? '' : ' disabled') + ' onchange="rxPick(\'store\')"><span>I have a valid prescription and will show it at the shop.' + (pk ? '' : '<small>Only for pick up. Home delivery needs a prescription photo uploaded.</small>') + '</span></label>'
       + '<div class="fm-err" id="rxErr" role="alert"></div>';
   }
   // Text size (bigger text for older customers): key huda_textsize_v1, scales every font through --ts
@@ -6026,6 +6222,18 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (v === 'main') { paintPfHead(); paintPfAcct(); }
     const b = document.querySelector((v === 'backup' ? '#pfBackup' : v === 'edit' ? '#pfEditV' : v === 'feedback' ? '#pfFeedback' : '#pfMain') + ' .lp-back'); if (b) b.focus();
   }
+  function paintPfWallet(){
+    const w = document.getElementById('pfWallet'); if (!w) return;
+    if (!(hubUser && hubUser.signedIn)) {
+      w.innerHTML = '<div class="pf-wallet"><div class="pf-wallet-top"><div><div class="pf-wallet-lbl">Huda Cashback Wallet</div><div class="pf-wallet-bal">&#8377;0</div></div></div><div class="pf-wallet-meta"><span>Sign in with Google above to sync cashback, lists &amp; orders.</span></div></div>';
+      return;
+    }
+    const bal = syncedCustomer ? Number(syncedCustomer.cashbackBalance || 0) : 0;
+    const earned = syncedCustomer ? Number(syncedCustomer.totalCashbackEarned || 0) : 0;
+    const redeemed = syncedCustomer ? Number(syncedCustomer.totalCashbackRedeemed || 0) : 0;
+    w.innerHTML = '<div class="pf-wallet"><div class="pf-wallet-top"><div><div class="pf-wallet-lbl">Huda Cashback Balance</div><div class="pf-wallet-bal">&#8377;' + bal.toLocaleString('en-IN') + '</div></div><span style="font-size:12px;font-weight:700;opacity:0.95">Google Account Synced</span></div>'
+      + '<div class="pf-wallet-meta"><span>Earned: &#8377;' + earned.toLocaleString('en-IN') + '</span><span>Used: &#8377;' + redeemed.toLocaleString('en-IN') + '</span></div></div>';
+  }
   function renderProfile(){
     document.getElementById('pfMain').classList.add('on'); document.getElementById('pfBackup').classList.remove('on'); document.getElementById('pfEditV').classList.remove('on'); document.getElementById('pfFeedback').classList.remove('on'); fbReset();
     paintLang();
@@ -6038,7 +6246,8 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     paintPfSex();
     paintPfHead();
     paintPfAcct();
-    const n = orderLog.length || (lastOrder() ? 1 : 0), l = lists.length, a = addrs.length;
+    paintPfWallet();
+    const n = cloudOrders.length || orderLog.length || (lastOrder() ? 1 : 0), l = lists.length, a = addrs.length;
     document.getElementById('pfOrders').textContent = n ? n + (n === 1 ? ' order' : ' orders') : 'Nothing yet';
     document.getElementById('pfLists').textContent = l ? l + (l === 1 ? ' list' : ' lists') : 'Family lists like Father or Mother';
     document.getElementById('pfAddrs').textContent = a ? a + ' saved' : 'None yet';
@@ -6093,9 +6302,40 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     toast(added ? 'Added ' + added + (added === 1 ? ' item' : ' items') + ' from your last order' + (had ? ' (' + had + ' already there)' : '') : 'Already in your cart');
   }
   // ---- Previous orders page: every request sent from this phone, newest first, as a list ----
+  const CLOUD_STATUS_LABELS = {
+    pending: 'Pending review',
+    confirmed: 'Confirmed',
+    preparing: 'Preparing bill',
+    ready: 'Ready for pickup',
+    out_for_delivery: 'Out for delivery',
+    completed: 'Completed',
+    cancelled: 'Cancelled'
+  };
+  function cancelCloudOrder(id){
+    if (!id || !(window.parent && window.parent !== window)) return;
+    if (!askOK('Cancel this pending order?')) return;
+    try { window.parent.postMessage({ type: 'huda-cancel-pharmacy-order', orderId: id }, hubOrigin()); } catch (e) {}
+  }
+  function cloudOrderCardHTML(o){
+    const dt = o.createdAtMs ? new Date(o.createdAtMs).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Recent';
+    const st = String(o.status || 'pending');
+    const lines = Array.isArray(o.itemLines) ? o.itemLines : [];
+    const billParts = [];
+    if (o.billAmount > 0) billParts.push('<span>Bill: <b>&#8377;' + Number(o.billAmount).toLocaleString('en-IN') + '</b> (' + (o.paymentStatus === 'paid' ? 'Paid' : 'Unpaid') + ')</span>');
+    if (o.cashbackEarned > 0) billParts.push('<span>Cashback earned: <b>+&#8377;' + Number(o.cashbackEarned).toLocaleString('en-IN') + '</b></span>');
+    if (o.cashbackRedeemed > 0) billParts.push('<span>Redeemed: <b>-&#8377;' + Number(o.cashbackRedeemed).toLocaleString('en-IN') + '</b></span>');
+    if (o.rxFileName) billParts.push('<span>Rx/Photo: <b>' + escapeHTML(o.rxFileName) + '</b></span>');
+    return '<div class="od-card"><div class="od-top"><span class="od-date">' + dt + '</span><span class="od-no">#' + escapeHTML(o.orderNumber || o.orderId || '') + '</span><span class="od-status ' + escapeHTML(st) + '">' + escapeHTML(CLOUD_STATUS_LABELS[st] || st) + '</span></div>'
+      + '<div class="od-n">' + (o.deliveryMode === 'pickup' ? 'Store pickup' : 'Home delivery') + ' &middot; ' + Number(o.itemCount || lines.length || 1) + ' item(s)</div>'
+      + (billParts.length ? '<div class="od-bill">' + billParts.join('') + '</div>' : '')
+      + (o.ownerNote ? '<p class="freq-note" style="margin:6px 0">' + escapeHTML('Pharmacist note: ' + o.ownerNote) + '</p>' : '')
+      + lines.map(l => '<div class="od-it"><span>' + escapeHTML(l) + '</span><span></span></div>').join('')
+      + (st === 'pending' ? '<div class="od-act"><button type="button" class="le-rm" onclick="cancelCloudOrder(\'' + escapeHTML(o.orderId) + '\')">Cancel pending order</button></div>' : '')
+      + '</div>';
+  }
   function orderCardHTML(o, i){
     const dt = new Date(o.t).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }), n = o.items.length;
-    const track = o.no ? '<a class="le-sec" href="https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent('Hi, where is my medicine request #' + o.no + '? (sent on ' + new Date(o.t).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) + ')') + '" target="_blank" rel="noopener">Where is my order? (#' + escapeHTML(o.no) + ')</a>' : '';
+    const track = o.no ? '<a class="le-sec" href="https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent('Hi, where is my medicine order #' + o.no + '? (sent on ' + new Date(o.t).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) + ')') + '" target="_blank" rel="noopener">Support on WhatsApp (#' + escapeHTML(o.no) + ')</a>' : '';
     return '<div class="od-card"><div class="od-top"><span class="od-date">' + dt + '</span>' + (o.no ? '<span class="od-no">#' + escapeHTML(o.no) + '</span>' : '') + '</div>'
       + '<div class="od-n">' + n + (n === 1 ? ' medicine' : ' medicines') + '</div>'
       + o.items.map(x => '<div class="od-it"><span>' + escapeHTML(x.name) + (x.rx ? RX_MARK : '') + '</span><span>&times;' + (x.qty || 1) + '</span></div>').join('')
@@ -6104,8 +6344,14 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   function renderOrders(){
     const w = document.getElementById('ordersWrap'); if (!w) return;
     let html = '';
-    if (orderLog.length) html = orderLog.map(orderCardHTML).join('');
-    else { const lo = lastOrder(); if (lo) html = '<div class="od-card">' + '<div class="od-top"><span class="od-date">' + new Date(lo.t).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) + '</span></div><div class="od-n">' + lo.list.length + (lo.list.length === 1 ? ' medicine' : ' medicines') + '</div>' + lo.list.map(x => '<div class="od-it"><span>' + escapeHTML(x.name) + (x.rx ? RX_MARK : '') + '</span><span>&times;' + (x.qty || 1) + '</span></div>').join('') + '<div class="od-act"><button type="button" class="lc-add" onclick="reorderLast()">Reorder: add all to cart</button>' + trackBtnHTML(lo) + '</div></div>'; }
+    const seenNos = new Set();
+    if (cloudOrders.length) {
+      cloudOrders.forEach(co => { if (co && co.orderNumber) seenNos.add(String(co.orderNumber)); });
+      html += cloudOrders.map(cloudOrderCardHTML).join('');
+    }
+    const localExtra = orderLog.filter(o => !o.no || !seenNos.has(String(o.no)));
+    if (localExtra.length) html += localExtra.map((o, idx) => orderCardHTML(o, orderLog.indexOf(o))).join('');
+    else if (!html) { const lo = lastOrder(); if (lo) html = '<div class="od-card">' + '<div class="od-top"><span class="od-date">' + new Date(lo.t).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) + '</span></div><div class="od-n">' + lo.list.length + (lo.list.length === 1 ? ' medicine' : ' medicines') + '</div>' + lo.list.map(x => '<div class="od-it"><span>' + escapeHTML(x.name) + (x.rx ? RX_MARK : '') + '</span><span>&times;' + (x.qty || 1) + '</span></div>').join('') + '<div class="od-act"><button type="button" class="lc-add" onclick="reorderLast()">Reorder: add all to cart</button>' + trackBtnHTML(lo) + '</div></div>'; }
     w.innerHTML = html;
     document.getElementById('odEmpty').style.display = html ? 'none' : '';
     document.getElementById('odNote').style.display = html ? '' : 'none';
@@ -6379,10 +6625,13 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   render();
   i18nStart();
   applyLang(readLang());
+  shopProducts.forEach(shopNormForms);
+  renderShop();
   syncSubTabs();
   loadAddrs();
   renderHeader();
   paintInstBar();
+  loadShopProducts(0);
 </script>
 <div class="instbar" id="instBar" style="display:none" role="region" aria-label="Install app">
   <img src="apple-touch-icon.png" alt="" width="36" height="36" onerror="this.style.display='none'">

@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { ChevronDown, Info, MapPin, User as UserIcon } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ChevronDown, ClipboardList, Info, MapPin, User as UserIcon } from 'lucide-react';
 import { onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth';
 import {
   collection,
@@ -14,6 +14,7 @@ import {
   setDoc,
   updateDoc,
   where,
+  type Timestamp,
 } from 'firebase/firestore';
 import { auth, db, googleProvider, handleFirestoreError, OperationType } from './firebase';
 import {
@@ -21,7 +22,12 @@ import {
   DEFAULT_SHOP_ID,
   OWNER_EMAIL,
   type AppView,
+  type CustomerAddressDoc,
+  type CustomerMedListDoc,
+  type CustomerRecord,
   type JobStatus,
+  type PharmacyOrder,
+  type PharmacyOrderSubmitPayload,
   type PrintJob,
   type ShopConfig,
 } from './types';
@@ -45,14 +51,33 @@ import { FoodView } from './components/FoodView';
 import { ParcelView } from './components/ParcelView';
 import { CabView } from './components/CabView';
 import { PartnerPortalView } from './components/PartnerPortalView';
+import { PharmacyOrdersView } from './components/PharmacyOrdersView';
+import { RxUploadModal } from './components/RxUploadModal';
 import { ComplianceModal, type ComplianceTab } from './components/ComplianceModal';
 import { usePWAInstall } from './hooks/usePWAInstall';
-import { applyRootTextSize, loadHudaPrefs, loadHudaProfile, saveHudaProfile } from './lib/profile';
+import {
+  applyRootTextSize,
+  loadHudaPrefs,
+  loadHudaProfile,
+  saveHudaProfile,
+  type HudaProfile,
+} from './lib/profile';
+import {
+  cancelPharmacyOrderInCloud,
+  createPharmacyOrder,
+  ensureCustomerDoc,
+  serializeAddressesForMedical,
+  serializeListsForMedical,
+  syncCustomerDataToCloud,
+  type MedicalMedList,
+} from './lib/customerSync';
 
 import {
   ADDR_STORAGE_KEY,
   getActiveLocationSummary,
+  loadAddressStore,
   saveUniversalAuthMirror,
+  type SavedAddress as HudaAddress,
   type UniversalAuthUser,
 } from './lib/location';
 import {
@@ -60,6 +85,15 @@ import {
   parseLocationRoute,
   type HubTab,
 } from './lib/routes';
+
+function tsToMs(ts: Timestamp | Date | null | undefined): number {
+  if (!ts) return 0;
+  if (ts instanceof Date) return ts.getTime();
+  if (typeof (ts as Timestamp).toMillis === 'function') {
+    return (ts as Timestamp).toMillis();
+  }
+  return 0;
+}
 
 function getInitialRoute(): { hub: HubTab; view: AppView } {
   if (typeof window === 'undefined') return { hub: 'medical', view: 'order' };
@@ -105,6 +139,18 @@ function PrintDeskApp() {
   const [posterSection, setPosterSection] = useState<'shop' | 'partners'>('shop');
   const [locSummary, setLocSummary] = useState(() => getActiveLocationSummary());
   const [toast, setToast] = useState<string>('');
+  const [customerRecord, setCustomerRecord] = useState<CustomerRecord | null>(null);
+  const [cloudAddresses, setCloudAddresses] = useState<CustomerAddressDoc[]>([]);
+  const [cloudLists, setCloudLists] = useState<CustomerMedListDoc[]>([]);
+  const [myPharmacyOrders, setMyPharmacyOrders] = useState<PharmacyOrder[]>([]);
+  const [ownerPharmacyOrders, setOwnerPharmacyOrders] = useState<PharmacyOrder[]>([]);
+  const [ownerPharmacyLoading, setOwnerPharmacyLoading] = useState(false);
+  const [ownerCustomers, setOwnerCustomers] = useState<CustomerRecord[]>([]);
+  const [pharmacyPortalOpen, setPharmacyPortalOpen] = useState(false);
+  const [rxUploadModal, setRxUploadModal] = useState<{
+    open: boolean;
+    mode: 'standalone' | 'attach-cart';
+  }>({ open: false, mode: 'standalone' });
   const [welcomeDismissed, setWelcomeDismissed] = useState(() => {
     if (typeof window === 'undefined') return false;
     try {
@@ -291,6 +337,171 @@ function PrintDeskApp() {
     return unsub;
   }, [authReady, isAdmin]);
 
+  // Ensure verified customer doc + subscribe to customer profile, saved addresses, lists, and pharmacy orders
+  useEffect(() => {
+    if (!authReady || !user || !user.emailVerified) {
+      setCustomerRecord(null);
+      setCloudAddresses([]);
+      setCloudLists([]);
+      setMyPharmacyOrders([]);
+      return;
+    }
+
+    void ensureCustomerDoc(user);
+
+    const custRef = doc(db, 'customers', user.uid);
+    const unsubCust = onSnapshot(
+      custRef,
+      (snap) => {
+        setCustomerRecord(snap.exists() ? (snap.data() as CustomerRecord) : null);
+      },
+      (err) => {
+        handleFirestoreError(err, OperationType.GET, `customers/${user.uid}`);
+      },
+    );
+
+    const addrQ = query(collection(db, 'customers', user.uid, 'addresses'), limit(10));
+    const unsubAddr = onSnapshot(
+      addrQ,
+      (snap) => {
+        setCloudAddresses(snap.docs.map((d) => d.data() as CustomerAddressDoc));
+      },
+      (err) => {
+        handleFirestoreError(err, OperationType.LIST, `customers/${user.uid}/addresses`);
+      },
+    );
+
+    const listQ = query(collection(db, 'customers', user.uid, 'lists'), limit(12));
+    const unsubList = onSnapshot(
+      listQ,
+      (snap) => {
+        setCloudLists(snap.docs.map((d) => d.data() as CustomerMedListDoc));
+      },
+      (err) => {
+        handleFirestoreError(err, OperationType.LIST, `customers/${user.uid}/lists`);
+      },
+    );
+
+    const ordersQ = query(
+      collection(db, 'pharmacyOrders'),
+      where('customerId', '==', user.uid),
+      limit(50),
+    );
+    const unsubOrders = onSnapshot(
+      ordersQ,
+      (snap) => {
+        const list = snap.docs
+          .map((d) => d.data() as PharmacyOrder)
+          .sort((a, b) => tsToMs(b.createdAt) - tsToMs(a.createdAt));
+        setMyPharmacyOrders(list);
+      },
+      (err) => {
+        handleFirestoreError(err, OperationType.LIST, 'pharmacyOrders');
+      },
+    );
+
+    return () => {
+      unsubCust();
+      unsubAddr();
+      unsubList();
+      unsubOrders();
+    };
+  }, [authReady, user]);
+
+  // Subscribe to all pharmacy orders & customer wallets when owner is signed in
+  useEffect(() => {
+    if (!authReady || !isAdmin) {
+      setOwnerPharmacyOrders([]);
+      setOwnerCustomers([]);
+      return;
+    }
+    setOwnerPharmacyLoading(true);
+    const ordersQ = query(
+      collection(db, 'pharmacyOrders'),
+      orderBy('createdAt', 'desc'),
+      limit(100),
+    );
+    const unsubOrders = onSnapshot(
+      ordersQ,
+      (snap) => {
+        setOwnerPharmacyOrders(snap.docs.map((d) => d.data() as PharmacyOrder));
+        setOwnerPharmacyLoading(false);
+      },
+      (err) => {
+        setOwnerPharmacyLoading(false);
+        handleFirestoreError(err, OperationType.LIST, 'pharmacyOrders');
+      },
+    );
+
+    const custQ = query(collection(db, 'customers'), limit(100));
+    const unsubCusts = onSnapshot(
+      custQ,
+      (snap) => {
+        const list = snap.docs
+          .map((d) => d.data() as CustomerRecord)
+          .sort((a, b) => tsToMs(b.updatedAt) - tsToMs(a.updatedAt));
+        setOwnerCustomers(list);
+      },
+      (err) => {
+        handleFirestoreError(err, OperationType.LIST, 'customers');
+      },
+    );
+
+    return () => {
+      unsubOrders();
+      unsubCusts();
+    };
+  }, [authReady, isAdmin]);
+
+  const syncedOrdersForMedical = useMemo(
+    () =>
+      myPharmacyOrders.map((o) => ({
+        ...o,
+        createdAtMs: tsToMs(o.createdAt) || Date.now(),
+      })),
+    [myPharmacyOrders],
+  );
+
+  const syncedAddressesForMedical = useMemo(
+    () => serializeAddressesForMedical(cloudAddresses),
+    [cloudAddresses],
+  );
+
+  const syncedListsForMedical = useMemo(
+    () => serializeListsForMedical(cloudLists),
+    [cloudLists],
+  );
+
+  const pushPharmacySyncToMedical = useCallback(() => {
+    postToMedical({
+      type: 'huda-pharmacy-sync',
+      customer: customerRecord
+        ? {
+            name: customerRecord.name,
+            phone: customerRecord.phone,
+            email: customerRecord.email,
+            cashbackBalance: Number(customerRecord.cashbackBalance || 0),
+            totalCashbackEarned: Number(customerRecord.totalCashbackEarned || 0),
+            totalCashbackRedeemed: Number(customerRecord.totalCashbackRedeemed || 0),
+            lastCashbackNote: customerRecord.lastCashbackNote || '',
+          }
+        : null,
+      orders: syncedOrdersForMedical,
+      addresses: syncedAddressesForMedical,
+      lists: syncedListsForMedical,
+    });
+  }, [
+    postToMedical,
+    customerRecord,
+    syncedOrdersForMedical,
+    syncedAddressesForMedical,
+    syncedListsForMedical,
+  ]);
+
+  useEffect(() => {
+    pushPharmacySyncToMedical();
+  }, [pushPharmacySyncToMedical]);
+
   const handleSignIn = useCallback(async () => {
     try {
       const cred = await signInWithPopup(auth, googleProvider);
@@ -384,9 +595,12 @@ function PrintDeskApp() {
   const handleLocationChanged = useCallback(() => {
     setLocSummary(getActiveLocationSummary());
     postToMedical({ type: 'huda-location-sync' });
-  }, [postToMedical]);
+    if (user && user.emailVerified) {
+      void syncCustomerDataToCloud({ user, addresses: loadAddressStore().list });
+    }
+  }, [postToMedical, user]);
 
-  // Listen for auth, location, or scroll updates from Medical iframe or sibling tabs
+  // Listen for auth, location, Rx upload, order, or cloud-sync updates from Medical iframe or sibling tabs
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const onMessage = (event: MessageEvent) => {
@@ -394,7 +608,16 @@ function PrintDeskApp() {
       if ((orig && orig !== 'null' && event.origin !== orig) || !event.data || typeof event.data !== 'object') {
         return;
       }
-      const data = event.data as { type?: string; dir?: 'up' | 'down' };
+      const data = event.data as {
+        type?: string;
+        dir?: 'up' | 'down';
+        mode?: 'standalone' | 'attach-cart';
+        order?: PharmacyOrderSubmitPayload;
+        orderId?: string;
+        profile?: Partial<HudaProfile>;
+        addresses?: HudaAddress[];
+        lists?: MedicalMedList[];
+      };
       if (data.type === 'huda-auth-signin') {
         void handleSignIn();
       } else if (data.type === 'huda-auth-signout') {
@@ -403,6 +626,55 @@ function PrintDeskApp() {
         setLocationModalOpen(true);
       } else if (data.type === 'huda-location-updated') {
         setLocSummary(getActiveLocationSummary());
+      } else if (data.type === 'huda-open-rx-upload') {
+        setRxUploadModal({
+          open: true,
+          mode: data.mode === 'attach-cart' ? 'attach-cart' : 'standalone',
+        });
+      } else if (data.type === 'huda-submit-pharmacy-order' && data.order) {
+        if (!user || !user.emailVerified) {
+          postToMedical({
+            type: 'huda-pharmacy-order-saved',
+            ok: false,
+            error: 'Sign in with Google first to place your order in the app.',
+          });
+          void handleSignIn();
+          return;
+        }
+        void createPharmacyOrder({ user, payload: data.order })
+          .then((res) => {
+            postToMedical({
+              type: 'huda-pharmacy-order-saved',
+              ok: true,
+              orderId: res.orderId,
+              orderNumber: res.orderNumber,
+            });
+            notify(`Order #${res.orderNumber} sent to Huda Medicals.`);
+          })
+          .catch((err) => {
+            postToMedical({
+              type: 'huda-pharmacy-order-saved',
+              ok: false,
+              error: err instanceof Error ? err.message : 'Could not save order.',
+            });
+          });
+      } else if (data.type === 'huda-cancel-pharmacy-order' && data.orderId) {
+        if (!user || !user.emailVerified) return;
+        void cancelPharmacyOrderInCloud(data.orderId)
+          .then(() => {
+            notify('Pending order cancelled.');
+          })
+          .catch(() => {
+            notify('Only pending orders can be cancelled.');
+          });
+      } else if (data.type === 'huda-customer-sync-push') {
+        if (!user || !user.emailVerified) return;
+        void syncCustomerDataToCloud({
+          user,
+          profile: data.profile,
+          addresses: data.addresses,
+          lists: data.lists,
+        });
       }
     };
     const onStorage = (event: StorageEvent) => {
@@ -416,7 +688,7 @@ function PrintDeskApp() {
       window.removeEventListener('message', onMessage);
       window.removeEventListener('storage', onStorage);
     };
-  }, [handleSignIn, handleSignOut]);
+  }, [handleSignIn, handleSignOut, user, postToMedical, notify]);
 
   const handleUpdateJobStatus = async (job: PrintJob, nextStatus: JobStatus) => {
     const jobRef = doc(db, 'shops', DEFAULT_SHOP_ID, 'jobs', job.jobId);
@@ -544,10 +816,10 @@ function PrintDeskApp() {
       {/* Redesigned Unified Huda Brand Header */}
       <header className={`no-print relative z-40 shrink-0 shadow-sm border-b-2 ${hubAccentBorder}`}>
         {/* Unified Responsive Top Bar: compact dropdown on mobile, single-row e-commerce nav on md+ */}
-        <div className="bg-[#0a0a0a] text-white">
+        <div className="bg-white text-[#111111] border-b border-neutral-200">
           <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-2 md:gap-6">
-            {/* Left Zone: Huda wordmark + mobile-only section dropdown */}
-            <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink-0">
+            {/* Left Zone: Huda logo (taps open ShopInfoMenu) + mobile-only section dropdown */}
+            <div className="flex items-center gap-2 sm:gap-3 min-w-0 shrink-0">
               <button
                 type="button"
                 onClick={() => {
@@ -557,20 +829,14 @@ function PrintDeskApp() {
                 }}
                 aria-expanded={medicalMenuOpen}
                 aria-haspopup="dialog"
-                className="font-display text-lg sm:text-[22px] lg:text-[24px] font-bold tracking-tight bg-[#f7f6f2] text-[#111111] pl-1.5 pr-2.5 sm:pr-3 py-1 rounded-lg leading-none whitespace-nowrap shrink-0 cursor-pointer hover:bg-white transition-colors duration-150 flex items-center gap-1.5"
-                title="About Huda & Partner info"
+                className="pl-0 pr-0 py-1 leading-none whitespace-nowrap shrink-0 cursor-pointer transition-opacity hover:opacity-90 active:scale-[0.98] flex items-center bg-transparent border-0"
+                title="Huda — About, Partners & Contact"
               >
                 <img
-                  src="/huda-badge.png"
-                  alt=""
+                  src="/huda-logo.jpg"
+                  alt="Huda"
                   referrerPolicy="no-referrer"
-                  className="w-6 h-6 sm:w-7 sm:h-7 rounded-full shrink-0 object-contain ring-1 ring-neutral-200/80"
-                />
-                <span>Huda<span className="text-[#eab308]">.</span></span>
-                <ChevronDown
-                  className={`w-4 h-4 shrink-0 transition-transform duration-200 text-neutral-600 ${
-                    medicalMenuOpen ? 'rotate-180' : ''
-                  }`}
+                  className="h-10 sm:h-12 md:h-13 w-auto object-contain bg-white"
                 />
               </button>
 
@@ -634,13 +900,13 @@ function PrintDeskApp() {
             >
               {(
                 [
-                  { id: 'medical', label: 'Medical', active: 'text-white border-[#0F8B8D] bg-white/8', idle: 'text-neutral-300 border-transparent hover:text-white hover:bg-white/5' },
-                  { id: 'lab', label: 'Lab Test', active: 'text-white border-[#2563eb] bg-white/8', idle: 'text-neutral-300 border-transparent hover:text-white hover:bg-white/5' },
-                  { id: 'groceries', label: 'Groceries', active: 'text-white border-[#ea580c] bg-white/8', idle: 'text-neutral-300 border-transparent hover:text-white hover:bg-white/5' },
-                  { id: 'food', label: 'Food', active: 'text-white border-[#e11d48] bg-white/8', idle: 'text-neutral-300 border-transparent hover:text-white hover:bg-white/5' },
-                  { id: 'parcel', label: 'Parcel', active: 'text-white border-[#7c3aed] bg-white/8', idle: 'text-neutral-300 border-transparent hover:text-white hover:bg-white/5' },
-                  { id: 'cab', label: 'Cab', active: 'text-white border-[#059669] bg-white/8', idle: 'text-neutral-300 border-transparent hover:text-white hover:bg-white/5' },
-                  { id: 'print', label: 'Print Desk', active: 'text-[#facc15] border-[#facc15] bg-white/8', idle: 'text-neutral-300 border-transparent hover:text-white hover:bg-white/5' },
+                  { id: 'medical', label: 'Medical', active: 'text-[#0B5B5D] border-[#0F8B8D] bg-teal-50/60 font-bold', idle: 'text-neutral-700 border-transparent hover:text-[#111111] hover:bg-neutral-100' },
+                  { id: 'lab', label: 'Lab Test', active: 'text-blue-700 border-[#2563eb] bg-blue-50/60 font-bold', idle: 'text-neutral-700 border-transparent hover:text-[#111111] hover:bg-neutral-100' },
+                  { id: 'groceries', label: 'Groceries', active: 'text-orange-700 border-[#ea580c] bg-orange-50/60 font-bold', idle: 'text-neutral-700 border-transparent hover:text-[#111111] hover:bg-neutral-100' },
+                  { id: 'food', label: 'Food', active: 'text-rose-700 border-[#e11d48] bg-rose-50/60 font-bold', idle: 'text-neutral-700 border-transparent hover:text-[#111111] hover:bg-neutral-100' },
+                  { id: 'parcel', label: 'Parcel', active: 'text-violet-700 border-[#7c3aed] bg-violet-50/60 font-bold', idle: 'text-neutral-700 border-transparent hover:text-[#111111] hover:bg-neutral-100' },
+                  { id: 'cab', label: 'Cab', active: 'text-emerald-700 border-[#059669] bg-emerald-50/60 font-bold', idle: 'text-neutral-700 border-transparent hover:text-[#111111] hover:bg-neutral-100' },
+                  { id: 'print', label: 'Print Desk', active: 'text-amber-800 border-[#ca8a04] bg-amber-50/60 font-bold', idle: 'text-neutral-700 border-transparent hover:text-[#111111] hover:bg-neutral-100' },
                 ] as { id: InfoSectionTab; label: string; active: string; idle: string }[]
               ).map((item) => {
                 const isActive = activeHub === item.id;
@@ -672,7 +938,7 @@ function PrintDeskApp() {
                       className={`pr-2 pl-1 py-2 flex items-center justify-center shrink-0 cursor-pointer transition-colors ${
                         isActive
                           ? 'text-current opacity-75 hover:opacity-100'
-                          : 'text-neutral-500 hover:text-white'
+                          : 'text-neutral-400 hover:text-neutral-900'
                       }`}
                     >
                       <Info className="w-3.5 h-3.5" />
@@ -682,8 +948,31 @@ function PrintDeskApp() {
               })}
             </nav>
 
-            {/* Right Zone: Responsive Location control + Profile button */}
+            {/* Right Zone: Owner Orders Portal (when owner), Location control + Profile button */}
             <div className="flex items-center gap-2 lg:gap-2.5 shrink-0">
+              {isAdmin && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMedicalMenuOpen(false);
+                    setHubDropdownOpen(false);
+                    setProfileMenuOpen(false);
+                    setPharmacyPortalOpen(true);
+                  }}
+                  title="Open Pharmacy Orders & Cashback Portal"
+                  aria-label="Open Pharmacy Orders & Cashback Portal"
+                  className="h-9 px-2.5 lg:px-3 rounded-full bg-[#facc15] text-[#111111] hover:bg-[#eab308] font-bold text-xs flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer"
+                >
+                  <ClipboardList className="w-4 h-4 shrink-0" />
+                  <span className="hidden sm:inline">Orders</span>
+                  {ownerPharmacyOrders.filter((o) => o.status === 'pending').length > 0 && (
+                    <span className="px-1.5 py-0.5 rounded-full bg-[#111111] text-[#facc15] text-[10px] leading-none font-extrabold tabular-nums">
+                      {ownerPharmacyOrders.filter((o) => o.status === 'pending').length}
+                    </span>
+                  )}
+                </button>
+              )}
+
               {/* Location Button: compact icon on mobile/tablet, Swiggy/Blinkit-style inline trigger on lg+ */}
               <button
                 type="button"
@@ -695,13 +984,13 @@ function PrintDeskApp() {
                 }}
                 aria-label={`Delivery location: ${locSummary.title}. Tap to change`}
                 title={`Deliver to: ${locSummary.title}`}
-                className="h-9 min-w-[36px] px-0 lg:px-3 rounded-full lg:rounded-xl bg-neutral-900 border border-neutral-800 hover:bg-neutral-800 hover:border-[#facc15]/60 flex items-center justify-center lg:justify-start gap-2 shrink-0 transition-colors duration-150 cursor-pointer max-w-[210px]"
+                className="h-9 min-w-[36px] px-0 lg:px-3 rounded-full lg:rounded-xl bg-neutral-100 border border-neutral-300 hover:bg-neutral-200 flex items-center justify-center lg:justify-start gap-2 shrink-0 transition-colors duration-150 cursor-pointer max-w-[210px]"
               >
-                <MapPin className="w-4 h-4 text-[#facc15] shrink-0" />
-                <span className="hidden lg:inline text-xs font-semibold text-neutral-100 truncate">
+                <MapPin className="w-4 h-4 text-[#0F8B8D] shrink-0" />
+                <span className="hidden lg:inline text-xs font-semibold text-neutral-800 truncate">
                   {locSummary.title}
                 </span>
-                <ChevronDown className="hidden lg:inline w-3.5 h-3.5 text-neutral-400 shrink-0" />
+                <ChevronDown className="hidden lg:inline w-3.5 h-3.5 text-neutral-500 shrink-0" />
               </button>
 
               {/* Top-Right Profile Button: avatar icon on mobile, avatar + name/Sign in on lg+ */}
@@ -716,7 +1005,7 @@ function PrintDeskApp() {
                 aria-haspopup="dialog"
                 aria-label={user ? `Profile menu for ${firstName || 'account'}` : 'Account menu'}
                 title={user ? (firstName || 'Profile') : 'Sign in / Profile'}
-                className="h-9 min-w-[36px] px-0 lg:pl-1.5 lg:pr-3 rounded-full bg-neutral-900 border border-neutral-700 hover:border-[#facc15]/70 hover:bg-neutral-800 flex items-center justify-center gap-2 shrink-0 transition-colors duration-150 cursor-pointer"
+                className="h-9 min-w-[36px] px-0 lg:pl-1.5 lg:pr-3 rounded-full bg-neutral-100 border border-neutral-300 hover:bg-neutral-200 flex items-center justify-center gap-2 shrink-0 transition-colors duration-150 cursor-pointer"
               >
                 <span className="w-7 h-7 lg:w-6 lg:h-6 rounded-full flex items-center justify-center overflow-hidden shrink-0">
                   {user ? (
@@ -733,10 +1022,10 @@ function PrintDeskApp() {
                       </span>
                     )
                   ) : (
-                    <UserIcon className="w-4 h-4 text-neutral-200" />
+                    <UserIcon className="w-4 h-4 text-neutral-700" />
                   )}
                 </span>
-                <span className="hidden lg:inline text-xs font-semibold text-neutral-100 whitespace-nowrap max-w-[100px] truncate">
+                <span className="hidden lg:inline text-xs font-semibold text-neutral-800 whitespace-nowrap max-w-[100px] truncate">
                   {user ? (firstName || 'Profile') : 'Sign in'}
                 </span>
               </button>
@@ -783,6 +1072,7 @@ function PrintDeskApp() {
             onLoad={() => {
               postToMedical({ type: 'huda-auth-state', user: toUniversalAuthUser(user) });
               postToMedical({ type: 'huda-location-sync' });
+              pushPharmacySyncToMedical();
             }}
             className="absolute inset-0 w-full h-full border-0 bg-white"
           />
@@ -1080,6 +1370,8 @@ function PrintDeskApp() {
           navigateTo('print', 'poster');
         }}
         onOpenPartnerPortal={() => handleSelectHub('partner')}
+        isAdmin={isAdmin}
+        onOpenPharmacyOrders={() => setPharmacyPortalOpen(true)}
       />
 
       <ProfileDrawer
@@ -1100,8 +1392,11 @@ function PrintDeskApp() {
         onOpenLocation={() => setLocationModalOpen(true)}
         onOpenPrintJobs={() => navigateTo('print', 'my-jobs')}
         onOpenMedicalSection={handleOpenMedicalSection}
-        onProfileChanged={() => {
+        onProfileChanged={(nextProfile) => {
           postToMedical({ type: 'huda-profile-updated' });
+          if (user && user.emailVerified) {
+            void syncCustomerDataToCloud({ user, profile: nextProfile });
+          }
         }}
         onPrefsChanged={(nextPrefs) => {
           postToMedical({ type: 'huda-prefs-updated', prefs: nextPrefs });
@@ -1118,6 +1413,36 @@ function PrintDeskApp() {
         onInstallApp={pwa.install}
         onOpenCompliance={(tab) => setComplianceTab(tab)}
         onOpenPartnerPortal={() => handleSelectHub('partner')}
+        customerRecord={customerRecord}
+        pharmacyOrderCount={myPharmacyOrders.length}
+        isAdmin={isAdmin}
+        onOpenPharmacyOrders={() => setPharmacyPortalOpen(true)}
+      />
+
+      <RxUploadModal
+        open={rxUploadModal.open}
+        mode={rxUploadModal.mode}
+        user={user}
+        onClose={() => setRxUploadModal((prev) => ({ ...prev, open: false }))}
+        onRequireSignIn={() => void handleSignIn()}
+        onAttached={(rxFileId, rxFileName) => {
+          postToMedical({ type: 'huda-rx-attached', rxFileId, rxFileName });
+          notify('Prescription photo attached to cart.');
+        }}
+        onStandaloneOrderCreated={() => {
+          handleOpenMedicalSection('orders');
+        }}
+        onNotify={notify}
+      />
+
+      <PharmacyOrdersView
+        open={pharmacyPortalOpen}
+        onClose={() => setPharmacyPortalOpen(false)}
+        orders={ownerPharmacyOrders}
+        customers={ownerCustomers}
+        loading={ownerPharmacyLoading}
+        isAdmin={isAdmin}
+        onNotify={notify}
       />
 
       <ComplianceModal

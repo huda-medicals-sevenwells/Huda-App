@@ -4,6 +4,7 @@ import {
   ChevronRight,
   Clock,
   CloudUpload,
+  ClipboardList,
   Copy,
   Download,
   FileText,
@@ -16,12 +17,15 @@ import {
   Printer,
   Share2,
   Shield,
+  Sparkles,
   Star,
   Store,
   Trash2,
   Upload,
+  Wallet,
   X,
 } from 'lucide-react';
+import type { CustomerRecord } from '../types';
 import { loadAddressStore } from '../lib/location';
 import type { ComplianceTab } from './ComplianceModal';
 import {
@@ -68,6 +72,10 @@ interface ProfileDrawerProps {
   onInstallApp?: () => Promise<'accepted' | 'dismissed' | 'manual'>;
   onOpenCompliance?: (tab: ComplianceTab) => void;
   onOpenPartnerPortal?: () => void;
+  customerRecord?: CustomerRecord | null;
+  pharmacyOrderCount?: number;
+  isAdmin?: boolean;
+  onOpenPharmacyOrders?: () => void;
 }
 
 const SHOP_WA = '919962269992';
@@ -101,6 +109,10 @@ export function ProfileDrawer({
   onInstallApp,
   onOpenCompliance,
   onOpenPartnerPortal,
+  customerRecord = null,
+  pharmacyOrderCount = 0,
+  isAdmin = false,
+  onOpenPharmacyOrders,
 }: ProfileDrawerProps) {
   const [view, setView] = useState<DrawerView>('main');
   const [profile, setProfile] = useState<HudaProfile>(() => loadHudaProfile());
@@ -427,6 +439,47 @@ export function ProfileDrawer({
                 )}
               </div>
 
+              {/* Huda Cashback Wallet & Cloud Sync */}
+              <div className="rounded-2xl bg-gradient-to-br from-[#063A3D] to-[#0B5B5D] text-white p-4 space-y-2.5 shadow-sm">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#99f6e4]">
+                      <Wallet className="w-3.5 h-3.5" />
+                      <span>Huda Pharmacy Cashback</span>
+                    </div>
+                    <div className="text-2xl font-extrabold tracking-tight tabular-nums mt-0.5">
+                      ₹{Number(customerRecord?.cashbackBalance || 0).toFixed(0)}
+                    </div>
+                  </div>
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/15 text-[10.5px] font-semibold text-[#fef08a]">
+                    <Sparkles className="w-3 h-3" />
+                    <span>{user ? 'Google Synced' : 'Sign in to save'}</span>
+                  </span>
+                </div>
+                <div className="flex items-center gap-4 text-[11px] text-[#ccfbf1]">
+                  <span>Earned: ₹{Number(customerRecord?.totalCashbackEarned || 0).toFixed(0)}</span>
+                  <span>Used: ₹{Number(customerRecord?.totalCashbackRedeemed || 0).toFixed(0)}</span>
+                </div>
+                {customerRecord?.lastCashbackNote && (
+                  <p className="text-[11px] text-[#99f6e4] leading-snug">
+                    {customerRecord.lastCashbackNote}
+                  </p>
+                )}
+                {isAdmin && onOpenPharmacyOrders && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      onOpenPharmacyOrders();
+                    }}
+                    className="w-full mt-1 py-2 px-3 rounded-xl bg-[#facc15] text-[#111111] hover:bg-[#eab308] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                  >
+                    <ClipboardList className="w-3.5 h-3.5" />
+                    <span>Owner: Pharmacy Orders &amp; Cashback</span>
+                  </button>
+                )}
+              </div>
+
               {/* My Huda Activity */}
               <div>
                 <h3 className="text-[11px] font-bold uppercase tracking-wider text-neutral-500 px-1 mb-1.5">
@@ -491,9 +544,11 @@ export function ProfileDrawer({
                     <span className="flex-1 min-w-0">
                       <span className="block text-sm font-semibold text-[#0B2323]">Previous medical orders</span>
                       <span className="block text-[11px] text-neutral-500">
-                        {counts.medicalOrders > 0
-                          ? `${counts.medicalOrders} ${counts.medicalOrders === 1 ? 'order' : 'orders'}`
-                          : 'Nothing yet'}
+                        {Math.max(counts.medicalOrders, pharmacyOrderCount) > 0
+                          ? `${Math.max(counts.medicalOrders, pharmacyOrderCount)} ${Math.max(counts.medicalOrders, pharmacyOrderCount) === 1 ? 'order' : 'orders'}${user ? ' · Google synced' : ''}`
+                          : user
+                            ? 'Synced with your Google Account'
+                            : 'Nothing yet'}
                       </span>
                     </span>
                     <ChevronRight className="w-4 h-4 text-neutral-400 shrink-0" />
@@ -711,8 +766,14 @@ export function ProfileDrawer({
                       <CloudUpload className="w-4 h-4" />
                     </span>
                     <span className="flex-1 min-w-0">
-                      <span className="block text-sm font-semibold text-[#0B2323]">Export or restore data</span>
-                      <span className="block text-[11px] text-neutral-500">Save or restore via WhatsApp</span>
+                      <span className="block text-sm font-semibold text-[#0B2323]">
+                        {user ? 'Auto-synced with Google Account' : 'Export or restore data'}
+                      </span>
+                      <span className="block text-[11px] text-neutral-500">
+                        {user
+                          ? 'Saved automatically to cloud · optional WhatsApp copy'
+                          : 'Save or restore via WhatsApp'}
+                      </span>
                     </span>
                     <ChevronRight className="w-4 h-4 text-neutral-400 shrink-0" />
                   </button>
@@ -806,7 +867,9 @@ export function ProfileDrawer({
               </div>
 
               <p className="text-[11px] text-neutral-500 px-1 leading-relaxed">
-                Your Huda account signs you in across all services. Personal details, saved addresses, lists and order history are stored on this device.
+                {user
+                  ? 'Signed in with Google: your profile, addresses, saved lists, medical orders, and cashback wallet auto-sync across devices.'
+                  : 'Sign in with Google to auto-sync your profile, saved addresses, medicine lists, orders, and cashback across devices.'}
               </p>
 
               {/* Remove local data */}

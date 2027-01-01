@@ -3,21 +3,25 @@
   "name": "Huda App — Seven Wells & Nearby",
   "short_name": "Huda App",
   "description": "Connecting Seven Wells and nearby Chennai with local pharmacies, diagnostic labs, grocery stores, and print shops.",
+  "lang": "en-IN",
+  "dir": "ltr",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f7f6f2",
+  "background_color": "#063A3D",
   "theme_color": "#063A3D",
+  "categories": ["shopping", "medical", "lifestyle", "utilities"],
+  "prefer_related_applications": false,
   "icons": [
     {
-      "src": "/pwa-192x192.png",
+      "src": "/pwa-any-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/pwa-512x512.png",
+      "src": "/pwa-any-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

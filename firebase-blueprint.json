@@ -638,6 +638,356 @@
         "createdAt",
         "updatedAt"
       ]
+    },
+    "CustomerRecord": {
+      "title": "Customer Profile & Cashback Wallet",
+      "description": "PII-isolated customer account record, default delivery address summary, and pharmacy cashback balance synced to their Google account.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "age": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "sex": {
+          "type": "string",
+          "enum": ["", "Male", "Female", "Other"]
+        },
+        "defaultAddressLabel": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "defaultAddressText": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "cashbackBalance": {
+          "type": "number",
+          "description": "Current redeemable pharmacy cashback balance in INR (writable only by owner)."
+        },
+        "totalCashbackEarned": {
+          "type": "number"
+        },
+        "totalCashbackRedeemed": {
+          "type": "number"
+        },
+        "orderCount": {
+          "type": "number"
+        },
+        "lastCashbackNote": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "name",
+        "email",
+        "phone",
+        "age",
+        "sex",
+        "defaultAddressLabel",
+        "defaultAddressText",
+        "cashbackBalance",
+        "totalCashbackEarned",
+        "totalCashbackRedeemed",
+        "orderCount",
+        "lastCashbackNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CustomerAddress": {
+      "title": "Customer Saved Delivery Address",
+      "description": "Saved delivery address synced under a customer's Google account.",
+      "type": "object",
+      "properties": {
+        "addrId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "hasCoords": {
+          "type": "boolean"
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "isDefault": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "addrId",
+        "customerId",
+        "label",
+        "text",
+        "hasCoords",
+        "lat",
+        "lng",
+        "isDefault",
+        "updatedAt"
+      ]
+    },
+    "CustomerMedList": {
+      "title": "Customer Saved Medicine Refill List",
+      "description": "Monthly refill or family medicine list synced under a customer's Google account.",
+      "type": "object",
+      "properties": {
+        "listId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "who": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "itemLines": {
+          "type": "array",
+          "description": "Bounded list (0..40) of serialized refill lines using plain delimited text."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "listId",
+        "customerId",
+        "name",
+        "who",
+        "itemLines",
+        "updatedAt"
+      ]
+    },
+    "PharmacyOrder": {
+      "title": "In-App Pharmacy Order & Rx Upload",
+      "description": "Pharmacy medicine order or Rx/product photo submission processed directly inside the app by the pharmacy owner.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orderNumber": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 24,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "customerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "customerEmail": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "customerPhone": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "patientName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "patientMeta": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "doctorName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "deliveryMode": {
+          "type": "string",
+          "enum": ["delivery", "pickup"]
+        },
+        "addressLabel": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "addressText": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "addressMapUrl": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "itemLines": {
+          "type": "array",
+          "description": "Bounded list (1..50) of ordered medicine descriptions."
+        },
+        "itemCount": {
+          "type": "number"
+        },
+        "rxNeeded": {
+          "type": "boolean"
+        },
+        "rxHow": {
+          "type": "string",
+          "enum": ["none", "app", "store"]
+        },
+        "rxFileId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9\\-]*$"
+        },
+        "rxFileName": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "refillMonthly": {
+          "type": "boolean"
+        },
+        "redeemRequested": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "confirmed",
+            "preparing",
+            "ready",
+            "out_for_delivery",
+            "completed",
+            "cancelled"
+          ]
+        },
+        "billAmount": {
+          "type": "number"
+        },
+        "cashbackEarned": {
+          "type": "number"
+        },
+        "cashbackRedeemed": {
+          "type": "number"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["upi", "cash"]
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["unpaid", "paid"]
+        },
+        "ownerNote": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderId",
+        "orderNumber",
+        "customerId",
+        "customerName",
+        "customerEmail",
+        "customerPhone",
+        "patientName",
+        "patientMeta",
+        "doctorName",
+        "deliveryMode",
+        "addressLabel",
+        "addressText",
+        "addressMapUrl",
+        "itemLines",
+        "itemCount",
+        "rxNeeded",
+        "rxHow",
+        "rxFileId",
+        "rxFileName",
+        "notes",
+        "refillMonthly",
+        "redeemRequested",
+        "status",
+        "billAmount",
+        "cashbackEarned",
+        "cashbackRedeemed",
+        "paymentMethod",
+        "paymentStatus",
+        "ownerNote",
+        "createdAt",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -664,6 +1014,22 @@
     "/serviceAccounts/{uid}": {
       "schema": { "$ref": "#/entities/ServiceAccount" },
       "description": "PII-isolated merchant and service-provider accounts readable only by the owning UID or platform owner."
+    },
+    "/customers/{uid}": {
+      "schema": { "$ref": "#/entities/CustomerRecord" },
+      "description": "PII-isolated customer account profile and cashback ledger; customer reads/edits profile only, pharmacy owner manages cashback fields."
+    },
+    "/customers/{uid}/addresses/{addrId}": {
+      "schema": { "$ref": "#/entities/CustomerAddress" },
+      "description": "Customer saved delivery addresses accessible only to the owning customer or pharmacy owner."
+    },
+    "/customers/{uid}/lists/{listId}": {
+      "schema": { "$ref": "#/entities/CustomerMedList" },
+      "description": "Customer saved medicine refill lists accessible only to the owning customer or pharmacy owner."
+    },
+    "/pharmacyOrders/{orderId}": {
+      "schema": { "$ref": "#/entities/PharmacyOrder" },
+      "description": "In-app pharmacy orders and Rx/product photo uploads; customers read/create/cancel their own orders, pharmacy owner processes fulfillment and cashback."
     }
   }
 }

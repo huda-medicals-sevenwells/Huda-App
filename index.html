@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Huda App — Local Shops, Medicals, Labs, Groceries &amp; Print</title>
+    <title>Huda App — Guidance for small businesses and basic daily needs</title>
     <meta
       name="description"
-      content="Connecting Seven Wells and nearby Chennai with trusted local pharmacies, diagnostic labs, grocery stores, and print shops in one app."
+      content="Huda (Arabic: Guidance / Right path) — Guidance for small businesses and basic daily needs of people: Pharmacy, Labs, Groceries, Food, Parcel, Cab & Print Desk in Chennai."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Huda App" />
@@ -65,8 +65,129 @@
         }
       }
     </script>
+    <link rel="preload" as="image" href="/huda-badge.png" />
+    <script>(function(){try{if(window.sessionStorage.getItem('huda_app_splash_v1'))document.documentElement.className+=' no-huda-splash';}catch(e){}})();</script>
+    <style id="hudaSplashCss">
+      #huda-splash{
+        --s:min(66.7vw,56vh,340px);
+        --d0:calc(var(--s)*0.62);
+        --d:clamp(120px,min(46vw,38vh),220px);
+        position:fixed;inset:0;z-index:2147483000;
+        display:flex;flex-direction:column;align-items:center;justify-content:center;
+        background:#063A3D;color:#FFFFFF;overflow:hidden;
+        transition:opacity .45s ease,transform .45s ease;
+        animation:hspFailsafe .01s linear 4.5s forwards;
+      }
+      #huda-splash.out{opacity:0;transform:scale(1.04);pointer-events:none;}
+      html.no-huda-splash #huda-splash{display:none!important;}
+      html.huda-splash-on,html.huda-splash-on body{overflow:hidden;}
+      @keyframes hspFailsafe{to{opacity:0;visibility:hidden;pointer-events:none;}}
+      #huda-splash .sp-bg{
+        position:absolute;inset:0;
+        background:linear-gradient(135deg,#063A3D 0%,#0B5B5D 48%,#0F8B8D 100%);
+        opacity:0;animation:hspFade .9s ease .25s forwards;
+      }
+      #huda-splash .sp-glow{
+        position:absolute;width:140vmax;height:140vmax;left:50%;top:50%;
+        margin:-70vmax 0 0 -70vmax;
+        background:radial-gradient(circle,rgba(255,255,255,0.16) 0,rgba(255,255,255,0) 38%);
+        opacity:0;animation:hspFade .9s ease .7s forwards,hspGlow 4s ease-in-out .7s infinite alternate;
+      }
+      @keyframes hspGlow{from{transform:scale(0.82);}to{transform:scale(1.05);}}
+      @keyframes hspFade{to{opacity:1;}}
+      #huda-splash .sp-mark{
+        position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+        width:var(--d0);height:var(--d0);
+        display:flex;align-items:center;justify-content:center;
+        animation:hspGrow .7s cubic-bezier(.3,.8,.3,1) .25s forwards;
+      }
+      @keyframes hspGrow{to{width:var(--d);height:var(--d);}}
+      #huda-splash .sp-ring{
+        position:absolute;inset:0;border-radius:50%;
+        border:2px solid rgba(255,255,255,0.55);
+        opacity:0;animation:hspRing 2.1s ease-out 1s infinite;
+      }
+      #huda-splash .sp-ring.r2{animation-delay:2.05s;}
+      @keyframes hspRing{0%{transform:scale(1);opacity:.65;}100%{transform:scale(1.85);opacity:0;}}
+      #huda-splash .sp-logo{
+        position:relative;display:block;width:100%;height:100%;
+        border-radius:50%;object-fit:contain;background:#FFFFFF;
+        animation:hspShadow .7s ease .25s forwards,hspBeat 1.8s ease-in-out 1.1s infinite;
+      }
+      @keyframes hspShadow{to{box-shadow:0 18px 50px rgba(0,0,0,0.38);}}
+      @keyframes hspBeat{0%,100%{transform:scale(1);}50%{transform:scale(1.04);}}
+      #huda-splash .sp-txt{
+        position:absolute;left:0;right:0;top:calc(50% + var(--d)/2 + 24px);
+        display:flex;flex-direction:column;align-items:center;
+      }
+      #huda-splash .sp-name{
+        margin:0;padding:0 16px;text-align:center;
+        font-family:'Bricolage Grotesque',system-ui,sans-serif;
+        font-weight:700;font-size:clamp(30px,7.5vw,44px);letter-spacing:-0.02em;line-height:1;
+        opacity:0;transform:translateY(14px);animation:hspUp .55s ease .65s forwards;
+      }
+      #huda-splash .sp-name span{color:#facc15;}
+      #huda-splash .sp-tag{
+        margin:10px 0 0;padding:0 20px;text-align:center;
+        font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+        font-weight:500;font-size:clamp(12.5px,3.4vw,15.5px);line-height:1.4;
+        color:rgba(255,255,255,0.9);
+        opacity:0;transform:translateY(10px);animation:hspUp .55s ease .82s forwards;
+      }
+      #huda-splash .sp-bar{
+        margin-top:24px;width:min(160px,40vw);height:3px;border-radius:2px;
+        background:rgba(255,255,255,0.24);overflow:hidden;
+        opacity:0;animation:hspUp .4s ease .95s forwards;
+      }
+      #huda-splash .sp-bar i{
+        display:block;width:40%;height:100%;border-radius:2px;
+        background:#facc15;animation:hspBar 1.05s ease-in-out .95s infinite;
+      }
+      @keyframes hspBar{0%{transform:translateX(-110%);}100%{transform:translateX(280%);}}
+      @keyframes hspUp{to{opacity:1;transform:none;}}
+      @media (prefers-reduced-motion:reduce){
+        #huda-splash .sp-glow,#huda-splash .sp-ring,#huda-splash .sp-bar i,#huda-splash .sp-logo{animation:none;}
+        #huda-splash .sp-ring{display:none;}
+        #huda-splash .sp-mark{animation:none;width:var(--d);height:var(--d);}
+        #huda-splash .sp-logo{box-shadow:0 18px 50px rgba(0,0,0,0.38);}
+        #huda-splash .sp-bg,#huda-splash .sp-glow,#huda-splash .sp-name,#huda-splash .sp-tag,#huda-splash .sp-bar{animation:none;opacity:1;transform:none;}
+      }
+    </style>
   </head>
   <body>
+    <div id="huda-splash" aria-hidden="true">
+      <div class="sp-bg"></div>
+      <div class="sp-glow"></div>
+      <div class="sp-mark">
+        <span class="sp-ring"></span>
+        <span class="sp-ring r2"></span>
+        <img class="sp-logo" src="/huda-logo.jpg" alt="Huda" width="220" height="220" />
+      </div>
+      <div class="sp-txt">
+        <div class="sp-name" style="display:none;">Huda<span>.</span></div>
+        <div class="sp-tag" style="max-width:320px; font-weight:600; color:#facc15;">Guidance for small businesses &amp; basic daily needs</div>
+        <div class="sp-bar"><i></i></div>
+      </div>
+    </div>
+    <script>
+      (function(){
+        var sp=document.getElementById('huda-splash');if(!sp)return;
+        if(/\bno-huda-splash\b/.test(document.documentElement.className)){if(sp.parentNode)sp.parentNode.removeChild(sp);return;}
+        try{window.sessionStorage.setItem('huda_app_splash_v1','1');}catch(e){}
+        var t0=Date.now(),MIN=950,MAX=2200,done=false,root=document.documentElement;
+        root.className+=' huda-splash-on';
+        function out(){
+          if(done)return;done=true;
+          sp.className+=' out';
+          root.className=root.className.replace(' huda-splash-on','');
+          setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp);},500);
+        }
+        function ready(){setTimeout(out,Math.max(0,MIN-(Date.now()-t0)));}
+        if(document.readyState==='complete')ready();else window.addEventListener('load',ready);
+        setTimeout(out,MAX);
+        sp.addEventListener('click',out);
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
