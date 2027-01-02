@@ -1,65 +1,1481 @@
-[{"id":"dolo-650","name":"Dolo","cat":"Fever","ref":"Dolo 650mg","freq":true,"forms":[{"f":"Tablet","sizes":["500 mg","650 mg","1000 mg"],"def":"650 mg"},{"f":"Syrup","sizes":["60 ml"]}]},
-{"id":"calpol-650","name":"Calpol","cat":"Fever","ref":"Calpol 650mg","freq":true,"forms":[{"f":"Tablet","sizes":["500 mg","650 mg"],"def":"650 mg"},{"f":"Syrup","sizes":["60 ml"]}]},
-{"id":"crocin-650","name":"Crocin","cat":"Fever","ref":"Crocin 650mg","sizes":["500 mg","650 mg","1000 mg"],"def":"650 mg"},
-{"id":"calpol-drops","name":"Calpol Drops 15 ml","cat":"Fever","ref":"Calpol Drops 15ml"},
-{"id":"dr-morepen-thermometer","name":"Dr Morepen Digital Thermometer","cat":"Fever","ref":"","fmcg":true},
-{"id":"volini-gel-30","name":"Volini Gel","cat":"Pain relief","ref":"Volini Gel 30gm","sizes":["10 g","15 g","30 g","50 g","75 g","100 g"],"def":"30 g"},
-{"id":"moov-30","name":"Moov","cat":"Pain relief","ref":"Moov 30gm","sizes":["10 g","20 g","30 g","50 g","75 g"],"def":"30 g"},
-{"id":"zandu-balm-30","name":"Zandu Balm","cat":"Pain relief","ref":"Zandu Balm 30gm","sizes":["10 g","30 g","50 g"],"def":"30 g"},
-{"id":"iodex-balm","name":"Iodex Balm","cat":"Pain relief","ref":"","sizes":["8 g","16 g","40 g"],"def":"16 g"},
-{"id":"volini-spray","name":"Volini Spray","cat":"Pain relief","ref":"","sizes":["15 g","35 g","60 g"],"def":"35 g"},
-{"id":"knee-cap","name":"Knee Cap","cat":"Pain relief","ref":"","sizes":["S","M","L","XL"],"def":"M","fmcg":true},
-{"id":"karvol-plus","name":"Karvol Plus","cat":"Cold & cough","ref":"Karvol Plus","freq":true},
-{"id":"strepsils-orange","name":"Strepsils Orange","cat":"Cold & cough","ref":"Strepsils (Orange)"},
-{"id":"vicks-vaporub","name":"Vicks VapoRub","cat":"Cold & cough","ref":"","sizes":["5 g","10 g","25 g","50 g","110 g"],"def":"25 g"},
-{"id":"vicks-inhaler","name":"Vicks Inhaler","cat":"Cold & cough","ref":"Vicks Inhaler"},
-{"id":"betadine-gargle","name":"Betadine Gargle","cat":"Cold & cough","ref":"","sizes":["50 ml","100 ml"],"def":"50 ml"},
-{"id":"nasivion-saline-spray","name":"Nasivion Saline Nasal Spray","cat":"Cold & cough","ref":""},
-{"id":"eno-lemon","name":"Eno Lemon Sachet","cat":"Digestion","ref":"Eno Lemon Sachet","freq":true},
-{"id":"digene-gel-mint","name":"Digene Gel Mint","cat":"Digestion","ref":"Digene Gel (Mint) 200ml","freq":true,"sizes":["200 ml","450 ml"],"def":"200 ml"},
-{"id":"gelusil-mps","name":"Gelusil MPS","cat":"Digestion","ref":"Gelusil MPS Tab","forms":[{"f":"Tablet","sizes":[]},{"f":"Liquid","sizes":["200 ml","400 ml"]}]},
-{"id":"hajmola-130","name":"Hajmola","cat":"Digestion","ref":"Hajmola 130's","sizes":["50's","130's"],"def":"130's"},
-{"id":"electral-orange","name":"Electral ORS Orange","cat":"Digestion","ref":"Electral 21.8gm Orange","forms":[{"f":"Powder","sizes":["4.4 g","21.8 g"],"def":"21.8 g"},{"f":"Liquid","sizes":["200 ml"]}]},
-{"id":"pudin-hara-pearls","name":"Pudin Hara Pearls","cat":"Digestion","ref":"Pudin Hara Pearls (Dabur)"},
-{"id":"cremaffin-mixed-fruit-sf","name":"Cremaffin Mixed Fruit Sugar-Free","cat":"Digestion","ref":"","sizes":["100 ml","170 ml"],"def":"100 ml"},
-{"id":"glucon-d-orange","name":"Glucon-D Orange","cat":"Vitamins & energy","ref":"Glucon D 22gm Orange","sizes":["22 g","125 g","200 g","450 g","1 kg"],"def":"22 g","fmcg":true},
-{"id":"zincovit-tabs","name":"Zincovit","cat":"Vitamins & energy","ref":"Zincovit Tabs","forms":[{"f":"Tablet","sizes":[]},{"f":"Syrup","sizes":["200 ml"]},{"f":"Drops","sizes":["15 ml"]}]},
-{"id":"revital-30","name":"Revital","cat":"Vitamins & energy","ref":"Revital 30's","sizes":["30's","60's"],"def":"30's"},
-{"id":"becosules-capsules","name":"Becosules Capsules","cat":"Vitamins & energy","ref":"Becosules"},
-{"id":"limcee-orange-500","name":"Limcee Orange 500 mg","cat":"Vitamins & energy","ref":"Limcee"},
-{"id":"neurobion-forte","name":"Neurobion Forte","cat":"Vitamins & energy","ref":"Neurobion Forte"},
-{"id":"evion-400","name":"Evion","cat":"Vitamins & energy","ref":"Evion 400mg","sizes":["200 mg","400 mg","600 mg"],"def":"400 mg"},
-{"id":"shelcal-500","name":"Shelcal","cat":"Vitamins & energy","ref":"Shelcal 500mg","sizes":["250 mg","500 mg"],"def":"500 mg"},
-{"id":"supradyn-daily","name":"Supradyn Daily","cat":"Vitamins & energy","ref":"Supradyn"},
-{"id":"dettol-125","name":"Dettol","cat":"First aid","ref":"Dettol 125ml","sizes":["60 ml","125 ml","250 ml","550 ml","1 L"],"def":"125 ml"},
-{"id":"savlon-200","name":"Savlon","cat":"First aid","ref":"Savlon 200ml","sizes":["50 ml","100 ml","200 ml","500 ml","1 L"],"def":"200 ml"},
-{"id":"betadine-oint-20","name":"Betadine Ointment","cat":"First aid","ref":"Betadine 20gm Ointment","sizes":["15 g","20 g","125 g"],"def":"20 g"},
-{"id":"betadine-solution","name":"Betadine Solution","cat":"First aid","ref":"","sizes":["100 ml","500 ml"],"def":"100 ml"},
-{"id":"burnol-cream","name":"Burnol Cream","cat":"First aid","ref":"","sizes":["10 g","20 g"],"def":"10 g"},
-{"id":"hansaplast-washproof-bandages","name":"Hansaplast Washproof Bandages","cat":"First aid","ref":"","sizes":["10's","20's","100's"],"def":"10's","fmcg":true},
-{"id":"wash-proof-adhesive-bandages","name":"Wash Proof Adhesive Bandages","cat":"First aid","ref":"","sizes":["10's","20's","100's"],"def":"100's","fmcg":true},
-{"id":"gauze-swab","name":"Gauze Swab","cat":"First aid","ref":"","sizes":["5 cm","7.5 cm","10 cm"],"def":"7.5 cm","fmcg":true},
-{"id":"roller-bandage","name":"Roller Bandage","cat":"First aid","ref":"","sizes":["5 cm","7.5 cm","10 cm","15 cm"],"def":"10 cm","fmcg":true},
-{"id":"elastic-crepe-bandage","name":"Elastic Crepe Bandage","cat":"First aid","ref":"","sizes":["6 cm","8 cm","10 cm","15 cm"],"def":"10 cm","fmcg":true},
-{"id":"microporous-surgical-tape","name":"Microporous Surgical Tape","cat":"First aid","ref":"","sizes":["1.25 cm","2.5 cm","5 cm","7.5 cm"],"def":"2.5 cm","fmcg":true},
-{"id":"alcohol-swabs","name":"Alcohol Swabs","cat":"First aid","ref":"","fmcg":true},
-{"id":"boroline-antiseptic-cream","name":"Boroline Antiseptic Cream","cat":"Skin care","ref":"","sizes":["21 g","40 g"],"def":"21 g"},
-{"id":"lacto-calamine-lotion","name":"Lacto Calamine Lotion","cat":"Skin care","ref":"","sizes":["30 ml","60 ml","120 ml"],"def":"60 ml","fmcg":true},
-{"id":"vaseline-skin-jelly","name":"Vaseline Skin Jelly","cat":"Skin care","ref":"","sizes":["7 g","21 g","42 g","85 g"],"def":"42 g","fmcg":true},
-{"id":"nivea-soft-moisturizer","name":"Nivea Soft Moisturizer","cat":"Skin care","ref":"","sizes":["50 ml","100 ml","200 ml"],"def":"100 ml","fmcg":true},
-{"id":"candid-dusting-powder","name":"Candid Dusting Powder","cat":"Skin care","ref":"Candid Dusting Powder","sizes":["30 g","60 g","100 g"],"def":"30 g"},
-{"id":"odomos-liquid-45","name":"Odomos Liquid 45 ml","cat":"Skin care","ref":"Odomos Liquid 45ml","fmcg":true},
-{"id":"pampers-active-l-18","name":"Pampers Active Baby Large","cat":"Baby care","ref":"Pampers Active Baby Large 18's","freq":true,"sizes":["18's","42's","50's","78's"],"def":"18's","fmcg":true},
-{"id":"cerelac-multigrain-fruit","name":"Cerelac Multigrain Fruit","cat":"Baby care","ref":"Cerelac Multigrain Fruit","fmcg":true},
-{"id":"himalaya-baby-soap","name":"Himalaya Gentle Baby Soap","cat":"Baby care","ref":"Himalaya Gentle Baby Soap 125gm","sizes":["75 g","125 g"],"def":"125 g","fmcg":true},
-{"id":"vicks-babyrub","name":"Vicks Baby Rub","cat":"Baby care","ref":"Vicks Babyrub 50ml","sizes":["10 ml","25 ml","50 ml"],"def":"50 ml"},
-{"id":"himalaya-baby-powder","name":"Himalaya Baby Powder","cat":"Baby care","ref":"","sizes":["50 g","100 g","200 g","400 g"],"def":"100 g","fmcg":true},
-{"id":"johnsons-baby-oil","name":"Johnson’s Baby Oil","cat":"Baby care","ref":"","sizes":["50 ml","100 ml","200 ml"],"def":"100 ml","fmcg":true},
-{"id":"dove-bar","name":"Dove Bar","cat":"Daily needs","ref":"","sizes":["50 g","75 g","100 g"],"def":"100 g","fmcg":true},
-{"id":"pepsodent-germicheck","name":"Pepsodent Germicheck+","cat":"Daily needs","ref":"","sizes":["100 g","200 g"],"def":"100 g","fmcg":true},
-{"id":"closeup-red-hot","name":"Closeup Red Hot","cat":"Daily needs","ref":"","sizes":["100 g","150 g"],"def":"100 g","fmcg":true},
-{"id":"cadbury-dairy-milk","name":"Cadbury Dairy Milk","cat":"Daily needs","ref":"","fmcg":true},
-{"id":"durex-extra-safe-condoms","name":"Durex Extra Safe Condoms","cat":"Daily needs","ref":"","sizes":["3's","10's"],"def":"3's","fmcg":true},
-{"id":"ab-cotton","name":"AB Cotton","cat":"First aid","ref":"","sizes":["S","M"],"def":"S","fmcg":true},
-{"id":"biocetamol-syrup","name":"Biocetamol Syrup","cat":"Fever","ref":"","sizes":["125 mg","250 mg (DS)"],"def":"250 mg (DS)","imgs":{"125 mg":"biocetamol-syrup-125"}},
-{"id":"omnigel-spray","name":"Omnigel Spray","cat":"Pain relief","ref":"Omnigel Spray 20gm","sizes":["20 gm","35 gm","55 gm","75 gm"],"def":"20 gm"}]
+[
+  {
+    "id": "dolo-650",
+    "name": "Dolo",
+    "cat": "Fever",
+    "ref": "Dolo 650mg",
+    "freq": true,
+    "pack": "15 Tablets",
+    "mrp": 32.28,
+    "forms": [
+      {
+        "f": "Tablet",
+        "sizes": [
+          "500 mg",
+          "650 mg",
+          "1000 mg"
+        ],
+        "def": "650 mg"
+      },
+      {
+        "f": "Syrup",
+        "sizes": [
+          "60 ml"
+        ]
+      }
+    ],
+    "mrps": {
+      "500 mg": 22,
+      "650 mg": 32.28,
+      "1000 mg": 45,
+      "60 ml": 38,
+      "Tablet 500 mg": 22,
+      "Tablet 650 mg": 32.28,
+      "Tablet 1000 mg": 45,
+      "Syrup 60 ml": 38
+    },
+    "imgs": {
+      "Syrup 60 ml": "dolo-syrup-60ml",
+      "Tablet 500 mg": "dolo-500",
+      "Tablet 1000 mg": "dolo-1000"
+    }
+  },
+  {
+    "id": "calpol-650",
+    "name": "Calpol",
+    "cat": "Fever",
+    "ref": "Calpol 650mg",
+    "freq": true,
+    "pack": "15 Tablets",
+    "mrp": 32.24,
+    "forms": [
+      {
+        "f": "Tablet",
+        "sizes": [
+          "500 mg",
+          "650 mg"
+        ],
+        "def": "650 mg"
+      },
+      {
+        "f": "Syrup",
+        "sizes": [
+          "60 ml"
+        ]
+      },
+      {
+        "f": "Drops",
+        "sizes": [
+          "15 ml"
+        ]
+      }
+    ],
+    "mrps": {
+      "500 mg": 22,
+      "650 mg": 32.24,
+      "60 ml": 38,
+      "15 ml": 30.98,
+      "Tablet 500 mg": 22,
+      "Tablet 650 mg": 32.24,
+      "Syrup 60 ml": 38,
+      "Drops 15 ml": 30.98
+    },
+    "imgs": {
+      "Syrup 60 ml": "calpol-syrup-60ml",
+      "Drops 15 ml": "calpol-drops",
+      "Tablet 500 mg": "calpol-500"
+    }
+  },
+  {
+    "id": "crocin-650",
+    "name": "Crocin",
+    "cat": "Fever",
+    "ref": "Crocin 650mg",
+    "pack": "15 Tablets",
+    "mrp": 33.76,
+    "sizes": [
+      "500 mg",
+      "650 mg",
+      "1000 mg"
+    ],
+    "def": "650 mg",
+    "mrps": {
+      "500 mg": 23,
+      "650 mg": 33.76,
+      "1000 mg": 48
+    },
+    "imgs": {
+      "500 mg": "crocin-500",
+      "1000 mg": "crocin-1000"
+    }
+  },
+  {
+    "id": "calpol-drops",
+    "name": "Calpol Drops 15 ml",
+    "cat": "Fever",
+    "ref": "Calpol Drops 15ml",
+    "pack": "15 ml Drops",
+    "mrp": 30.98
+  },
+  {
+    "id": "dr-morepen-thermometer",
+    "name": "Dr Morepen Digital Thermometer",
+    "cat": "Fever",
+    "ref": "",
+    "pack": "1 Unit",
+    "mrp": 249,
+    "fmcg": true
+  },
+  {
+    "id": "volini-gel-30",
+    "name": "Volini Gel",
+    "cat": "Pain relief",
+    "ref": "Volini Gel 30gm",
+    "pack": "30 g Tube",
+    "mrp": 156,
+    "sizes": [
+      "10 g",
+      "15 g",
+      "30 g",
+      "50 g",
+      "75 g",
+      "100 g"
+    ],
+    "def": "30 g",
+    "mrps": {
+      "10 g": 65,
+      "15 g": 95,
+      "30 g": 156,
+      "50 g": 210,
+      "75 g": 280,
+      "100 g": 350,
+      "Gel 10 g": 65,
+      "Gel 15 g": 95,
+      "Gel 30 g": 156,
+      "Gel 50 g": 210,
+      "Gel 75 g": 280,
+      "Gel 100 g": 350,
+      "Spray 15 g": 85,
+      "Spray 35 g": 165,
+      "Spray 60 g": 255
+    },
+    "forms": [
+      {
+        "f": "Gel",
+        "sizes": [
+          "10 g",
+          "15 g",
+          "30 g",
+          "50 g",
+          "75 g",
+          "100 g"
+        ],
+        "def": "30 g"
+      },
+      {
+        "f": "Spray",
+        "sizes": [
+          "15 g",
+          "35 g",
+          "60 g"
+        ],
+        "def": "35 g"
+      }
+    ],
+    "imgs": {
+      "Spray 15 g": "volini-spray",
+      "Spray 35 g": "volini-spray",
+      "Spray 60 g": "volini-spray"
+    }
+  },
+  {
+    "id": "moov-30",
+    "name": "Moov",
+    "cat": "Pain relief",
+    "ref": "Moov 30gm",
+    "pack": "30 g Tube",
+    "mrp": 159,
+    "sizes": [
+      "10 g",
+      "20 g",
+      "30 g",
+      "50 g",
+      "75 g"
+    ],
+    "def": "30 g",
+    "mrps": {
+      "10 g": 65,
+      "20 g": 110,
+      "30 g": 159,
+      "50 g": 220,
+      "75 g": 290
+    }
+  },
+  {
+    "id": "zandu-balm-30",
+    "name": "Zandu Balm",
+    "cat": "Pain relief",
+    "ref": "Zandu Balm 30gm",
+    "pack": "30 g Jar",
+    "mrp": 120,
+    "sizes": [
+      "10 g",
+      "30 g",
+      "50 g"
+    ],
+    "def": "30 g",
+    "mrps": {
+      "10 g": 45,
+      "30 g": 120,
+      "50 g": 180
+    }
+  },
+  {
+    "id": "iodex-balm",
+    "name": "Iodex Balm",
+    "cat": "Pain relief",
+    "ref": "",
+    "pack": "16 g Jar",
+    "mrp": 80,
+    "sizes": [
+      "8 g",
+      "16 g",
+      "40 g"
+    ],
+    "def": "16 g",
+    "mrps": {
+      "8 g": 45,
+      "16 g": 80,
+      "40 g": 165
+    }
+  },
+  {
+    "id": "volini-spray",
+    "name": "Volini Spray",
+    "cat": "Pain relief",
+    "ref": "",
+    "pack": "35 g Spray",
+    "mrp": 165,
+    "sizes": [
+      "15 g",
+      "35 g",
+      "60 g"
+    ],
+    "def": "35 g",
+    "mrps": {
+      "15 g": 85,
+      "35 g": 165,
+      "60 g": 255
+    }
+  },
+  {
+    "id": "knee-cap",
+    "name": "Knee Cap",
+    "cat": "Pain relief",
+    "ref": "",
+    "pack": "1 Pair",
+    "mrp": 170,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "def": "M",
+    "mrps": {
+      "S": 170,
+      "M": 170,
+      "L": 170,
+      "XL": 190
+    },
+    "fmcg": true
+  },
+  {
+    "id": "karvol-plus",
+    "name": "Karvol Plus",
+    "cat": "Cold & cough",
+    "ref": "Karvol Plus",
+    "freq": true,
+    "pack": "10 Inhalant Caps",
+    "mrp": 151.5
+  },
+  {
+    "id": "strepsils-orange",
+    "name": "Strepsils Orange",
+    "cat": "Cold & cough",
+    "ref": "Strepsils (Orange)",
+    "pack": "8 Lozenges",
+    "mrp": 28
+  },
+  {
+    "id": "vicks-vaporub",
+    "name": "Vicks VapoRub",
+    "cat": "Cold & cough",
+    "ref": "",
+    "pack": "25 g Jar",
+    "mrp": 95,
+    "sizes": [
+      "5 g",
+      "10 g",
+      "25 g",
+      "50 g",
+      "110 g"
+    ],
+    "def": "25 g",
+    "mrps": {
+      "5 g": 25,
+      "10 g": 45,
+      "25 g": 95,
+      "50 g": 170,
+      "110 g": 320
+    }
+  },
+  {
+    "id": "vicks-inhaler",
+    "name": "Vicks Inhaler",
+    "cat": "Cold & cough",
+    "ref": "Vicks Inhaler",
+    "pack": "0.5 ml Keyring",
+    "mrp": 69
+  },
+  {
+    "id": "betadine-gargle",
+    "name": "Betadine Gargle",
+    "cat": "Cold & cough",
+    "ref": "",
+    "pack": "50 ml Bottle",
+    "mrp": 133,
+    "sizes": [
+      "50 ml",
+      "100 ml"
+    ],
+    "def": "50 ml",
+    "mrps": {
+      "50 ml": 133,
+      "100 ml": 235
+    }
+  },
+  {
+    "id": "nasivion-saline-spray",
+    "name": "Nasivion Saline Nasal Spray",
+    "cat": "Cold & cough",
+    "ref": "",
+    "pack": "20 ml Spray",
+    "mrp": 75
+  },
+  {
+    "id": "eno-lemon",
+    "name": "Eno Lemon Sachet",
+    "cat": "Digestion",
+    "ref": "Eno Lemon Sachet",
+    "freq": true,
+    "pack": "5 g Sachet",
+    "mrp": 10
+  },
+  {
+    "id": "digene-gel-mint",
+    "name": "Digene Gel Mint",
+    "cat": "Digestion",
+    "ref": "Digene Gel (Mint) 200ml",
+    "freq": true,
+    "pack": "200 ml Bottle",
+    "mrp": 175.28,
+    "sizes": [
+      "200 ml",
+      "450 ml"
+    ],
+    "def": "200 ml",
+    "mrps": {
+      "200 ml": 175.28,
+      "450 ml": 320
+    }
+  },
+  {
+    "id": "gelusil-mps",
+    "name": "Gelusil MPS",
+    "cat": "Digestion",
+    "ref": "Gelusil MPS Tab",
+    "pack": "10 Chewable Tabs",
+    "mrp": 27.22,
+    "forms": [
+      {
+        "f": "Tablet",
+        "sizes": []
+      },
+      {
+        "f": "Liquid",
+        "sizes": [
+          "200 ml",
+          "400 ml"
+        ]
+      }
+    ],
+    "mrps": {
+      "200 ml": 125,
+      "400 ml": 215,
+      "Liquid 200 ml": 125,
+      "Liquid 400 ml": 215
+    },
+    "imgs": {
+      "Liquid 200 ml": "gelusil-liquid-200ml",
+      "Liquid 400 ml": "gelusil-liquid-200ml"
+    }
+  },
+  {
+    "id": "hajmola-130",
+    "name": "Hajmola",
+    "cat": "Digestion",
+    "ref": "Hajmola 130's",
+    "pack": "130 Tablets",
+    "mrp": 70,
+    "sizes": [
+      "50's",
+      "130's"
+    ],
+    "def": "130's",
+    "mrps": {
+      "50's": 35,
+      "130's": 70
+    }
+  },
+  {
+    "id": "electral-orange",
+    "name": "Electral ORS Orange",
+    "cat": "Digestion",
+    "ref": "Electral 21.8gm Orange",
+    "pack": "21.8 g Sachet",
+    "mrp": 22.66,
+    "forms": [
+      {
+        "f": "Powder",
+        "sizes": [
+          "4.4 g",
+          "21.8 g"
+        ],
+        "def": "21.8 g"
+      },
+      {
+        "f": "Liquid",
+        "sizes": [
+          "200 ml"
+        ]
+      }
+    ],
+    "mrps": {
+      "4.4 g": 7,
+      "21.8 g": 22.66,
+      "200 ml": 35,
+      "Powder 4.4 g": 7,
+      "Powder 21.8 g": 22.66,
+      "Liquid 200 ml": 35
+    },
+    "imgs": {
+      "Liquid 200 ml": "electral-liquid-200ml"
+    }
+  },
+  {
+    "id": "pudin-hara-pearls",
+    "name": "Pudin Hara Pearls",
+    "cat": "Digestion",
+    "ref": "Pudin Hara Pearls (Dabur)",
+    "pack": "10 Pearls Strip",
+    "mrp": 30
+  },
+  {
+    "id": "cremaffin-mixed-fruit-sf",
+    "name": "Cremaffin Mixed Fruit Sugar-Free",
+    "cat": "Digestion",
+    "ref": "",
+    "pack": "100 ml Syrup",
+    "mrp": 160,
+    "sizes": [
+      "100 ml",
+      "170 ml"
+    ],
+    "def": "100 ml",
+    "mrps": {
+      "100 ml": 160,
+      "170 ml": 270
+    }
+  },
+  {
+    "id": "glucon-d-orange",
+    "name": "Glucon-D Orange",
+    "cat": "Vitamins & energy",
+    "ref": "Glucon D 22gm Orange",
+    "pack": "22 g Sachet",
+    "mrp": 10,
+    "sizes": [
+      "22 g",
+      "125 g",
+      "200 g",
+      "450 g",
+      "1 kg"
+    ],
+    "def": "22 g",
+    "mrps": {
+      "22 g": 10,
+      "125 g": 48,
+      "200 g": 75,
+      "450 g": 160,
+      "1 kg": 320
+    },
+    "fmcg": true
+  },
+  {
+    "id": "zincovit-tabs",
+    "name": "Zincovit",
+    "cat": "Vitamins & energy",
+    "ref": "Zincovit Tabs",
+    "pack": "15 Tablets",
+    "mrp": 107.67,
+    "forms": [
+      {
+        "f": "Tablet",
+        "sizes": []
+      },
+      {
+        "f": "Syrup",
+        "sizes": [
+          "200 ml"
+        ]
+      },
+      {
+        "f": "Drops",
+        "sizes": [
+          "15 ml"
+        ]
+      }
+    ],
+    "mrps": {
+      "200 ml": 145,
+      "15 ml": 65,
+      "Syrup 200 ml": 145,
+      "Drops 15 ml": 65
+    },
+    "imgs": {
+      "Syrup 200 ml": "zincovit-syrup-200ml",
+      "Drops 15 ml": "zincovit-drops-15ml"
+    }
+  },
+  {
+    "id": "revital-30",
+    "name": "Revital",
+    "cat": "Vitamins & energy",
+    "ref": "Revital 30's",
+    "pack": "30 Capsules",
+    "mrp": 330,
+    "sizes": [
+      "30's",
+      "60's"
+    ],
+    "def": "30's",
+    "mrps": {
+      "30's": 330,
+      "60's": 620
+    }
+  },
+  {
+    "id": "becosules-capsules",
+    "name": "Becosules Capsules",
+    "cat": "Vitamins & energy",
+    "ref": "Becosules",
+    "pack": "20 Capsules",
+    "mrp": 68.6
+  },
+  {
+    "id": "limcee-orange-500",
+    "name": "Limcee Orange 500 mg",
+    "cat": "Vitamins & energy",
+    "ref": "Limcee",
+    "pack": "15 Chewable Tabs",
+    "mrp": 24.84
+  },
+  {
+    "id": "neurobion-forte",
+    "name": "Neurobion Forte",
+    "cat": "Vitamins & energy",
+    "ref": "Neurobion Forte",
+    "pack": "30 Tablets",
+    "mrp": 47.53
+  },
+  {
+    "id": "evion-400",
+    "name": "Evion",
+    "cat": "Vitamins & energy",
+    "ref": "Evion 400mg",
+    "pack": "10 Capsules",
+    "mrp": 98.52,
+    "sizes": [
+      "200 mg",
+      "400 mg",
+      "600 mg"
+    ],
+    "def": "400 mg",
+    "mrps": {
+      "200 mg": 55,
+      "400 mg": 98.52,
+      "600 mg": 135
+    },
+    "imgs": {
+      "200 mg": "evion-200",
+      "600 mg": "evion-600"
+    }
+  },
+  {
+    "id": "shelcal-500",
+    "name": "Shelcal",
+    "cat": "Vitamins & energy",
+    "ref": "Shelcal 500mg",
+    "pack": "15 Tablets",
+    "mrp": 163.45,
+    "sizes": [
+      "250 mg",
+      "500 mg"
+    ],
+    "def": "500 mg",
+    "mrps": {
+      "250 mg": 95,
+      "500 mg": 163.45
+    },
+    "imgs": {
+      "250 mg": "shelcal-250"
+    }
+  },
+  {
+    "id": "supradyn-daily",
+    "name": "Supradyn Daily",
+    "cat": "Vitamins & energy",
+    "ref": "Supradyn",
+    "pack": "15 Tablets",
+    "mrp": 68.39
+  },
+  {
+    "id": "dettol-125",
+    "name": "Dettol",
+    "cat": "First aid",
+    "ref": "Dettol 125ml",
+    "pack": "125 ml Bottle",
+    "mrp": 80.52,
+    "sizes": [
+      "60 ml",
+      "125 ml",
+      "250 ml",
+      "550 ml",
+      "1 L"
+    ],
+    "def": "125 ml",
+    "mrps": {
+      "60 ml": 42,
+      "125 ml": 80.52,
+      "250 ml": 145,
+      "550 ml": 280,
+      "1 L": 480
+    }
+  },
+  {
+    "id": "savlon-200",
+    "name": "Savlon",
+    "cat": "First aid",
+    "ref": "Savlon 200ml",
+    "pack": "200 ml Bottle",
+    "mrp": 101,
+    "sizes": [
+      "50 ml",
+      "100 ml",
+      "200 ml",
+      "500 ml",
+      "1 L"
+    ],
+    "def": "200 ml",
+    "mrps": {
+      "50 ml": 35,
+      "100 ml": 55,
+      "200 ml": 101,
+      "500 ml": 230,
+      "1 L": 410
+    }
+  },
+  {
+    "id": "betadine-oint-20",
+    "name": "Betadine Ointment",
+    "cat": "First aid",
+    "ref": "Betadine 20gm Ointment",
+    "pack": "20 g Tube",
+    "mrp": 132.3,
+    "sizes": [
+      "15 g",
+      "20 g",
+      "125 g"
+    ],
+    "def": "20 g",
+    "mrps": {
+      "15 g": 95,
+      "20 g": 132.3,
+      "125 g": 460,
+      "Ointment 15 g": 95,
+      "Ointment 20 g": 132.3,
+      "Ointment 125 g": 460,
+      "Solution 100 ml": 140,
+      "Solution 500 ml": 490,
+      "Gargle 50 ml": 133,
+      "Gargle 100 ml": 235
+    },
+    "forms": [
+      {
+        "f": "Ointment",
+        "sizes": [
+          "15 g",
+          "20 g",
+          "125 g"
+        ],
+        "def": "20 g"
+      },
+      {
+        "f": "Solution",
+        "sizes": [
+          "100 ml",
+          "500 ml"
+        ],
+        "def": "100 ml"
+      },
+      {
+        "f": "Gargle",
+        "sizes": [
+          "50 ml",
+          "100 ml"
+        ],
+        "def": "50 ml"
+      }
+    ],
+    "imgs": {
+      "Solution 100 ml": "betadine-solution",
+      "Solution 500 ml": "betadine-solution",
+      "Gargle 50 ml": "betadine-gargle",
+      "Gargle 100 ml": "betadine-gargle"
+    }
+  },
+  {
+    "id": "betadine-solution",
+    "name": "Betadine Solution",
+    "cat": "First aid",
+    "ref": "",
+    "pack": "100 ml Bottle",
+    "mrp": 140,
+    "sizes": [
+      "100 ml",
+      "500 ml"
+    ],
+    "def": "100 ml",
+    "mrps": {
+      "100 ml": 140,
+      "500 ml": 490
+    }
+  },
+  {
+    "id": "burnol-cream",
+    "name": "Burnol Cream",
+    "cat": "First aid",
+    "ref": "",
+    "pack": "10 g Tube",
+    "mrp": 35,
+    "sizes": [
+      "10 g",
+      "20 g"
+    ],
+    "def": "10 g",
+    "mrps": {
+      "10 g": 35,
+      "20 g": 65
+    }
+  },
+  {
+    "id": "hansaplast-washproof-bandages",
+    "name": "Hansaplast Washproof Bandages",
+    "cat": "First aid",
+    "ref": "",
+    "pack": "10 Strips",
+    "mrp": 30,
+    "sizes": [
+      "10's",
+      "20's",
+      "100's"
+    ],
+    "def": "10's",
+    "mrps": {
+      "10's": 30,
+      "20's": 60,
+      "100's": 250
+    },
+    "fmcg": true
+  },
+  {
+    "id": "wash-proof-adhesive-bandages",
+    "name": "Wash Proof Adhesive Bandages",
+    "cat": "First aid",
+    "ref": "",
+    "pack": "100 Strips",
+    "mrp": 180,
+    "sizes": [
+      "10's",
+      "20's",
+      "100's"
+    ],
+    "def": "100's",
+    "mrps": {
+      "10's": 20,
+      "20's": 40,
+      "100's": 180
+    },
+    "fmcg": true
+  },
+  {
+    "id": "gauze-swab",
+    "name": "Gauze Swab",
+    "cat": "First aid",
+    "ref": "",
+    "pack": "7.5 cm (100 Swabs)",
+    "mrp": 140,
+    "sizes": [
+      "5 cm",
+      "7.5 cm",
+      "10 cm"
+    ],
+    "def": "7.5 cm",
+    "mrps": {
+      "5 cm": 95,
+      "7.5 cm": 140,
+      "10 cm": 180
+    },
+    "fmcg": true
+  },
+  {
+    "id": "roller-bandage",
+    "name": "Roller Bandage",
+    "cat": "First aid",
+    "ref": "",
+    "pack": "10 cm Roll",
+    "mrp": 225,
+    "sizes": [
+      "5 cm",
+      "7.5 cm",
+      "10 cm",
+      "15 cm"
+    ],
+    "def": "10 cm",
+    "mrps": {
+      "5 cm": 11.25,
+      "7.5 cm": 160,
+      "10 cm": 225,
+      "15 cm": 340
+    },
+    "fmcg": true
+  },
+  {
+    "id": "elastic-crepe-bandage",
+    "name": "Elastic Crepe Bandage",
+    "cat": "First aid",
+    "ref": "",
+    "pack": "10 cm Bandage",
+    "mrp": 384,
+    "sizes": [
+      "6 cm",
+      "8 cm",
+      "10 cm",
+      "15 cm"
+    ],
+    "def": "10 cm",
+    "mrps": {
+      "6 cm": 253,
+      "8 cm": 330,
+      "10 cm": 384,
+      "15 cm": 506
+    },
+    "fmcg": true
+  },
+  {
+    "id": "microporous-surgical-tape",
+    "name": "Microporous Surgical Tape",
+    "cat": "First aid",
+    "ref": "",
+    "pack": "2.5 cm Roll",
+    "mrp": 61.66,
+    "sizes": [
+      "1.25 cm",
+      "2.5 cm",
+      "5 cm",
+      "7.5 cm"
+    ],
+    "def": "2.5 cm",
+    "mrps": {
+      "1.25 cm": 30.86,
+      "2.5 cm": 61.66,
+      "5 cm": 110,
+      "7.5 cm": 160
+    },
+    "fmcg": true
+  },
+  {
+    "id": "alcohol-swabs",
+    "name": "Alcohol Swabs",
+    "cat": "First aid",
+    "ref": "",
+    "pack": "100 Swabs",
+    "mrp": 150,
+    "fmcg": true
+  },
+  {
+    "id": "boroline-antiseptic-cream",
+    "name": "Boroline Antiseptic Cream",
+    "cat": "Skin care",
+    "ref": "",
+    "pack": "21 g Tube",
+    "mrp": 45,
+    "sizes": [
+      "21 g",
+      "40 g"
+    ],
+    "def": "21 g",
+    "mrps": {
+      "21 g": 45,
+      "40 g": 85
+    }
+  },
+  {
+    "id": "lacto-calamine-lotion",
+    "name": "Lacto Calamine Lotion",
+    "cat": "Skin care",
+    "ref": "",
+    "pack": "60 ml Bottle",
+    "mrp": 140,
+    "sizes": [
+      "30 ml",
+      "60 ml",
+      "120 ml"
+    ],
+    "def": "60 ml",
+    "mrps": {
+      "30 ml": 75,
+      "60 ml": 140,
+      "120 ml": 250
+    },
+    "fmcg": true
+  },
+  {
+    "id": "vaseline-skin-jelly",
+    "name": "Vaseline Skin Jelly",
+    "cat": "Skin care",
+    "ref": "",
+    "pack": "42 g Jar",
+    "mrp": 85,
+    "sizes": [
+      "7 g",
+      "21 g",
+      "42 g",
+      "85 g"
+    ],
+    "def": "42 g",
+    "mrps": {
+      "7 g": 12,
+      "21 g": 45,
+      "42 g": 85,
+      "85 g": 150
+    },
+    "fmcg": true
+  },
+  {
+    "id": "nivea-soft-moisturizer",
+    "name": "Nivea Soft Moisturizer",
+    "cat": "Skin care",
+    "ref": "",
+    "pack": "100 ml Tub",
+    "mrp": 200,
+    "sizes": [
+      "50 ml",
+      "100 ml",
+      "200 ml"
+    ],
+    "def": "100 ml",
+    "mrps": {
+      "50 ml": 105,
+      "100 ml": 200,
+      "200 ml": 360
+    },
+    "fmcg": true
+  },
+  {
+    "id": "candid-dusting-powder",
+    "name": "Candid Dusting Powder",
+    "cat": "Skin care",
+    "ref": "Candid Dusting Powder",
+    "pack": "30 g Bottle",
+    "mrp": 103.1,
+    "sizes": [
+      "30 g",
+      "60 g",
+      "100 g"
+    ],
+    "def": "30 g",
+    "mrps": {
+      "30 g": 103.1,
+      "60 g": 165,
+      "100 g": 240
+    }
+  },
+  {
+    "id": "odomos-liquid-45",
+    "name": "Odomos Liquid 45 ml",
+    "cat": "Skin care",
+    "ref": "Odomos Liquid 45ml",
+    "pack": "45 ml Vaporizer",
+    "mrp": 85,
+    "fmcg": true
+  },
+  {
+    "id": "pampers-active-l-18",
+    "name": "Pampers Active Baby Large",
+    "cat": "Baby care",
+    "ref": "Pampers Active Baby Large 18's",
+    "freq": true,
+    "pack": "18 Diapers",
+    "mrp": 449,
+    "sizes": [
+      "18's",
+      "42's",
+      "50's",
+      "78's"
+    ],
+    "def": "18's",
+    "mrps": {
+      "18's": 449,
+      "42's": 899,
+      "50's": 1049,
+      "78's": 1499
+    },
+    "fmcg": true
+  },
+  {
+    "id": "cerelac-multigrain-fruit",
+    "name": "Cerelac Multigrain Fruit",
+    "cat": "Baby care",
+    "ref": "Cerelac Multigrain Fruit",
+    "pack": "300 g Refill",
+    "mrp": 330,
+    "fmcg": true
+  },
+  {
+    "id": "himalaya-baby-soap",
+    "name": "Himalaya Gentle Baby Soap",
+    "cat": "Baby care",
+    "ref": "Himalaya Gentle Baby Soap 125gm",
+    "pack": "125 g Bar",
+    "mrp": 90,
+    "sizes": [
+      "75 g",
+      "125 g"
+    ],
+    "def": "125 g",
+    "mrps": {
+      "75 g": 55,
+      "125 g": 90
+    },
+    "fmcg": true
+  },
+  {
+    "id": "vicks-babyrub",
+    "name": "Vicks Baby Rub",
+    "cat": "Baby care",
+    "ref": "Vicks Babyrub 50ml",
+    "pack": "50 ml Tub",
+    "mrp": 215,
+    "sizes": [
+      "10 ml",
+      "25 ml",
+      "50 ml"
+    ],
+    "def": "50 ml",
+    "mrps": {
+      "10 ml": 55,
+      "25 ml": 120,
+      "50 ml": 215
+    }
+  },
+  {
+    "id": "himalaya-baby-powder",
+    "name": "Himalaya Baby Powder",
+    "cat": "Baby care",
+    "ref": "",
+    "pack": "100 g Bottle",
+    "mrp": 120,
+    "sizes": [
+      "50 g",
+      "100 g",
+      "200 g",
+      "400 g"
+    ],
+    "def": "100 g",
+    "mrps": {
+      "50 g": 65,
+      "100 g": 120,
+      "200 g": 215,
+      "400 g": 390
+    },
+    "fmcg": true
+  },
+  {
+    "id": "johnsons-baby-oil",
+    "name": "Johnson’s Baby Oil",
+    "cat": "Baby care",
+    "ref": "",
+    "pack": "100 ml Bottle",
+    "mrp": 140,
+    "sizes": [
+      "50 ml",
+      "100 ml",
+      "200 ml"
+    ],
+    "def": "100 ml",
+    "mrps": {
+      "50 ml": 75,
+      "100 ml": 140,
+      "200 ml": 260
+    },
+    "fmcg": true
+  },
+  {
+    "id": "dove-bar",
+    "name": "Dove Bar",
+    "cat": "Daily needs",
+    "ref": "",
+    "pack": "100 g Bar",
+    "mrp": 75,
+    "sizes": [
+      "50 g",
+      "75 g",
+      "100 g"
+    ],
+    "def": "100 g",
+    "mrps": {
+      "50 g": 35,
+      "75 g": 55,
+      "100 g": 75
+    },
+    "fmcg": true
+  },
+  {
+    "id": "pepsodent-germicheck",
+    "name": "Pepsodent Germicheck+",
+    "cat": "Oral care",
+    "ref": "",
+    "pack": "100 g Tube",
+    "mrp": 65,
+    "sizes": [
+      "100 g",
+      "200 g"
+    ],
+    "def": "100 g",
+    "mrps": {
+      "100 g": 65,
+      "200 g": 125
+    },
+    "fmcg": true
+  },
+  {
+    "id": "closeup-red-hot",
+    "name": "Closeup Red Hot",
+    "cat": "Oral care",
+    "ref": "",
+    "pack": "100 g Tube",
+    "mrp": 70,
+    "sizes": [
+      "100 g",
+      "150 g"
+    ],
+    "def": "100 g",
+    "mrps": {
+      "100 g": 70,
+      "150 g": 105
+    },
+    "fmcg": true
+  },
+  {
+    "id": "cadbury-dairy-milk",
+    "name": "Cadbury Dairy Milk",
+    "cat": "Daily needs",
+    "ref": "",
+    "pack": "24 g Bar",
+    "mrp": 20,
+    "fmcg": true
+  },
+  {
+    "id": "durex-extra-safe-condoms",
+    "name": "Durex Extra Safe Condoms",
+    "cat": "Daily needs",
+    "ref": "",
+    "pack": "3 Pack",
+    "mrp": 95,
+    "sizes": [
+      "3's",
+      "10's"
+    ],
+    "def": "3's",
+    "mrps": {
+      "3's": 95,
+      "10's": 285
+    },
+    "fmcg": true
+  },
+  {
+    "id": "ab-cotton",
+    "name": "AB Cotton",
+    "cat": "First aid",
+    "ref": "",
+    "pack": "25 g Roll (S)",
+    "mrp": 27,
+    "sizes": [
+      "S",
+      "M"
+    ],
+    "def": "S",
+    "mrps": {
+      "S": 27,
+      "M": 28
+    },
+    "fmcg": true
+  },
+  {
+    "id": "biocetamol-syrup",
+    "name": "Biocetamol Syrup",
+    "cat": "Fever",
+    "ref": "",
+    "pack": "60 ml Syrup",
+    "mrp": 42.83,
+    "sizes": [
+      "125 mg",
+      "250 mg (DS)"
+    ],
+    "def": "250 mg (DS)",
+    "mrps": {
+      "125 mg": 23.7,
+      "250 mg (DS)": 42.83
+    },
+    "imgs": {
+      "125 mg": "biocetamol-syrup-125"
+    }
+  },
+  {
+    "id": "omnigel-spray",
+    "name": "Omnigel Spray",
+    "cat": "Pain relief",
+    "ref": "Omnigel Spray 20gm",
+    "pack": "20 gm Spray",
+    "mrp": 121.5,
+    "sizes": [
+      "20 gm",
+      "35 gm",
+      "55 gm",
+      "75 gm"
+    ],
+    "def": "20 gm",
+    "mrps": {
+      "20 gm": 121.5,
+      "35 gm": 148.9,
+      "55 gm": 247.05,
+      "75 gm": 281.37
+    }
+  },
+  {
+    "id": "sensodyne-fresh-gel",
+    "name": "Sensodyne Fresh Gel",
+    "cat": "Oral care",
+    "ref": "Sensodyne Fresh Gel 40gm",
+    "pack": "40 g Tube",
+    "mrp": 95,
+    "sizes": [
+      "40 g",
+      "75 g"
+    ],
+    "def": "40 g",
+    "mrps": {
+      "40 g": 95,
+      "75 g": 160
+    },
+    "fmcg": true
+  },
+  {
+    "id": "listerine-mouthwash",
+    "name": "Listerine Cavity Fighter",
+    "cat": "Oral care",
+    "ref": "Listerine Cavityfighter 80ml",
+    "pack": "80 ml Bottle",
+    "mrp": 70,
+    "sizes": [
+      "80 ml",
+      "250 ml"
+    ],
+    "def": "80 ml",
+    "mrps": {
+      "80 ml": 70,
+      "250 ml": 185
+    },
+    "fmcg": true
+  },
+  {
+    "id": "whisper-choice-wings",
+    "name": "Whisper Choice Wings",
+    "cat": "Women's care",
+    "ref": "Whisper Choice Wings 18's",
+    "pack": "18 Pads",
+    "mrp": 110,
+    "sizes": [
+      "18's",
+      "30's"
+    ],
+    "def": "18's",
+    "mrps": {
+      "18's": 110,
+      "30's": 175
+    },
+    "fmcg": true
+  },
+  {
+    "id": "stayfree-advanced-night",
+    "name": "Stayfree Advanced All Night",
+    "cat": "Women's care",
+    "ref": "Stayfree Advanced All Night 28's",
+    "pack": "28 Pads",
+    "mrp": 355,
+    "sizes": [
+      "14's",
+      "28's"
+    ],
+    "def": "28's",
+    "mrps": {
+      "14's": 185,
+      "28's": 355
+    },
+    "fmcg": true
+  },
+  {
+    "id": "dabur-honitus",
+    "name": "Dabur Honitus",
+    "cat": "Ayurveda & herbal",
+    "ref": "Dabur Honitus Hot Sip",
+    "pack": "100 ml Syrup",
+    "mrp": 95,
+    "forms": [
+      {
+        "f": "Syrup",
+        "sizes": [
+          "100 ml"
+        ]
+      },
+      {
+        "f": "Sachet",
+        "sizes": [
+          "Hot Sip"
+        ]
+      }
+    ],
+    "mrps": {
+      "Syrup 100 ml": 95,
+      "Sachet Hot Sip": 9
+    },
+    "fmcg": true
+  },
+  {
+    "id": "dabur-chyawanprash",
+    "name": "Dabur Chyawanprash",
+    "cat": "Ayurveda & herbal",
+    "ref": "Dabur Chyawanprash 500gm Sugar Free",
+    "pack": "500 g Jar",
+    "mrp": 225,
+    "sizes": [
+      "500 g",
+      "1 kg"
+    ],
+    "def": "500 g",
+    "mrps": {
+      "500 g": 225,
+      "1 kg": 415
+    },
+    "fmcg": true
+  },
+  {
+    "id": "isabgol-psyllium",
+    "name": "Isabgol Husk",
+    "cat": "Ayurveda & herbal",
+    "ref": "Isabgol 100gm",
+    "pack": "100 g Pack",
+    "mrp": 22,
+    "sizes": [
+      "100 g",
+      "200 g"
+    ],
+    "def": "100 g",
+    "mrps": {
+      "100 g": 22,
+      "200 g": 44
+    },
+    "fmcg": true
+  },
+  {
+    "id": "kayam-churna",
+    "name": "Kayam Churna",
+    "cat": "Ayurveda & herbal",
+    "ref": "Kayam Churna 100gm",
+    "pack": "100 g Pack",
+    "mrp": 105,
+    "fmcg": true
+  },
+  {
+    "id": "saridon-tablet",
+    "name": "Saridon",
+    "cat": "Pain relief",
+    "ref": "Saridon",
+    "pack": "10 Tablets",
+    "mrp": 55
+  },
+  {
+    "id": "eno-regular",
+    "name": "Eno Regular Sachet",
+    "cat": "Digestion",
+    "ref": "Eno Regular Sachet",
+    "pack": "5 g Sachet",
+    "mrp": 10
+  },
+  {
+    "id": "digene-tablets",
+    "name": "Digene Chewable Tablets",
+    "cat": "Digestion",
+    "ref": "Digene Tab",
+    "pack": "15 Tablets",
+    "mrp": 29.2
+  },
+  {
+    "id": "otrivin-advance-spray",
+    "name": "Otrivin Advance Nasal Spray",
+    "cat": "Cold & cough",
+    "ref": "Otrivin Advance Nasal Spray",
+    "pack": "10 ml Spray",
+    "mrp": 240
+  },
+  {
+    "id": "ensure-diabetes-care",
+    "name": "Ensure Diabetes Care",
+    "cat": "Vitamins & energy",
+    "ref": "Ensure Diabetes Chocolate Refil 200gm",
+    "pack": "200 g Refill",
+    "mrp": 540,
+    "sizes": [
+      "200 g",
+      "400 g"
+    ],
+    "def": "200 g",
+    "mrps": {
+      "200 g": 540,
+      "400 g": 990
+    },
+    "fmcg": true
+  }
+]

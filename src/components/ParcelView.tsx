@@ -140,14 +140,14 @@ export function ParcelView({
             onClick={onGoToCab}
             className="px-3.5 py-2 rounded-lg text-xs font-semibold bg-emerald-50 text-[#059669] hover:bg-emerald-100 transition-colors cursor-pointer"
           >
-            Book a Ride
+            Book a Taxi
           </button>
           <button
             type="button"
             onClick={onGoToGroceries}
             className="px-3.5 py-2 rounded-lg text-xs font-semibold bg-orange-50 text-[#ea580c] hover:bg-orange-100 transition-colors cursor-pointer"
           >
-            Groceries
+            Instamart
           </button>
         </div>
       </div>

@@ -83,7 +83,7 @@ export function ShopInfoMenu({ open, onClose, onOpenCompliance, onOpenPartners, 
                 </span>
                 <span className="flex-1 min-w-0">
                   <span className="block text-sm font-bold text-[#0B2323]">
-                    Pharmacy Orders &amp; Cashback
+                    Medicals Orders &amp; Cashback
                   </span>
                   <span className="block text-[11.5px] text-[#4F6868]">
                     Process customer orders, Rx photos &amp; wallets
@@ -165,7 +165,7 @@ export function ShopInfoMenu({ open, onClose, onOpenCompliance, onOpenPartners, 
             <div className="pt-1">
               <b className="block text-[#0B2323]">Local shops &amp; businesses</b>
               <span className="text-[#4F6868]">
-                List your pharmacy, diagnostic lab, grocery store, restaurant, parcel courier, auto/cab service, or print shop to serve Seven Wells and nearby areas
+                List your medicals store, diagnostic lab, Instamart store, restaurant, parcel courier, auto/taxi service, or print shop to serve Seven Wells and nearby areas
               </span>
             </div>
             <div className="pt-2">

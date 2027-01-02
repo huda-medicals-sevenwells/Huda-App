@@ -51,7 +51,8 @@ import {
   type HubUpdateItem,
 } from './components/NotificationsModal';
 import { ProfileDrawer } from './components/ProfileDrawer';
-import { WelcomePromptBanner } from './components/WelcomePromptBanner';
+import { SignInPromptModal } from './components/SignInPromptModal';
+import { InstallAppModal } from './components/InstallAppModal';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { GroceriesView } from './components/GroceriesView';
 import { LabTestView } from './components/LabTestView';
@@ -164,21 +165,68 @@ function PrintDeskApp() {
     open: boolean;
     mode: 'standalone' | 'attach-cart';
   }>({ open: false, mode: 'standalone' });
-  const [welcomeDismissed, setWelcomeDismissed] = useState(() => {
+  const [signInPromptDismissed, setSignInPromptDismissed] = useState(() => {
     if (typeof window === 'undefined') return false;
     try {
-      return window.sessionStorage.getItem('huda_welcome_dismissed_v1') === '1';
+      return window.sessionStorage.getItem('huda_signin_prompt_dismissed_v1') === '1';
     } catch {
       return false;
     }
   });
+  const [installPromptDismissed, setInstallPromptDismissed] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    try {
+      return window.sessionStorage.getItem('huda_install_prompt_dismissed_v1') === '1';
+    } catch {
+      return false;
+    }
+  });
+  const [promptsReady, setPromptsReady] = useState(false);
   const pwa = usePWAInstall();
+
+  useEffect(() => {
+    if (!authReady) return;
+    const timer = setTimeout(() => {
+      setPromptsReady(true);
+    }, 750);
+    return () => clearTimeout(timer);
+  }, [authReady]);
 
   const medicalIframeRef = useRef<HTMLIFrameElement | null>(null);
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const headerRef = useRef<HTMLElement | null>(null);
   const [headerHeight, setHeaderHeight] = useState(56);
   const [headerHidden, setHeaderHidden] = useState(false);
+
+  const isSignInPromptOpen =
+    promptsReady &&
+    !user &&
+    !signInPromptDismissed &&
+    !medicalMenuOpen &&
+    !hubDropdownOpen &&
+    !profileMenuOpen &&
+    !notifOpen &&
+    !locationModalOpen &&
+    !rxUploadModal.open &&
+    !pharmacyPortalOpen &&
+    !complianceTab &&
+    !sectionInfoTab;
+
+  const isInstallPromptOpen =
+    promptsReady &&
+    (Boolean(user) || signInPromptDismissed) &&
+    !pwa.isInstalled &&
+    !installPromptDismissed &&
+    !isSignInPromptOpen &&
+    !medicalMenuOpen &&
+    !hubDropdownOpen &&
+    !profileMenuOpen &&
+    !notifOpen &&
+    !locationModalOpen &&
+    !rxUploadModal.open &&
+    !pharmacyPortalOpen &&
+    !complianceTab &&
+    !sectionInfoTab;
 
   const anyOverlayOpen =
     medicalMenuOpen ||
@@ -191,7 +239,9 @@ function PrintDeskApp() {
     Boolean(receiptJob) ||
     Boolean(previewJob) ||
     Boolean(complianceTab) ||
-    Boolean(sectionInfoTab);
+    Boolean(sectionInfoTab) ||
+    isSignInPromptOpen ||
+    isInstallPromptOpen;
 
   const isAdmin = Boolean(
     user && user.emailVerified && user.email?.toLowerCase() === OWNER_EMAIL.toLowerCase(),
@@ -647,6 +697,7 @@ function PrintDeskApp() {
         profile?: Partial<HudaProfile>;
         addresses?: HudaAddress[];
         lists?: MedicalMedList[];
+        refills?: unknown[];
       };
       if (data.type === 'huda-auth-signin') {
         void handleSignIn();
@@ -705,6 +756,12 @@ function PrintDeskApp() {
           addresses: data.addresses,
           lists: data.lists,
         });
+      } else if (data.type === 'huda-refills-updated' && Array.isArray(data.refills)) {
+        try {
+          window.localStorage.setItem('huda_refills_v1', JSON.stringify(data.refills));
+        } catch {
+          // ignore storage errors
+        }
       } else if (data.type === 'huda-scroll-dir' && activeHub === 'medical') {
         if (data.dir === 'up') {
           setHeaderHidden(false);
@@ -929,6 +986,22 @@ function PrintDeskApp() {
     [activeHub, navigateTo, postToMedical],
   );
 
+  const handleReorderRefill = useCallback(
+    (items: Array<{ name: string; qty: number; pack?: string; shopId?: string; p?: number }>) => {
+      if (!items.length) return;
+      const send = () => {
+        postToMedical({ type: 'huda-add-items-to-cart', items, openCart: true });
+      };
+      if (activeHub !== 'medical') {
+        navigateTo('medical', 'order');
+        setTimeout(send, 450);
+      } else {
+        send();
+      }
+    },
+    [activeHub, navigateTo, postToMedical],
+  );
+
   const hubAccentBorder =
     activeHub === 'medical'
       ? 'border-[#0F8B8D]'
@@ -947,12 +1020,12 @@ function PrintDeskApp() {
                   : 'border-[#facc15]';
 
   const activeTabBadge: Record<HubTab, { label: string; badgeClass: string }> = {
-    medical: { label: 'Pharmacy', badgeClass: 'bg-[#0F8B8D] text-white' },
+    medical: { label: 'Medicals', badgeClass: 'bg-[#0F8B8D] text-white' },
     lab: { label: 'Lab Tests', badgeClass: 'bg-[#2563eb] text-white' },
-    groceries: { label: 'Groceries', badgeClass: 'bg-[#ea580c] text-white' },
+    groceries: { label: 'Instamart', badgeClass: 'bg-[#ea580c] text-white' },
     food: { label: 'Food', badgeClass: 'bg-[#e11d48] text-white' },
     parcel: { label: 'Courier', badgeClass: 'bg-[#7c3aed] text-white' },
-    cab: { label: 'Rides', badgeClass: 'bg-[#059669] text-white' },
+    cab: { label: 'Taxi', badgeClass: 'bg-[#059669] text-white' },
     print: { label: 'Printing', badgeClass: 'bg-[#facc15] text-[#111111]' },
     partner: { label: 'Partners', badgeClass: 'bg-[#063A3D] text-[#facc15]' },
   };
@@ -1053,12 +1126,12 @@ function PrintDeskApp() {
             >
               {(
                 [
-                  { id: 'medical', label: 'Pharmacy', active: 'text-[#0B5B5D] border-[#0F8B8D] bg-teal-50/60 font-bold', idle: 'text-neutral-700 border-transparent hover:text-[#111111] hover:bg-neutral-100' },
+                  { id: 'medical', label: 'Medicals', active: 'text-[#0B5B5D] border-[#0F8B8D] bg-teal-50/60 font-bold', idle: 'text-neutral-700 border-transparent hover:text-[#111111] hover:bg-neutral-100' },
                   { id: 'lab', label: 'Lab Tests', active: 'text-blue-700 border-[#2563eb] bg-blue-50/60 font-bold', idle: 'text-neutral-700 border-transparent hover:text-[#111111] hover:bg-neutral-100' },
-                  { id: 'groceries', label: 'Groceries', active: 'text-orange-700 border-[#ea580c] bg-orange-50/60 font-bold', idle: 'text-neutral-700 border-transparent hover:text-[#111111] hover:bg-neutral-100' },
+                  { id: 'groceries', label: 'Instamart', active: 'text-orange-700 border-[#ea580c] bg-orange-50/60 font-bold', idle: 'text-neutral-700 border-transparent hover:text-[#111111] hover:bg-neutral-100' },
                   { id: 'food', label: 'Food', active: 'text-rose-700 border-[#e11d48] bg-rose-50/60 font-bold', idle: 'text-neutral-700 border-transparent hover:text-[#111111] hover:bg-neutral-100' },
                   { id: 'parcel', label: 'Courier', active: 'text-violet-700 border-[#7c3aed] bg-violet-50/60 font-bold', idle: 'text-neutral-700 border-transparent hover:text-[#111111] hover:bg-neutral-100' },
-                  { id: 'cab', label: 'Rides', active: 'text-emerald-700 border-[#059669] bg-emerald-50/60 font-bold', idle: 'text-neutral-700 border-transparent hover:text-[#111111] hover:bg-neutral-100' },
+                  { id: 'cab', label: 'Taxi', active: 'text-emerald-700 border-[#059669] bg-emerald-50/60 font-bold', idle: 'text-neutral-700 border-transparent hover:text-[#111111] hover:bg-neutral-100' },
                   { id: 'print', label: 'Printing', active: 'text-amber-800 border-[#ca8a04] bg-amber-50/60 font-bold', idle: 'text-neutral-700 border-transparent hover:text-[#111111] hover:bg-neutral-100' },
                 ] as { id: InfoSectionTab; label: string; active: string; idle: string }[]
               ).map((item) => {
@@ -1113,8 +1186,8 @@ function PrintDeskApp() {
                     setNotifOpen(false);
                     setPharmacyPortalOpen(true);
                   }}
-                  title="Open Pharmacy Orders & Cashback Portal"
-                  aria-label="Open Pharmacy Orders & Cashback Portal"
+                  title="Open Medicals Orders & Cashback Portal"
+                  aria-label="Open Medicals Orders & Cashback Portal"
                   className="hidden sm:flex h-9 px-2.5 lg:px-3 rounded-full bg-[#facc15] text-[#111111] hover:bg-[#eab308] font-bold text-xs items-center gap-1.5 shrink-0 transition-colors cursor-pointer"
                 >
                   <ClipboardList className="w-4 h-4 shrink-0" />
@@ -1594,6 +1667,8 @@ function PrintDeskApp() {
         onOpenPartnerPortal={() => handleSelectHub('partner')}
         customerRecord={customerRecord}
         pharmacyOrderCount={myPharmacyOrders.length}
+        pharmacyOrders={myPharmacyOrders}
+        onReorderRefill={handleReorderRefill}
         isAdmin={isAdmin}
         onOpenPharmacyOrders={() => setPharmacyPortalOpen(true)}
       />
@@ -1657,19 +1732,29 @@ function PrintDeskApp() {
 
       <OfflineIndicator isOnline={pwa.isOnline} />
 
-      <WelcomePromptBanner
-        visible={authReady && !welcomeDismissed && !profileMenuOpen && !notifOpen && !medicalMenuOpen && !locationModalOpen && !complianceTab && !sectionInfoTab}
-        isSignedIn={Boolean(user)}
-        isInstalled={pwa.isInstalled}
+      <SignInPromptModal
+        open={isSignInPromptOpen}
+        onSignIn={() => void handleSignIn()}
+        onDismiss={() => {
+          setSignInPromptDismissed(true);
+          try {
+            window.sessionStorage.setItem('huda_signin_prompt_dismissed_v1', '1');
+          } catch {
+            // ignore
+          }
+        }}
+        onOpenPartnerPortal={() => handleSelectHub('partner')}
+      />
+
+      <InstallAppModal
+        open={isInstallPromptOpen}
         isIOS={pwa.isIOS}
         canNativeInstall={pwa.canNativeInstall}
-        onSignIn={() => void handleSignIn()}
         onInstall={pwa.install}
-        onOpenPartnerPortal={() => handleSelectHub('partner')}
         onDismiss={() => {
-          setWelcomeDismissed(true);
+          setInstallPromptDismissed(true);
           try {
-            window.sessionStorage.setItem('huda_welcome_dismissed_v1', '1');
+            window.sessionStorage.setItem('huda_install_prompt_dismissed_v1', '1');
           } catch {
             // ignore
           }

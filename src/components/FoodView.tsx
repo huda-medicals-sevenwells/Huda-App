@@ -307,7 +307,7 @@ export function FoodView({
             onClick={onGoToGroceries}
             className="px-3.5 py-2 rounded-lg text-xs font-semibold bg-orange-50 text-[#ea580c] hover:bg-orange-100 transition-colors cursor-pointer"
           >
-            Groceries
+            Instamart
           </button>
           <button
             type="button"

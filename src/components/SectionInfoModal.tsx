@@ -42,7 +42,7 @@ interface SectionMeta {
 
 const SECTION_META: Record<InfoSectionTab, SectionMeta> = {
   medical: {
-    title: 'Huda Pharmacy',
+    title: 'Huda Medicals',
     subtitle: 'Huda Medicals · Medicines, FMCG & tele-counseling',
     headerBg: 'bg-[#0B5B5D]',
     badgeText: 'text-[#5eead4]',
@@ -60,7 +60,7 @@ const SECTION_META: Record<InfoSectionTab, SectionMeta> = {
     icon: FlaskConical,
   },
   groceries: {
-    title: 'Groceries',
+    title: 'Instamart',
     subtitle: 'Local provision stores & daily essentials nearby',
     headerBg: 'bg-[#9a3412]',
     badgeText: 'text-[#fdba74]',
@@ -87,7 +87,7 @@ const SECTION_META: Record<InfoSectionTab, SectionMeta> = {
     icon: Package,
   },
   cab: {
-    title: 'Rides',
+    title: 'Taxi',
     subtitle: 'Local autos, cabs & airport transfers',
     headerBg: 'bg-[#065f46]',
     badgeText: 'text-[#6ee7b7]',
@@ -350,7 +350,7 @@ export function SectionInfoModal({
           {openHub === 'groceries' && (
             <>
               <section className="space-y-1.5">
-                <h3 className="font-bold text-neutral-900">How Groceries works</h3>
+                <h3 className="font-bold text-neutral-900">How Instamart works</h3>
                 <p>
                   Browse nearby partner provision stores, send your grocery list on WhatsApp, and
                   pick up when packed — or request delivery if that shop offers it.
@@ -453,7 +453,7 @@ export function SectionInfoModal({
           {openHub === 'cab' && (
             <>
               <section className="space-y-1.5">
-                <h3 className="font-bold text-neutral-900">How Rides work</h3>
+                <h3 className="font-bold text-neutral-900">How Taxi works</h3>
                 <p>
                   Connect directly with independent local auto rickshaw, hatchback, sedan, and SUV
                   drivers for city rides and airport transfers.
@@ -491,7 +491,7 @@ export function SectionInfoModal({
                 </div>
               </section>
               <p className="text-xs text-amber-950 bg-amber-50 border border-amber-200/80 rounded-xl p-3 leading-relaxed">
-                <strong>Important Disclaimer (Use at Own Care &amp; Risk):</strong> Rides are
+                <strong>Important Disclaimer (Use at Own Care &amp; Risk):</strong> Taxi trips are
                 fulfilled directly by independent drivers (with Huda charging only a minimum
                 platform rent / commission to build and maintain the app). Passengers travel at
                 their own care and risk — verify permit, vehicle plate, and fare before boarding.

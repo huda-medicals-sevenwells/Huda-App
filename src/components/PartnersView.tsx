@@ -630,12 +630,12 @@ export function PartnersView({
                 onChange={(e) => setForm((p) => ({ ...p, category: e.target.value as PartnerCategory }))}
                 className="w-full px-3 py-2 rounded-lg border border-neutral-300 text-sm bg-white focus:outline-none focus:border-[#063A3D]"
               >
-                <option value="grocery">Grocery Store</option>
+                <option value="grocery">Instamart Store</option>
                 <option value="food">Food &amp; Restaurant</option>
                 <option value="lab">Diagnostic Lab</option>
                 <option value="parcel">Parcel / Courier</option>
-                <option value="cab">Auto / Cab Service</option>
-                <option value="pharmacy">Pharmacy</option>
+                <option value="cab">Auto / Taxi Service</option>
+                <option value="pharmacy">Medicals</option>
                 <option value="print">Print Shop</option>
               </select>
             </div>

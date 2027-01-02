@@ -219,8 +219,8 @@ export function GroceriesView({
   const hasUnpricedItems = cart.some((i) => i.price <= 0);
 
   const whatsappHref = useMemo(() => {
-    const shopLabel = selectedPartner ? selectedPartner.name : 'Huda Groceries';
-    const lines = [`*${shopLabel} — Grocery Order (via Huda App)*`];
+    const shopLabel = selectedPartner ? selectedPartner.name : 'Huda Instamart';
+    const lines = [`*${shopLabel} — Instamart Order (via Huda App)*`];
     lines.push(
       `Fulfillment: ${
         effectiveFulfil === 'delivery'
@@ -276,7 +276,7 @@ export function GroceriesView({
           </div>
           <div>
             <h1 className="font-display text-xl sm:text-2xl lg:text-[28px] font-bold text-[#111111] leading-tight">
-              Huda Groceries
+              Huda Instamart
             </h1>
             <p className="text-sm text-neutral-600 mt-1">
               Each participating kirana &amp; supermarket lists its own stock and prices directly in its storefront
@@ -289,7 +289,7 @@ export function GroceriesView({
             onClick={onGoToMedical}
             className="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#E3F3F1] text-[#0B6F71] hover:bg-[#d2ebe8] transition-colors cursor-pointer"
           >
-            Browse Pharmacy
+            Browse Medicals
           </button>
           <button
             type="button"
@@ -312,7 +312,7 @@ export function GroceriesView({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#111111]">
               <Store className="w-4 h-4 text-[#ea580c]" />
-              <span>Local Grocery &amp; Provision Stores ({partners.length})</span>
+              <span>Local Instamart &amp; Provision Stores ({partners.length})</span>
             </span>
             <span className="text-[11px] text-neutral-500">
               Select a store to browse its own product catalog &amp; prices

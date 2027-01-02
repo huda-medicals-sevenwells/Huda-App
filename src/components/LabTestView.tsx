@@ -209,7 +209,7 @@ export function LabTestView({
             onClick={onGoToMedical}
             className="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#E3F3F1] text-[#0B6F71] hover:bg-[#d2ebe8] transition-colors cursor-pointer"
           >
-            Browse Pharmacy
+            Browse Medicals
           </button>
         </div>
       </div>

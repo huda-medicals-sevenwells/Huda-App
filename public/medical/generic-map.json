@@ -1,1 +1,375 @@
-{"karvol-plus": ["b-genvolpluscap"], "Karvol Plus": ["b-genvolpluscap"], "shelcal-500|500 mg": ["b-calzac500tab"], "Shelcal 500mg": ["b-calzac500tab"], "Caladryl 100ml": ["b-calagylotion100ml", "b-calacare65ml"], "Caladryl 50ml": ["b-calagylotion100ml", "b-calacare65ml"], "limcee-orange-500": ["b-civinaltab"], "Limcee": ["b-civinaltab"], "Soliwax 10ml": ["b-clearwaxeardrops"], "Soliwax Ear Drops": ["b-clearwaxeardrops"]}
+{
+  "karvol-plus": [
+    "b-genvolpluscap"
+  ],
+  "Karvol Plus": [
+    "b-genvolpluscap"
+  ],
+  "shelcal-500|500 mg": [
+    "b-calzac500tab"
+  ],
+  "Shelcal 500mg": [
+    "b-calzac500tab"
+  ],
+  "Caladryl 100ml": [
+    "b-calacare65ml",
+    "b-calagylotion100ml"
+  ],
+  "Caladryl 50ml": [
+    "b-calacare65ml",
+    "b-calagylotion100ml"
+  ],
+  "limcee-orange-500": [
+    "b-civinaltab"
+  ],
+  "Limcee": [
+    "b-civinaltab"
+  ],
+  "Soliwax 10ml": [
+    "b-clearwaxeardrops"
+  ],
+  "Soliwax Ear Drops": [
+    "b-clearwaxeardrops"
+  ],
+  "electral-orange|21.8 g": [
+    "b-rexlyteorangae21g"
+  ],
+  "electral-orange": [
+    "b-rexlyteorangae21g"
+  ],
+  "Electral 21.8gm Orange": [
+    "b-rexlyteorangae21g"
+  ],
+  "evion-400|400 mg": [
+    "b-neuvitamin400cap"
+  ],
+  "evion-400": [
+    "b-neuvitamin400cap"
+  ],
+  "Evion 400mg": [
+    "b-neuvitamin400cap"
+  ],
+  "betadine-oint-20": [
+    "b-bectodineoint10gm"
+  ],
+  "Betadine 20gm Ointment": [
+    "b-bectodineoint10gm"
+  ],
+  "gelusil-mps|Tablet": [
+    "b-histacmpschewabletab"
+  ],
+  "Gelusil MPS Tab": [
+    "b-histacmpschewabletab"
+  ],
+  "strepsils-orange": [
+    "b-cofsilstabborange"
+  ],
+  "Strepsils (Orange)": [
+    "b-cofsilstabborange"
+  ],
+  "Duphalac 100ml": [
+    "b-eldolucsoluctn100ml"
+  ],
+  "Looz Solution 100ml": [
+    "b-eldolucsoluctn100ml"
+  ],
+  "dolo-650|500 mg": [
+    "b-welsettab"
+  ],
+  "calpol-650|500 mg": [
+    "b-welsettab"
+  ],
+  "crocin-650|500 mg": [
+    "b-welsettab"
+  ],
+  "Paracetamol 500mg": [
+    "b-welsettab"
+  ],
+  "Refresh Tears 10ml": [
+    "b-refreshvisioneyedrops"
+  ],
+  "zincovit-tabs": [
+    "b-zinkwittab"
+  ],
+  "Zincovit Tabs": [
+    "b-zinkwittab"
+  ],
+  "vicks-inhaler": [
+    "b-enauniqinhaler"
+  ],
+  "Vicks Inhaler": [
+    "b-enauniqinhaler"
+  ],
+  "Suwax Ear Drops": [
+    "b-clearwaxeardrops"
+  ],
+  "Pentab 40mg Tablet": [
+    "b-pantosec40"
+  ],
+  "Pazowick DSR Capsule": [
+    "b-pantosecdsrcap"
+  ],
+  "Pantosec-d SR Capsule": [
+    "b-pazowickdsrcap"
+  ],
+  "Azax 500mg Tablet": [
+    "b-azintas500mgtab"
+  ],
+  "Fluka -150 Tablet": [
+    "b-fcntab2s"
+  ],
+  "FCN Tablet 2'S": [
+    "b-fluka150tab"
+  ],
+  "Stanhist": [
+    "b-okacettab"
+  ],
+  "Oflochem-OZ Tablet": [
+    "b-oflotasoztab"
+  ],
+  "Enthusia 100mg Tablet": [
+    "b-suhagra100mgtab"
+  ],
+  "Ascodex LS Syrup": [
+    "b-kufftasls100ml"
+  ],
+  "Biochemdryl Syrup": [
+    "b-kuffdrylcoughsyrup100ml"
+  ],
+  "Micabal Plus Capsule": [
+    "b-mecofolpluscaps"
+  ],
+  "Neucobal Plus Capsule": [
+    "b-mecofolpluscaps"
+  ],
+  "Sucrachem-o Syrup": [
+    "b-sucraderosyp200ml"
+  ],
+  "Lulee Cream 15gm": [
+    "b-lulifordcream10gm"
+  ],
+  "Lufirinz 30gm": [
+    "b-lulifordcream10gm"
+  ],
+  "Dermi-5 Cream": [
+    "b-dermifordcream"
+  ],
+  "Cebate-gm Active": [
+    "b-dermifordcream"
+  ],
+  "Omnigel Spray 55gm": [
+    "b-intagesicspray"
+  ],
+  "omnigel-spray|55 gm": [
+    "b-intagesicspray"
+  ],
+  "Candid Dusting Powder": [
+    "b-canditasdustingpowder"
+  ],
+  "Volini Gel 30gm": [
+    "b-intagesicgel"
+  ],
+  "Glycomet 500mg": [
+    "b-okamet500tab"
+  ],
+  "Glycomet 500 SR": [
+    "b-okamet500tab"
+  ],
+  "Glimestar M1": [
+    "b-glimpm1tab"
+  ],
+  "Gluconorm G1": [
+    "b-glimpm1tab"
+  ],
+  "Glimestar M2": [
+    "b-glimpm2tab"
+  ],
+  "Gluconorm G2": [
+    "b-glimpm2tab"
+  ],
+  "Jalra M 50/500mg": [
+    "b-vildawickmet50500tab"
+  ],
+  "Galvus Met 50/500mg": [
+    "b-vildawickmet50500tab"
+  ],
+  "Amlogard 5mg": [
+    "b-amlip5tab"
+  ],
+  "Stamlo 5mg": [
+    "b-amlip5tab"
+  ],
+  "Stamlo 2.5mg": [
+    "b-amlip25mgtab"
+  ],
+  "Telma 40mg": [
+    "b-telmevas40mgtab"
+  ],
+  "Telmikind 40mg": [
+    "b-telmevas40mgtab"
+  ],
+  "Atorva 10mg": [
+    "b-biovas10mgtab"
+  ],
+  "Atorva 20mg": [
+    "b-biovas20mgtab"
+  ],
+  "Rosuvas 10mg": [
+    "b-rosuhem10mgtab"
+  ],
+  "Rozavel 10mg": [
+    "b-rosuhem10mgtab"
+  ],
+  "Pan 40mg": [
+    "b-pantosec40",
+    "b-pentab40mgtab"
+  ],
+  "Pantop 40mg": [
+    "b-pantosec40",
+    "b-pentab40mgtab"
+  ],
+  "Pantocid 40mg": [
+    "b-pantosec40",
+    "b-pentab40mgtab"
+  ],
+  "Pan D Caps": [
+    "b-pantosecdsrcap",
+    "b-pazowickdsrcap"
+  ],
+  "Pantocid DSR": [
+    "b-pantosecdsrcap",
+    "b-pazowickdsrcap"
+  ],
+  "Razo D": [
+    "b-rabicerdsr"
+  ],
+  "Rabekind DSR": [
+    "b-rabicerdsr"
+  ],
+  "Omez D": [
+    "b-omesecrdcap"
+  ],
+  "Ocid D": [
+    "b-omesecrdcap"
+  ],
+  "Sompraz 40mg": [
+    "b-omewickestab"
+  ],
+  "Nexpro 40mg": [
+    "b-omewickestab"
+  ],
+  "Aciloc 150mg": [
+    "b-monorin150mgtab"
+  ],
+  "Aciloc 300mg": [
+    "b-monorin300mgtab"
+  ],
+  "Montair LC": [
+    "b-montewoklctab"
+  ],
+  "Montek LC": [
+    "b-montewoklctab"
+  ],
+  "Deriphyllin Retard 150": [
+    "b-dericipretard150mgtab"
+  ],
+  "Allegra 120mg": [
+    "b-altiva120mgtab"
+  ],
+  "Allegra 180mg": [
+    "b-altiva180mgtab"
+  ],
+  "Atarax 25mg": [
+    "b-hytarex25mgtab"
+  ],
+  "Uprise D3 60K": [
+    "b-snehcald360k"
+  ],
+  "Calcirol 60K": [
+    "b-snehcald360k"
+  ],
+  "D Rise 60K": [
+    "b-snehcald360k"
+  ],
+  "Methycobal 500mcg": [
+    "b-mecofoltab"
+  ],
+  "Methycobal 1500mcg": [
+    "b-mecofolodtab"
+  ],
+  "Zerodol P": [
+    "b-afenakplusnstab"
+  ],
+  "Hifenac P": [
+    "b-afenakplusnstab"
+  ],
+  "Zerodol SP": [
+    "b-afenaksptab"
+  ],
+  "Hifenac SP": [
+    "b-afenaksptab"
+  ],
+  "Voveran SR 100": [
+    "b-fenaksrtab"
+  ],
+  "Azithral 500mg": [
+    "b-azintas500mgtab",
+    "b-azax500mgtab"
+  ],
+  "Azee 500mg": [
+    "b-azintas500mgtab",
+    "b-azax500mgtab"
+  ],
+  "Taxim O 100mg": [
+    "b-stancefo100mgtab"
+  ],
+  "Zifi 100mg": [
+    "b-stancefo100mgtab"
+  ],
+  "Cefixime 50mg Dry Syrup": [
+    "b-stancefodrysyrup"
+  ],
+  "Mox 500mg Capsule": [
+    "b-ranmox500cap",
+    "b-moxilium500mgcap"
+  ],
+  "Ciplox 500mg": [
+    "b-ciprodac500mgtab"
+  ],
+  "Levoflox 500mg": [
+    "b-levotas500tab"
+  ],
+  "Zentel 400mg": [
+    "b-zeebeetab400mg"
+  ],
+  "Zentel Suspension": [
+    "b-zeebeesusp200mg5ml"
+  ],
+  "Augmentin 375": [
+    "b-megamentin375tab10s"
+  ],
+  "Moxikind CV 375": [
+    "b-megamentin375tab10s"
+  ],
+  "Cefoprox 200mg": [
+    "b-cepocef200tab"
+  ],
+  "Forcan 150mg": [
+    "b-fluka150tab",
+    "b-fcntab2s"
+  ],
+  "Flagyl 400mg": [
+    "b-metronidazole400mgtab"
+  ],
+  "O2 Tablet": [
+    "b-oflotasoztab",
+    "b-oflochem200mgtab"
+  ],
+  "Ciplox Eye/Ear Drops": [
+    "b-cifraneedrops",
+    "b-cefloxeedrops"
+  ],
+  "Ciplox D Eye/Ear Drops": [
+    "b-cefloxded"
+  ]
+}

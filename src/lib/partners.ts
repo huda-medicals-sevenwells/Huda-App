@@ -40,7 +40,7 @@ export const SERVICE_ROLE_OPTIONS: {
 }[] = [
   {
     id: 'grocery',
-    title: 'Grocery / Provision Store',
+    title: 'Instamart / Provision Store',
     desc: 'Daily essentials, counter pickup or local delivery',
     group: 'merchant',
     needsLicenceHint: 'FSSAI / Shop & Est. / GST (if applicable)',
@@ -61,7 +61,7 @@ export const SERVICE_ROLE_OPTIONS: {
   },
   {
     id: 'pharmacy',
-    title: 'Pharmacy / Medical Store',
+    title: 'Medicals / Pharmacy Store',
     desc: 'Prescription-verified retail dispensing',
     group: 'merchant',
     needsLicenceHint: 'Valid Drug Licence (Form 20 / 21)',
@@ -82,7 +82,7 @@ export const SERVICE_ROLE_OPTIONS: {
   },
   {
     id: 'auto',
-    title: 'Auto Rickshaw (Passenger Rides)',
+    title: 'Auto Rickshaw (Taxi)',
     desc: 'Local meter / upfront fare rides across Seven Wells & Chennai',
     group: 'transport',
     needsLicenceHint: 'Commercial yellow-plate Auto permit, DL badge & insurance',

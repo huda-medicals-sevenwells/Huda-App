@@ -13,7 +13,7 @@ interface HubDropdownMenuProps {
 const HUB_ITEMS: { id: HubTab; label: string; activeClass: string; hoverClass: string }[] = [
   {
     id: 'medical',
-    label: 'Pharmacy',
+    label: 'Medicals',
     activeClass: 'bg-[#0F8B8D]/12 text-[#0B6F71] font-bold',
     hoverClass: 'hover:bg-[#E3F3F1] text-[#0B2323]',
   },
@@ -25,7 +25,7 @@ const HUB_ITEMS: { id: HubTab; label: string; activeClass: string; hoverClass: s
   },
   {
     id: 'groceries',
-    label: 'Groceries',
+    label: 'Instamart',
     activeClass: 'bg-[#ea580c]/12 text-[#c2410c] font-bold',
     hoverClass: 'hover:bg-orange-50 text-[#0B2323]',
   },
@@ -43,7 +43,7 @@ const HUB_ITEMS: { id: HubTab; label: string; activeClass: string; hoverClass: s
   },
   {
     id: 'cab',
-    label: 'Rides',
+    label: 'Taxi',
     activeClass: 'bg-[#059669]/12 text-[#047857] font-bold',
     hoverClass: 'hover:bg-emerald-50 text-[#0B2323]',
   },

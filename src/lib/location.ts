@@ -153,3 +153,58 @@ export function getActiveLocationSummary(): {
     isGps: false,
   };
 }
+
+export const HUDA_SHOP_COORDS = { lat: 13.0932, lng: 80.2884 };
+export const HUDA_DELIVERY_RADIUS_KM = 1.5;
+
+export function haversineDistanceKm(
+  lat1: number,
+  lng1: number,
+  lat2: number,
+  lng2: number,
+): number {
+  const toRad = (deg: number) => (deg * Math.PI) / 180;
+  const R = 6371;
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(toRad(lat1)) *
+      Math.cos(toRad(lat2)) *
+      Math.sin(dLng / 2) *
+      Math.sin(dLng / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return R * c;
+}
+
+export interface DeliveryRadiusResult {
+  hasCoords: boolean;
+  distanceKm: number | null;
+  withinRadius: boolean;
+}
+
+export function checkDeliveryRadius(
+  ll?: { lat: number; lng: number } | null,
+): DeliveryRadiusResult {
+  if (
+    !ll ||
+    typeof ll.lat !== 'number' ||
+    typeof ll.lng !== 'number' ||
+    !Number.isFinite(ll.lat) ||
+    !Number.isFinite(ll.lng)
+  ) {
+    return { hasCoords: false, distanceKm: null, withinRadius: true };
+  }
+  const dist = haversineDistanceKm(
+    HUDA_SHOP_COORDS.lat,
+    HUDA_SHOP_COORDS.lng,
+    ll.lat,
+    ll.lng,
+  );
+  return {
+    hasCoords: true,
+    distanceKm: dist,
+    withinRadius: dist <= HUDA_DELIVERY_RADIUS_KM,
+  };
+}
+

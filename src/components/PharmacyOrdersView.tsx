@@ -92,6 +92,7 @@ export function PharmacyOrdersView({
   const [editPayMethod, setEditPayMethod] = useState<PaymentMethod>('upi');
   const [editPayStatus, setEditPayStatus] = useState<PaymentStatus>('unpaid');
   const [editOwnerNote, setEditOwnerNote] = useState('');
+  const [cashbackTier, setCashbackTier] = useState<'branded' | 'generic'>('branded');
   const [savingOrder, setSavingOrder] = useState(false);
 
   // Rx photo preview state (authenticated via Bearer ID token)
@@ -160,6 +161,8 @@ export function PharmacyOrdersView({
     setEditPayMethod(selectedOrder.paymentMethod || 'upi');
     setEditPayStatus(selectedOrder.paymentStatus || 'unpaid');
     setEditOwnerNote(selectedOrder.ownerNote || '');
+    const hasGeneric = selectedOrder.itemLines.some((l) => /generic alt/i.test(l));
+    setCashbackTier(hasGeneric ? 'generic' : 'branded');
   }, [selectedOrder]);
 
   useEffect(() => {
@@ -225,12 +228,26 @@ export function PharmacyOrdersView({
 
   const pendingCount = orders.filter((o) => o.status === 'pending').length;
 
-  const handleSaveOrder = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const calcAutoCashback = (bill: number, tier: 'branded' | 'generic') => {
+    const rate = tier === 'generic' ? 0.04 : 0.02;
+    return Math.max(0, Math.min(10000, Math.round(bill * rate)));
+  };
+
+  const commitOrderUpdate = async (opts: {
+    status: PharmacyOrderStatus;
+    payStatus: PaymentStatus;
+    earnedOverride?: number;
+  }) => {
     if (!selectedOrder) return;
 
     const billAmount = Math.max(0, Math.min(100000, Math.round(Number(editBill) || 0)));
-    const nextEarned = Math.max(0, Math.min(10000, Math.round(Number(editEarned) || 0)));
+    const manualEarned =
+      typeof opts.earnedOverride === 'number'
+        ? opts.earnedOverride
+        : Math.max(0, Math.min(10000, Math.round(Number(editEarned) || 0)));
+    const autoApplied =
+      opts.status === 'completed' && opts.payStatus === 'paid' && manualEarned === 0 && billAmount > 0;
+    const nextEarned = autoApplied ? calcAutoCashback(billAmount, cashbackTier) : manualEarned;
     const nextRedeemed = Math.max(0, Math.min(10000, Math.round(Number(editRedeemed) || 0)));
 
     setSavingOrder(true);
@@ -241,12 +258,12 @@ export function PharmacyOrdersView({
 
       const batch = writeBatch(db);
       batch.update(orderRef, {
-        status: editStatus,
+        status: opts.status,
         billAmount,
         cashbackEarned: nextEarned,
         cashbackRedeemed: nextRedeemed,
         paymentMethod: editPayMethod,
-        paymentStatus: editPayStatus,
+        paymentStatus: opts.payStatus,
         ownerNote: editOwnerNote.trim().slice(0, 300),
         updatedAt: serverTimestamp(),
       });
@@ -292,12 +309,37 @@ export function PharmacyOrdersView({
       }
 
       await batch.commit();
-      onNotify(`Saved #${selectedOrder.orderNumber} (${PHARMACY_STATUS_LABEL[editStatus]}).`);
+      if (autoApplied) setEditEarned(String(nextEarned));
+      onNotify(
+        autoApplied
+          ? `Saved #${selectedOrder.orderNumber} · Delivered & Paid · +₹${nextEarned} cashback auto-credited!`
+          : `Saved #${selectedOrder.orderNumber} (${PHARMACY_STATUS_LABEL[opts.status]}).`,
+      );
     } catch (err) {
       handleFirestoreError(err, OperationType.UPDATE, `pharmacyOrders/${selectedOrder.orderId}`);
     } finally {
       setSavingOrder(false);
     }
+  };
+
+  const handleSaveOrder = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await commitOrderUpdate({ status: editStatus, payStatus: editPayStatus });
+  };
+
+  const handleMarkDeliveredAndPaid = async () => {
+    if (!selectedOrder) return;
+    const billAmount = Math.max(0, Math.min(100000, Math.round(Number(editBill) || 0)));
+    if (billAmount <= 0) {
+      onNotify('Enter Final Bill Amount first to auto-credit cashback.');
+      return;
+    }
+    setEditStatus('completed');
+    setEditPayStatus('paid');
+    const curEarned = Math.max(0, Math.round(Number(editEarned) || 0));
+    const earned = curEarned > 0 ? curEarned : calcAutoCashback(billAmount, cashbackTier);
+    setEditEarned(String(earned));
+    await commitOrderUpdate({ status: 'completed', payStatus: 'paid', earnedOverride: earned });
   };
 
   const handleAdjustCustomerCashback = async (cust: CustomerRecord, direction: 1 | -1) => {
@@ -717,7 +759,14 @@ export function PharmacyOrdersView({
                         <select
                           id="po-status"
                           value={editStatus}
-                          onChange={(e) => setEditStatus(e.target.value as PharmacyOrderStatus)}
+                          onChange={(e) => {
+                            const nextSt = e.target.value as PharmacyOrderStatus;
+                            setEditStatus(nextSt);
+                            const bill = Math.max(0, Math.round(Number(editBill) || 0));
+                            if (nextSt === 'completed' && editPayStatus === 'paid' && Number(editEarned) === 0 && bill > 0) {
+                              setEditEarned(String(calcAutoCashback(bill, cashbackTier)));
+                            }
+                          }}
                           className="w-full rounded-xl border border-neutral-300 px-3 py-2 text-xs font-semibold bg-white"
                         >
                           {(Object.keys(PHARMACY_STATUS_LABEL) as PharmacyOrderStatus[]).map((st) => (
@@ -758,7 +807,14 @@ export function PharmacyOrdersView({
                           <button
                             type="button"
                             onClick={() =>
-                              setEditPayStatus((p) => (p === 'paid' ? 'unpaid' : 'paid'))
+                              setEditPayStatus((p) => {
+                                const next = p === 'paid' ? 'unpaid' : 'paid';
+                                const bill = Math.max(0, Math.round(Number(editBill) || 0));
+                                if (next === 'paid' && editStatus === 'completed' && Number(editEarned) === 0 && bill > 0) {
+                                  setEditEarned(String(calcAutoCashback(bill, cashbackTier)));
+                                }
+                                return next;
+                              })
                             }
                             className={`rounded-xl px-2 py-2 text-xs font-bold border cursor-pointer ${
                               editPayStatus === 'paid'
@@ -790,24 +846,37 @@ export function PharmacyOrdersView({
                           <button
                             type="button"
                             onClick={() => {
+                              setCashbackTier('branded');
                               const bill = Math.max(0, Number(editBill) || 0);
-                              setEditEarned(String(Math.round(bill * 0.02)));
+                              setEditEarned(String(calcAutoCashback(bill, 'branded')));
                             }}
-                            className="px-2.5 py-1.5 rounded-lg bg-white border border-neutral-300 text-[11px] font-bold text-neutral-700 hover:bg-neutral-100 cursor-pointer"
+                            className={`px-2.5 py-1.5 rounded-lg border text-[11px] font-bold cursor-pointer ${
+                              cashbackTier === 'branded'
+                                ? 'bg-[#0B5B5D] text-white border-[#0B5B5D]'
+                                : 'bg-white border-neutral-300 text-neutral-700 hover:bg-neutral-100'
+                            }`}
                           >
                             2% Branded
                           </button>
                           <button
                             type="button"
                             onClick={() => {
+                              setCashbackTier('generic');
                               const bill = Math.max(0, Number(editBill) || 0);
-                              setEditEarned(String(Math.round(bill * 0.08)));
+                              setEditEarned(String(calcAutoCashback(bill, 'generic')));
                             }}
-                            className="px-2.5 py-1.5 rounded-lg bg-[#E3F3F1] border border-[#0F8B8D]/30 text-[11px] font-bold text-[#0B6F71] hover:bg-[#d2ebe8] cursor-pointer"
+                            className={`px-2.5 py-1.5 rounded-lg border text-[11px] font-bold cursor-pointer ${
+                              cashbackTier === 'generic'
+                                ? 'bg-emerald-700 text-white border-emerald-700'
+                                : 'bg-[#E3F3F1] border-[#0F8B8D]/30 text-[#0B6F71] hover:bg-[#d2ebe8]'
+                            }`}
                           >
-                            8% Generic
+                            4% Generic
                           </button>
                         </div>
+                        <p className="text-[10.5px] text-neutral-500 mt-1">
+                          Auto-credits <strong>{cashbackTier === 'generic' ? '4%' : '2%'}</strong> cashback (₹{calcAutoCashback(Math.max(0, Number(editBill) || 0), cashbackTier)}) once marked Delivered &amp; Paid.
+                        </p>
                       </div>
 
                       <div>
@@ -841,7 +910,18 @@ export function PharmacyOrdersView({
                       />
                     </div>
 
-                    <div className="flex items-center justify-end gap-2">
+                    <div className="flex flex-wrap items-center justify-end gap-2">
+                      {(editStatus !== 'completed' || editPayStatus !== 'paid') && (
+                        <button
+                          type="button"
+                          disabled={savingOrder}
+                          onClick={() => void handleMarkDeliveredAndPaid()}
+                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 disabled:opacity-50 cursor-pointer"
+                        >
+                          <Sparkles className="w-4 h-4" />
+                          <span>Mark Delivered &amp; Paid (Auto +{cashbackTier === 'generic' ? '4%' : '2%'})</span>
+                        </button>
+                      )}
                       <button
                         type="submit"
                         disabled={savingOrder}

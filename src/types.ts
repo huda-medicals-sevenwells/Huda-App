@@ -211,18 +211,18 @@ export interface ServiceAccount {
 }
 
 export const PARTNER_CATEGORY_LABEL: Record<PartnerCategory, string> = {
-  grocery: 'Grocery Store',
+  grocery: 'Instamart Store',
   lab: 'Diagnostic Lab',
-  pharmacy: 'Pharmacy',
+  pharmacy: 'Medicals',
   print: 'Print Shop',
   food: 'Food & Restaurant',
   parcel: 'Parcel / Courier',
-  cab: 'Auto / Cab Service',
+  cab: 'Auto / Taxi Service',
 };
 
 export const PARTNER_SERVICE_LABEL: Record<PartnerServiceCode, string> = {
   ...PARTNER_CATEGORY_LABEL,
-  auto: 'Auto Rickshaw (Rides)',
+  auto: 'Auto Rickshaw (Taxi)',
   bike_taxi: 'Bike Taxi (TN permit notice)',
 };
 
@@ -398,7 +398,7 @@ export const PHARMACY_STATUS_LABEL: Record<PharmacyOrderStatus, string> = {
   preparing: 'Packing Medicines',
   ready: 'Ready for Pickup',
   out_for_delivery: 'Out for Delivery',
-  completed: 'Completed',
+  completed: 'Delivered / Completed',
   cancelled: 'Cancelled',
 };
 

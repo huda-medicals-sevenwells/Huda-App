@@ -928,7 +928,7 @@ export function PartnerPortalView({
                 </h2>
                 <p className="text-xs text-neutral-600 mt-0.5">
                   List your own dishes, groceries, categories, pack sizes, and ₹ prices so customers
-                  see your individual store catalog inside Huda Food / Huda Groceries.
+                  see your individual store catalog inside Huda Food / Huda Instamart.
                 </p>
               </div>
 

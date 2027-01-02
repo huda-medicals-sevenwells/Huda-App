@@ -12,6 +12,8 @@ import {
 } from 'lucide-react';
 import {
   ADDR_MAX,
+  checkDeliveryRadius,
+  HUDA_DELIVERY_RADIUS_KM,
   loadAddressStore,
   loadGpsLocation,
   saveAddressStore,
@@ -280,7 +282,13 @@ export function LocationModal({ open, onClose, onLocationUpdated }: LocationModa
                       </span>
                       <span className="block text-xs text-neutral-500 truncate">
                         {gps?.active
-                          ? 'Live GPS position currently active'
+                          ? (() => {
+                              const r = checkDeliveryRadius({ lat: gps.lat, lng: gps.lng });
+                              if (!r.hasCoords || r.distanceKm === null) return 'Live GPS position currently active';
+                              return r.withinRadius
+                                ? `~${r.distanceKm.toFixed(2)} km away · Within ${HUDA_DELIVERY_RADIUS_KM} km delivery radius`
+                                : `~${r.distanceKm.toFixed(2)} km away · Outside ${HUDA_DELIVERY_RADIUS_KM} km radius (pickup FREE)`;
+                            })()
                           : 'Share your live GPS position'}
                       </span>
                     </span>
@@ -369,6 +377,23 @@ export function LocationModal({ open, onClose, onLocationUpdated }: LocationModa
                           <p className="text-xs text-neutral-600 mt-1 line-clamp-2 whitespace-pre-line break-words">
                             {addr.text}
                           </p>
+                          {(() => {
+                            const rad = checkDeliveryRadius(addr.ll);
+                            if (!rad.hasCoords || rad.distanceKm === null) return null;
+                            return (
+                              <span
+                                className={`inline-flex items-center gap-1 mt-1.5 px-2 py-0.5 rounded-full text-[10.5px] font-semibold ${
+                                  rad.withinRadius
+                                    ? 'bg-emerald-50 text-emerald-700'
+                                    : 'bg-amber-50 text-amber-800'
+                                }`}
+                              >
+                                {rad.withinRadius
+                                  ? `✓ Delivery available (~${rad.distanceKm.toFixed(2)} km)`
+                                  : `Outside ${HUDA_DELIVERY_RADIUS_KM} km (~${rad.distanceKm.toFixed(2)} km) · Pickup FREE`}
+                              </span>
+                            );
+                          })()}
                         </button>
                         <div className="flex items-center gap-1 shrink-0">
                           <button

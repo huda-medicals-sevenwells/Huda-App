@@ -53,7 +53,7 @@ export function MedicalServiceMenu({ open, onClose, onSelectHub }: MedicalServic
               <MapPin className="w-4 h-4" />
             </span>
             <div>
-              <span className="block text-sm font-bold text-[#0B2323]">Pharmacy</span>
+              <span className="block text-sm font-bold text-[#0B2323]">Medicals</span>
               <span className="block text-[11px] text-[#4F6868]">Medicines &amp; health care</span>
             </div>
           </button>
@@ -89,7 +89,7 @@ export function MedicalServiceMenu({ open, onClose, onSelectHub }: MedicalServic
               <ShoppingBasket className="w-4 h-4" />
             </span>
             <div>
-              <span className="block text-sm font-bold text-[#0B2323]">Groceries</span>
+              <span className="block text-sm font-bold text-[#0B2323]">Instamart</span>
               <span className="block text-[11px] text-[#4F6868]">Daily essentials</span>
             </div>
           </button>

@@ -81,9 +81,9 @@ export function CabView({
   const canSubmit = pickup.trim().length >= 3 && drop.trim().length >= 3;
 
   const whatsappHref = useMemo(() => {
-    const label = selectedPartner ? selectedPartner.name : 'Huda Rides';
+    const label = selectedPartner ? selectedPartner.name : 'Huda Taxi';
     const vehLabel = VEHICLES.find((v) => v.id === vehicle)?.label || vehicle;
-    const lines = [`*${label} — Ride Request (via Huda App)*`];
+    const lines = [`*${label} — Taxi Request (via Huda App)*`];
     lines.push(`Vehicle: ${vehLabel}`);
     lines.push(`Trip: ${tripType} · ${passengers} passenger(s)`);
     lines.push(`When: ${leaveNow ? 'Leave now' : `${date} at ${time}`}`);
@@ -109,7 +109,7 @@ export function CabView({
           </div>
           <div>
             <h1 className="font-display text-xl sm:text-2xl lg:text-[28px] font-bold text-[#111111] leading-tight">
-              Huda Rides
+              Huda Taxi
             </h1>
             <p className="text-sm text-neutral-600 mt-1">
               Local autos, cabs &amp; airport transfers · Direct driver fare confirmation · Seven Wells &amp; nearby
@@ -129,7 +129,7 @@ export function CabView({
             onClick={onGoToMedical}
             className="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#E3F3F1] text-[#0B6F71] hover:bg-[#d2ebe8] transition-colors cursor-pointer"
           >
-            Browse Pharmacy
+            Browse Medicals
           </button>
         </div>
       </div>

@@ -18,6 +18,7 @@ import {
   MessageCircle,
   Package,
   Printer,
+  RefreshCw,
   Share2,
   Shield,
   ShoppingBasket,
@@ -30,7 +31,7 @@ import {
   Wallet,
   X,
 } from 'lucide-react';
-import type { CustomerRecord } from '../types';
+import { PHARMACY_STATUS_LABEL, type CustomerRecord, type PharmacyOrder, type PharmacyOrderStatus } from '../types';
 import { loadAddressStore } from '../lib/location';
 import type { HubTab } from '../lib/routes';
 import type { ComplianceTab } from './ComplianceModal';
@@ -84,8 +85,93 @@ interface ProfileDrawerProps {
   onOpenPartnerPortal?: () => void;
   customerRecord?: CustomerRecord | null;
   pharmacyOrderCount?: number;
+  pharmacyOrders?: PharmacyOrder[];
+  onReorderRefill?: (items: RefillItem[]) => void;
   isAdmin?: boolean;
   onOpenPharmacyOrders?: () => void;
+}
+
+export interface RefillItem {
+  name: string;
+  qty: number;
+  pack?: string;
+  shopId?: string;
+  p?: number;
+}
+
+interface RefillRecord {
+  id: string;
+  patient?: string;
+  items: RefillItem[];
+  createdAtMs: number;
+  nextDueMs: number;
+  intervalDays?: number;
+  active?: boolean;
+  source?: 'local' | 'cloud';
+  orderNumber?: string;
+}
+
+const REFILL_STORAGE_KEY = 'huda_refills_v1';
+
+function loadLocalRefills(): RefillRecord[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.localStorage.getItem(REFILL_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter((r): r is RefillRecord => Boolean(r && typeof r === 'object' && Array.isArray((r as RefillRecord).items)))
+      .filter((r) => r.active !== false);
+  } catch {
+    return [];
+  }
+}
+
+function saveLocalRefills(list: RefillRecord[]): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(REFILL_STORAGE_KEY, JSON.stringify(list));
+  } catch {
+    // ignore storage errors
+  }
+}
+
+function parseCloudItemLine(line: string): RefillItem {
+  const clean = String(line || '').trim();
+  const match = clean.match(/^(.+?)\s*(?:×|x)\s*(\d+)(?:\s*\((.+)\))?$/i);
+  if (match) {
+    return {
+      name: match[1].trim(),
+      qty: Math.max(1, parseInt(match[2], 10) || 1),
+      pack: match[3]?.trim() || '',
+    };
+  }
+  return { name: clean, qty: 1 };
+}
+
+function toTimestampMs(val: PharmacyOrder['createdAt']): number {
+  if (!val) return Date.now();
+  if (val instanceof Date) return val.getTime();
+  if (typeof (val as { toMillis?: () => number }).toMillis === 'function') {
+    return (val as { toMillis: () => number }).toMillis();
+  }
+  return Date.now();
+}
+
+function getPharmacyStepIndex(status: PharmacyOrderStatus): number {
+  if (status === 'completed') return 3;
+  if (status === 'ready' || status === 'out_for_delivery') return 2;
+  if (status === 'confirmed' || status === 'preparing') return 1;
+  return 0;
+}
+
+function formatDueDate(ms: number): string {
+  try {
+    return new Date(ms).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+  } catch {
+    return '';
+  }
 }
 
 const SHOP_WA = '919962269992';
@@ -100,12 +186,12 @@ function formatAgeSex(age: string, sex: HudaSex): string {
 }
 
 const HUB_PROFILE_LABELS: Record<HubTab, string> = {
-  medical: 'Pharmacy profile',
+  medical: 'Medicals profile',
   lab: 'Lab Tests profile',
-  groceries: 'Groceries profile',
+  groceries: 'Instamart profile',
   food: 'Food profile',
   parcel: 'Courier profile',
-  cab: 'Rides profile',
+  cab: 'Taxi profile',
   print: 'Printing profile',
   partner: 'Partners profile',
 };
@@ -136,6 +222,8 @@ export function ProfileDrawer({
   onOpenPartnerPortal,
   customerRecord = null,
   pharmacyOrderCount = 0,
+  pharmacyOrders = [],
+  onReorderRefill,
   isAdmin = false,
   onOpenPharmacyOrders,
 }: ProfileDrawerProps) {
@@ -147,6 +235,7 @@ export function ProfileDrawer({
     lists: 0,
     addresses: 0,
   });
+  const [localRefills, setLocalRefills] = useState<RefillRecord[]>([]);
 
   // Backup state
   const [restoreOpen, setRestoreOpen] = useState(false);
@@ -181,6 +270,7 @@ export function ProfileDrawer({
       lists: medicalCounts.lists,
       addresses: addrCount,
     });
+    setLocalRefills(loadLocalRefills());
     setView('main');
     setRestoreOpen(false);
     setRestoreError('');
@@ -473,7 +563,7 @@ export function ProfileDrawer({
                       <div>
                         <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#99f6e4]">
                           <Wallet className="w-3.5 h-3.5" />
-                          <span>Huda Pharmacy Cashback</span>
+                          <span>Huda Medicals Cashback</span>
                         </div>
                         <div className="text-2xl font-extrabold tracking-tight tabular-nums mt-0.5">
                           ₹{Number(customerRecord?.cashbackBalance || 0).toFixed(0)}
@@ -503,14 +593,14 @@ export function ProfileDrawer({
                         className="w-full mt-1 py-2 px-3 rounded-xl bg-[#facc15] text-[#111111] hover:bg-[#eab308] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                       >
                         <ClipboardList className="w-3.5 h-3.5" />
-                        <span>Owner: Pharmacy Orders &amp; Cashback</span>
+                        <span>Owner: Medicals Orders &amp; Cashback</span>
                       </button>
                     )}
                   </div>
 
                   <div>
                     <h3 className="text-[11px] font-bold uppercase tracking-wider text-neutral-500 px-1 mb-1.5">
-                      Pharmacy Activity
+                      Medicals Activity
                     </h3>
                     <div className="rounded-2xl bg-white border border-neutral-200/80 divide-y divide-neutral-100 overflow-hidden shadow-sm">
                       <button
@@ -560,6 +650,214 @@ export function ProfileDrawer({
                       </button>
                     </div>
                   </div>
+
+                  {/* Active Pharmacy Order Live Progress Tracker */}
+                  {(() => {
+                    const activeOrders = pharmacyOrders.filter(
+                      (o) => o.status !== 'completed' && o.status !== 'cancelled',
+                    );
+                    if (activeOrders.length === 0) return null;
+                    const latest = activeOrders[0];
+                    const isPickup = latest.deliveryMode === 'pickup';
+                    const stepIdx = getPharmacyStepIndex(latest.status);
+                    const steps = [
+                      'Placed',
+                      'Packing',
+                      isPickup ? 'Ready' : 'Out',
+                      isPickup ? 'Collected' : 'Delivered',
+                    ];
+                    return (
+                      <div>
+                        <div className="flex items-center justify-between px-1 mb-1.5">
+                          <h3 className="text-[11px] font-bold uppercase tracking-wider text-neutral-500">
+                            Live Order Progress
+                          </h3>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              onClose();
+                              onOpenMedicalSection('orders');
+                            }}
+                            className="text-[11px] font-bold text-[#0F8B8D] hover:underline cursor-pointer"
+                          >
+                            View all →
+                          </button>
+                        </div>
+                        <div className="rounded-2xl bg-white border border-teal-200/80 p-3.5 space-y-3 shadow-sm">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-xs font-bold text-[#0B2323]">
+                              Order #{latest.orderNumber}
+                            </span>
+                            <span className="text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-[#E3F3F1] text-[#0B6F71]">
+                              {PHARMACY_STATUS_LABEL[latest.status]}
+                            </span>
+                          </div>
+                          <div className="grid grid-cols-4 gap-1.5">
+                            {steps.map((label, idx) => {
+                              const done = idx < stepIdx;
+                              const current = idx === stepIdx;
+                              return (
+                                <div key={label} className="flex flex-col items-center gap-1">
+                                  <div className="w-full h-1.5 rounded-full bg-neutral-200 overflow-hidden">
+                                    <div
+                                      className={`h-full rounded-full transition-all ${
+                                        done || current ? 'bg-[#0F8B8D]' : 'bg-transparent'
+                                      }`}
+                                      style={{ width: done || current ? '100%' : '0%' }}
+                                    />
+                                  </div>
+                                  <span
+                                    className={`text-[10px] font-semibold truncate ${
+                                      current
+                                        ? 'text-[#0B6F71]'
+                                        : done
+                                          ? 'text-neutral-700'
+                                          : 'text-neutral-400'
+                                    }`}
+                                  >
+                                    {label}
+                                  </span>
+                                </div>
+                              );
+                            })}
+                          </div>
+                          {latest.ownerNote && (
+                            <div className="rounded-xl bg-[#f0fdfa] border border-teal-200/70 px-3 py-2 text-[11.5px] text-[#063A3D] leading-snug">
+                              <span className="font-bold">Pharmacist note: </span>
+                              {latest.ownerNote}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })()}
+
+                  {/* Monthly Medicine Refill Manager */}
+                  {(() => {
+                    const seenSigs = new Set<string>();
+                    const mergedRefills: RefillRecord[] = [];
+                    localRefills.forEach((rec) => {
+                      if (!rec.items || rec.items.length === 0) return;
+                      const sig = rec.items
+                        .map((it) => `${it.name.toLowerCase().trim()}x${it.qty || 1}`)
+                        .sort()
+                        .join('|');
+                      seenSigs.add(sig);
+                      mergedRefills.push({ ...rec, source: 'local' });
+                    });
+                    pharmacyOrders
+                      .filter((o) => o.refillMonthly && o.status !== 'cancelled' && o.itemLines.length > 0)
+                      .forEach((o) => {
+                        const parsedItems = o.itemLines.map(parseCloudItemLine);
+                        const sig = parsedItems
+                          .map((it) => `${it.name.toLowerCase().trim()}x${it.qty || 1}`)
+                          .sort()
+                          .join('|');
+                        if (seenSigs.has(sig)) return;
+                        seenSigs.add(sig);
+                        const createdMs = toTimestampMs(o.createdAt);
+                        mergedRefills.push({
+                          id: `cloud_${o.orderId}`,
+                          patient: o.patientName || '',
+                          items: parsedItems,
+                          createdAtMs: createdMs,
+                          nextDueMs: createdMs + 30 * 24 * 60 * 60 * 1000,
+                          intervalDays: 30,
+                          active: true,
+                          source: 'cloud',
+                          orderNumber: o.orderNumber,
+                        });
+                      });
+
+                    return (
+                      <div>
+                        <h3 className="text-[11px] font-bold uppercase tracking-wider text-neutral-500 px-1 mb-1.5">
+                          My Medicine Refills
+                        </h3>
+                        <div className="rounded-2xl bg-white border border-neutral-200/80 overflow-hidden shadow-sm">
+                          {mergedRefills.length === 0 ? (
+                            <div className="p-3.5 flex items-start gap-3">
+                              <span className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+                                <RefreshCw className="w-4 h-4" />
+                              </span>
+                              <div className="text-xs text-neutral-600 leading-relaxed">
+                                <div className="font-semibold text-[#0B2323]">No monthly refills yet</div>
+                                <div className="text-[11px] text-neutral-500 mt-0.5">
+                                  Tick &ldquo;Remind me to refill monthly&rdquo; at checkout to save recurring medicines here for 1-tap reorder.
+                                </div>
+                              </div>
+                            </div>
+                          ) : (
+                            <div className="divide-y divide-neutral-100">
+                              {mergedRefills.slice(0, 6).map((ref) => {
+                                const isDueSoon = ref.nextDueMs - Date.now() <= 5 * 24 * 60 * 60 * 1000;
+                                const preview = ref.items
+                                  .slice(0, 2)
+                                  .map((it) => `${it.name} ×${it.qty || 1}`)
+                                  .join(', ');
+                                const extraCount = Math.max(0, ref.items.length - 2);
+                                return (
+                                  <div key={ref.id} className="p-3.5 space-y-2">
+                                    <div className="flex items-start justify-between gap-2">
+                                      <div className="min-w-0 flex-1">
+                                        <div className="flex items-center gap-1.5 flex-wrap">
+                                          <span className="text-xs font-bold text-[#0B2323] truncate">
+                                            {ref.patient ? `${ref.patient} · ` : ''}
+                                            {ref.items.length} {ref.items.length === 1 ? 'medicine' : 'medicines'}
+                                          </span>
+                                          <span
+                                            className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${
+                                              isDueSoon
+                                                ? 'bg-amber-100 text-amber-800'
+                                                : 'bg-emerald-50 text-emerald-700'
+                                            }`}
+                                          >
+                                            Due {formatDueDate(ref.nextDueMs)}
+                                          </span>
+                                        </div>
+                                        <div className="text-[11px] text-neutral-500 mt-0.5 truncate">
+                                          {preview}
+                                          {extraCount > 0 ? ` +${extraCount} more` : ''}
+                                        </div>
+                                      </div>
+                                      {ref.source === 'local' && (
+                                        <button
+                                          type="button"
+                                          aria-label="Remove refill reminder"
+                                          onClick={() => {
+                                            const next = localRefills.filter((r) => r.id !== ref.id);
+                                            setLocalRefills(next);
+                                            saveLocalRefills(next);
+                                            onNotify('Refill reminder removed.');
+                                          }}
+                                          className="p-1.5 rounded-lg text-neutral-400 hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer shrink-0"
+                                        >
+                                          <Trash2 className="w-3.5 h-3.5" />
+                                        </button>
+                                      )}
+                                    </div>
+                                    {onReorderRefill && (
+                                      <button
+                                        type="button"
+                                        onClick={() => {
+                                          onClose();
+                                          onReorderRefill(ref.items);
+                                        }}
+                                        className="w-full py-1.5 px-3 rounded-lg bg-[#0F8B8D] hover:bg-[#0b6f71] text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                                      >
+                                        <RefreshCw className="w-3.5 h-3.5" />
+                                        <span>Reorder Refill</span>
+                                      </button>
+                                    )}
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })()}
                 </>
               )}
 
@@ -666,14 +964,14 @@ export function ProfileDrawer({
               {activeHub === 'groceries' && (
                 <div>
                   <h3 className="text-[11px] font-bold uppercase tracking-wider text-neutral-500 px-1 mb-1.5">
-                    Groceries Details
+                    Instamart Details
                   </h3>
                   <div className="rounded-2xl bg-white border border-neutral-200/80 p-3.5 flex items-start gap-3 shadow-sm">
                     <span className="w-8 h-8 rounded-lg bg-orange-100 text-orange-700 flex items-center justify-center shrink-0">
                       <ShoppingBasket className="w-4 h-4" />
                     </span>
                     <div className="min-w-0 flex-1 text-xs text-neutral-600 space-y-1">
-                      <div className="text-sm font-semibold text-[#0B2323]">Grocery delivery contact</div>
+                      <div className="text-sm font-semibold text-[#0B2323]">Instamart delivery contact</div>
                       <div>{profile.phone || 'Add your phone number for shop coordination'}</div>
                     </div>
                   </div>
@@ -717,14 +1015,14 @@ export function ProfileDrawer({
               {activeHub === 'cab' && (
                 <div>
                   <h3 className="text-[11px] font-bold uppercase tracking-wider text-neutral-500 px-1 mb-1.5">
-                    Cab &amp; Auto Details
+                    Taxi Details
                   </h3>
                   <div className="rounded-2xl bg-white border border-neutral-200/80 p-3.5 flex items-start gap-3 shadow-sm">
                     <span className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
                       <Car className="w-4 h-4" />
                     </span>
                     <div className="min-w-0 flex-1 text-xs text-neutral-600 space-y-1">
-                      <div className="text-sm font-semibold text-[#0B2323]">Rider contact</div>
+                      <div className="text-sm font-semibold text-[#0B2323]">Passenger contact</div>
                       <div>{profile.phone || 'Add your phone number for driver callbacks'}</div>
                     </div>
                   </div>
@@ -1196,7 +1494,7 @@ export function ProfileDrawer({
               </div>
 
               <p className="text-[11px] text-neutral-500 px-1 leading-relaxed">
-                Saved once and shared across all Huda services (Pharmacy, Lab Tests, Groceries, Food, Courier, Rides &amp; Printing) for faster requests, lab reports, and delivery contact. Stored only on this device.
+                Saved once and shared across all Huda services (Medicals, Lab Tests, Instamart, Food, Courier, Taxi &amp; Printing) for faster requests, lab reports, and delivery contact. Stored only on this device.
               </p>
 
               <button
@@ -1320,12 +1618,12 @@ export function ProfileDrawer({
                     className="w-full px-3 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-[#0F8B8D] bg-white"
                   >
                     <option>General / App</option>
-                    <option>Pharmacy</option>
+                    <option>Medicals</option>
                     <option>Lab Tests</option>
-                    <option>Groceries</option>
+                    <option>Instamart</option>
                     <option>Food</option>
                     <option>Courier</option>
-                    <option>Rides</option>
+                    <option>Taxi</option>
                     <option>Printing</option>
                     <option>Partners</option>
                   </select>

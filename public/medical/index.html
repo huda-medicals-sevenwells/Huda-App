@@ -133,9 +133,96 @@
   .loc-open{ display:block; font-size:calc(11.5px*var(--ts,1)); line-height:1.4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:1px; }
   .loc-open i{ display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:5px; vertical-align:1px; background:#8FF0B8; }
   .loc-open.closed i{ background:#FFB4A8; }
-  .cart-hint{ margin-top:12px; padding:10px 14px; border-radius:12px; background:#E3F4F1; color:#0B2323; font-size:calc(13px*var(--ts,1)); line-height:1.45; border:1px solid rgba(11,91,93,0.25); }
+  .cart-hint{ margin-top:14px; padding:12px 14px; border-radius:14px; background:#F0FDFA; color:#0B2323; font-size:calc(13px*var(--ts,1)); line-height:1.45; border:1px solid #99F6E4; box-shadow:0 1px 3px rgba(0,0,0,0.04); }
   .cart-hint b{ color:#0B5B5D; }
-  .cart-hint small{ display:block; margin-top:3px; font-size:calc(11.5px*var(--ts,1)); color:#3F5A5A; }
+  .cart-hint small{ display:block; margin-top:3px; font-size:calc(11.5px*var(--ts,1)); color:#4B5563; }
+  .fd-prog-box{ display:flex; flex-direction:column; gap:8px; }
+  .fd-prog-head{ display:flex; justify-content:space-between; align-items:center; font-size:calc(12.5px*var(--ts,1)); font-weight:700; gap:8px; flex-wrap:wrap; }
+  .fd-prog-rem{ color:#047857; }
+  .fd-mrp{ font-size:calc(12px*var(--ts,1)); color:#0F766E; font-weight:700; white-space:nowrap; }
+  .fd-tag{ background:#CCFBF1; color:#0B5B5D; padding:2px 8px; border-radius:999px; font-size:calc(11px*var(--ts,1)); font-weight:800; }
+  .fd-tag.free{ background:#D1FAE5; color:#065F46; }
+  .fd-next-row{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:calc(12.5px*var(--ts,1)); color:#0B2323; font-weight:600; line-height:1.35; }
+  .fd-next-row b{ color:#0B5B5D; }
+  .fd-prog-bar{ width:100%; height:8px; background:#DCECEB; border-radius:999px; overflow:hidden; position:relative; }
+  .fd-fill{ height:100%; background:linear-gradient(90deg, #0F8B8D, #059669); border-radius:999px; transition:width 0.35s ease; }
+  .fd-fill.free{ background:linear-gradient(90deg, #059669, #047857); }
+  .fd-cur-line{ display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; font-size:calc(11px*var(--ts,1)); color:#4B5563; font-weight:600; }
+  .fd-cur-line strong{ color:#065F46; }
+  .fd-save-row{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:calc(11.5px*var(--ts,1)); font-weight:700; color:#065F46; background:#DCFCE7; border:1px solid #BBF7D0; padding:6px 10px; border-radius:10px; }
+  .fd-gen-tip{ font-size:calc(11.5px*var(--ts,1)); color:#1E3A8A; background:#EFF6FF; border:1px solid #BFDBFE; padding:7px 10px; border-radius:10px; line-height:1.35; font-weight:600; }
+  .fd-sub{ font-size:calc(11.5px*var(--ts,1)); color:#374151; line-height:1.35; }
+  .cpn-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; padding:10px 12px; border-radius:12px; background:#FFFFFF; border:1.5px dashed #0F8B8D; color:#0B2323; text-align:left; cursor:pointer; font-family:inherit; transition:background 0.15s ease; }
+  .cpn-row:active{ background:#E6F6F5; }
+  .cpn-row.ok{ border-style:solid; border-color:#059669; background:#ECFDF5; }
+  .cpn-row.warn{ border-style:solid; border-color:#D97706; background:#FFFBEB; }
+  .cpn-row-l{ display:flex; flex-direction:column; gap:2px; min-width:0; flex:1 1 auto; }
+  .cpn-row-t{ font-size:calc(12.5px*var(--ts,1)); font-weight:800; color:#0B5B5D; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+  .cpn-row.ok .cpn-row-t{ color:#065F46; }
+  .cpn-row.warn .cpn-row-t{ color:#92400E; }
+  .cpn-row-s{ font-size:calc(11px*var(--ts,1)); color:#4B5563; font-weight:500; line-height:1.3; }
+  .cpn-row-cta{ flex:0 0 auto; font-size:calc(11.5px*var(--ts,1)); font-weight:800; color:#FFFFFF; background:#0B5B5D; padding:6px 11px; border-radius:8px; white-space:nowrap; }
+  .cpn-row.ok .cpn-row-cta{ background:#059669; }
+  .cpn-row.warn .cpn-row-cta{ background:#D97706; }
+  #couponSheet{ z-index:160; }
+  #couponBox{ max-height:86vh; overflow-y:auto; }
+  .cpn-input-row{ display:flex; gap:8px; margin:10px 0 6px; }
+  .cpn-input-row input{ flex:1 1 auto; min-width:0; text-transform:uppercase; font-weight:700; letter-spacing:0.04em; }
+  .cpn-apply-top{ flex:0 0 auto; min-height:44px; padding:0 16px; border:none; border-radius:12px; background:var(--teal-deep); color:#FFFFFF; font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(13px*var(--ts,1)); cursor:pointer; }
+  .cpn-summary{ margin:10px 0 12px; padding:10px 12px; border-radius:12px; background:#F0FDFA; border:1px solid #99F6E4; }
+  .cpn-list{ display:flex; flex-direction:column; gap:10px; margin-top:8px; }
+  .cpn-card{ border:1.5px solid #D5E5E5; background:#FFFFFF; border-radius:14px; padding:12px; display:flex; flex-direction:column; gap:6px; }
+  .cpn-card.on{ border-color:#059669; background:#ECFDF5; }
+  .cpn-card.locked{ opacity:0.68; background:#F9FAFB; border-style:dashed; }
+  .cpn-card-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .cpn-code{ display:inline-block; padding:3px 9px; border-radius:7px; border:1.5px dashed #0B5B5D; background:#E6F6F5; color:#0B5B5D; font-family:'Poppins',sans-serif; font-weight:800; font-size:calc(12.5px*var(--ts,1)); letter-spacing:0.05em; }
+  .cpn-card.on .cpn-code{ border-color:#059669; background:#D1FAE5; color:#065F46; }
+  .cpn-card.locked .cpn-code{ border-color:#9CA3AF; background:#F3F4F6; color:#4B5563; }
+  .cpn-btn{ border:none; border-radius:9px; padding:6px 13px; font-family:'Poppins',sans-serif; font-weight:700; font-size:calc(12px*var(--ts,1)); cursor:pointer; background:#0B5B5D; color:#FFFFFF; white-space:nowrap; }
+  .cpn-btn.rm{ background:#FFFFFF; color:#B91C1C; border:1.5px solid #FCA5A5; }
+  .cpn-btn:disabled{ background:#D1D5DB; color:#4B5563; cursor:not-allowed; }
+  .cpn-title{ font-size:calc(13px*var(--ts,1)); font-weight:700; color:#0B2323; }
+  .cpn-desc{ font-size:calc(11.5px*var(--ts,1)); color:#4B5563; line-height:1.35; }
+  .cpn-meta{ font-size:calc(11px*var(--ts,1)); font-weight:700; color:#065F46; }
+  .cpn-card.locked .cpn-meta{ color:#92400E; }
+  .cpn-note{ margin:12px 0 6px; font-size:calc(11px*var(--ts,1)); color:#6B7280; line-height:1.4; }
+  html[data-theme="dark"] .cart-hint, html[data-theme="dark"] .cpn-summary{ background:#123030; border-color:#1F5A5B; color:#E8F4F4; }
+  html[data-theme="dark"] .fd-next-row, html[data-theme="dark"] .cpn-title, html[data-theme="dark"] .fd-sub{ color:#E2F2F2; }
+  html[data-theme="dark"] .fd-next-row b, html[data-theme="dark"] .cpn-row-t{ color:#7FD6D4; }
+  html[data-theme="dark"] .fd-cur-line, html[data-theme="dark"] .cpn-row-s, html[data-theme="dark"] .cpn-desc{ color:#A9C4C4; }
+  html[data-theme="dark"] .cpn-row, html[data-theme="dark"] .cpn-card{ background:#142828; border-color:#2D5959; color:#E8F4F4; }
+  html[data-theme="dark"] .cpn-row.ok, html[data-theme="dark"] .cpn-card.on{ background:#0E2E24; border-color:#10B981; }
+  html[data-theme="dark"] .cpn-card.locked{ background:#182424; border-color:#3B4D4D; }
+  .fd-pickup-msg{ display:flex; align-items:center; gap:6px; color:#0F766E; font-weight:600; font-size:calc(12.5px*var(--ts,1)); }
+  .rad-badge{ margin-top:6px; display:inline-flex; align-items:center; flex-wrap:wrap; gap:5px; padding:4px 9px; border-radius:999px; font-size:calc(11px*var(--ts,1)); font-weight:700; line-height:1.3; }
+  .rad-badge.ok{ background:#D1FAE5; color:#065F46; border:1px solid #A7F3D0; }
+  .rad-badge.warn{ background:#FEF3C7; color:#92400E; border:1px solid #FDE68A; }
+  .rad-badge.info{ background:#F3F4F6; color:#374151; border:1px solid #E5E7EB; }
+  .rad-switch{ border:none; background:#92400E; color:#fff; border-radius:999px; padding:2px 8px; font-size:calc(10.5px*var(--ts,1)); font-weight:700; cursor:pointer; }
+
+  /* Delivery slot & note styling */
+  .cart-slot{ margin-top:12px; }
+  .cart-slot label{ font-size:calc(12.5px*var(--ts,1)); font-weight:700; color:var(--ink); margin-bottom:6px; display:block; }
+  .cart-slot select{ width:100%; padding:10px 12px; border-radius:12px; border:1.5px solid var(--border-strong, #cbd5e1); background:var(--white); color:var(--ink); font-size:calc(13px*var(--ts,1)); font-weight:600; outline:none; transition:border-color 0.15s; }
+  .cart-slot select:focus{ border-color:#0F8B8D; }
+
+  /* Real-Time Order Stepper */
+  .od-stepper{ margin:12px 0 10px; display:flex; align-items:flex-start; justify-content:space-between; position:relative; }
+  .od-stepper::before{ content:''; position:absolute; top:12px; left:20px; right:20px; height:2px; background:#E5E7EB; z-index:1; }
+  .od-step{ position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; text-align:center; width:25%; }
+  .od-step-dot{ width:24px; height:24px; border-radius:50%; background:#F3F4F6; border:2px solid #D1D5DB; color:#9CA3AF; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; margin-bottom:4px; transition:all 0.2s; }
+  .od-step.done .od-step-dot{ background:#059669; border-color:#059669; color:#fff; }
+  .od-step.active .od-step-dot{ background:#0F8B8D; border-color:#0F8B8D; color:#fff; box-shadow:0 0 0 3px rgba(15,139,141,0.25); animation:pulseDot 2s infinite; }
+  .od-step-lbl{ font-size:calc(10.5px*var(--ts,1)); font-weight:600; color:#6B7280; line-height:1.2; }
+  .od-step.done .od-step-lbl{ color:#065F46; font-weight:700; }
+  .od-step.active .od-step-lbl{ color:#0F8B8D; font-weight:700; }
+  .od-note-box{ margin:10px 0 8px; padding:10px 12px; border-radius:12px; background:#F0FDF4; border:1px solid #BBF7D0; color:#065F46; }
+  .od-note-head{ display:flex; align-items:center; gap:6px; font-size:calc(11.5px*var(--ts,1)); font-weight:700; margin-bottom:2px; }
+  .od-note-dot{ width:7px; height:7px; border-radius:50%; background:#10B981; }
+  .od-note-msg{ font-size:calc(12px*var(--ts,1)); color:#047857; margin:0; line-height:1.4; }
+  .od-cust-note{ margin:6px 0 8px; font-size:calc(11.5px*var(--ts,1)); color:#4B5563; background:#F9FAFB; padding:6px 10px; border-radius:8px; border:1px dashed #D1D5DB; }
+  .od-cancel-banner{ margin:8px 0; padding:8px 12px; border-radius:10px; background:#FEE2E2; border:1px solid #FECACA; color:#B91C1C; font-weight:600; font-size:calc(12px*var(--ts,1)); display:flex; align-items:center; }
+  @keyframes pulseDot{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.1); } }
   .profile-btn:active{ background:rgba(255,255,255,0.3); }
   .profile-btn:focus-visible{ outline:2px solid #FFFFFF; outline-offset:2px; }
 
@@ -884,6 +971,8 @@
   #cartPage[data-step="2"] [data-step]:not([data-step="2"]),
   #cartPage[data-step="3"] [data-step]:not([data-step="3"]),
   #cartPage[data-step="4"] [data-step]:not([data-step="4"]){ display:none!important; }
+  #cartPage[data-step="1"][data-has="1"] #cartHint,
+  #cartPage[data-step="3"][data-has="1"] #cartHint{ display:block!important; }
   #cartPage:not([data-step="1"]) #cartStrip, #cartPage:not([data-step="1"]) #cartDock{ display:none!important; }
   .stp{ display:none; flex:0 0 auto; padding:10px 10px 8px; background:var(--white); border-bottom:1px solid rgba(11,35,35,0.1); }
   #cartPage[data-has="1"] .stp{ display:flex; }
@@ -1684,6 +1773,7 @@
   .pimg .ph{ font-size:calc(34px*var(--ts,1)); background:var(--surface-soft); color:var(--teal-deep); }
   .pimg .pform{ background:#FFFFFF; padding:8px; }
   .pimg .pform small{ left:6px; bottom:6px; font-size:calc(9.5px*var(--ts,1)); background:rgba(11,91,93,0.92); }
+  .pimg .pvar-b{ position:absolute; left:6px; bottom:6px; z-index:2; padding:2px 7px; border-radius:6px; background:rgba(11,91,93,0.92); color:#FFFFFF; font-family:'Inter',sans-serif; font-weight:700; font-size:calc(9.5px*var(--ts,1)); line-height:1.35; letter-spacing:0.01em; pointer-events:none; max-width:calc(100% - 12px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; box-shadow:0 1px 4px rgba(11,35,35,0.22); }
   .pheart{
     top:6px !important; right:6px !important; bottom:auto !important; left:auto !important;
     width:30px !important; height:30px !important; border-radius:50%;
@@ -2537,11 +2627,21 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
         <p class="lp-note" id="fuInfo" style="margin:8px 0 0"></p>
       </div>
       <div class="cart-addr" id="cartAddr" data-step="3"></div>
+      <div class="cart-slot" id="cartSlotBox" data-step="3">
+        <label class="fm-lbl" for="deliverySlot" style="margin-top:10px;">Choose convenient delivery time</label>
+        <select class="fm-input" id="deliverySlot" onchange="saveOrderSlot()">
+          <option value="Express (Within 30–45 mins)">⚡ Express (Within 30–45 mins)</option>
+          <option value="3:00 PM – 5:00 PM">🕒 3:00 PM – 5:00 PM</option>
+          <option value="5:00 PM – 7:00 PM">🕔 5:00 PM – 7:00 PM</option>
+          <option value="7:00 PM – 9:00 PM">🕖 7:00 PM – 9:00 PM</option>
+          <option value="9:00 PM – 11:30 PM">🕘 9:00 PM – 11:30 PM (Late evening)</option>
+        </select>
+      </div>
       <p class="lp-note" id="rxDelNote" data-step="3" style="display:none">Your cart has Rx (prescription) medicines. Upload your prescription photo right here in the app on the next step.</p>
       <label class="cart-remind" id="cartRemindBox" data-step="3" style="display:none"><input type="checkbox" id="cartRemind"><span>Remind me to refill these every month</span></label>
       <div class="cart-note" id="cartNoteBox" data-step="3" style="display:none">
-        <label class="fm-lbl" for="cartNote" style="margin-top:0">Anything else we should know? <span style="font-weight:500;">(optional)</span></label>
-        <textarea class="fm-input" id="cartNote" rows="2" maxlength="200" placeholder="e.g. deliver after 6 PM, call before delivery" oninput="saveOrderNote()"></textarea>
+        <label class="fm-lbl" for="cartNote" style="margin-top:0">Delivery note &amp; instructions <span style="font-weight:500;">(optional)</span></label>
+        <textarea class="fm-input" id="cartNote" rows="2" maxlength="200" placeholder="e.g. Ring bell twice, leave with security, call when outside" oninput="saveOrderNote()"></textarea>
       </div>
       <div class="mk-key" id="mkKey" data-step="1" style="display:none"></div>
       <div class="cart-hint" id="cartHint" data-step="3" style="display:none"></div>
@@ -2575,6 +2675,22 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     <p class="sh-sub">Review your order before sending it to Huda Medicals.</p>
     <div class="rv-card" id="cfBody"></div>
     <div class="cf-btns"><button type="button" class="stp-b" onclick="closeConfirm()">Edit</button><button type="button" class="stp-n send" onclick="cfSend()">Place Order in App</button></div>
+  </div>
+</div>
+
+<div class="sheet-bg" id="couponSheet" aria-hidden="true" onclick="if(event.target===this)closeCoupons()">
+  <div class="sheet" id="couponBox" role="dialog" aria-modal="true" aria-labelledby="cpnTitle" tabindex="-1">
+    <h2 class="sh-h" id="cpnTitle">Coupons &amp; Offers</h2>
+    <p class="sh-sub">Select an unlocked coupon and tap Apply to claim your discount on this order.</p>
+    <div class="cpn-input-row">
+      <input type="text" class="fm-input" id="cpnInput" maxlength="20" autocomplete="off" placeholder="Enter coupon code (e.g. HUDA15)" onkeydown="if(event.key==='Enter'){event.preventDefault();applyCouponFromInput();}">
+      <button type="button" class="cpn-apply-top" onclick="applyCouponFromInput()">Apply</button>
+    </div>
+    <div class="fm-err" id="cpnErr" role="alert"></div>
+    <div class="cpn-summary" id="cpnSummary"></div>
+    <div class="cpn-list" id="cpnList"></div>
+    <p class="cpn-note">Cashback is credited automatically once your order is marked delivered &amp; paid. Discounts apply only after applying a valid coupon code. Individual Rx medicine prices are confirmed by the pharmacist on your final bill.</p>
+    <button type="button" class="sh-cancel" onclick="closeCoupons()">Close</button>
   </div>
 </div>
 
@@ -3531,7 +3647,22 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     lab.textContent = 'Location'; ad.textContent = name;
     try { const ct = document.getElementById('clT'); if (ct) ct.textContent = none ? 'Add location' : (name === 'Current' ? 'Current location' : name); } catch (e) {}
     const lst = document.getElementById('locStripT'); if (lst) lst.innerHTML = none ? '<b>Add your delivery location</b>' : '<span class="ls-d">Delivering to</span> <b>' + escapeHTML(name === 'Current' ? 'current location' : name) + '</b>';
-    document.getElementById('cartAddr').innerHTML = '<div class="ca-t"><div class="ca-l">' + (none ? 'No delivery address yet' : 'Deliver to ' + escapeHTML(name === 'Current' ? 'current location' : name)) + '</div>' + (none || !sub ? '' : '<div class="ca-a">' + escapeHTML(sub) + '</div>') + '</div><button type="button" class="ca-c" onclick="changeAddr()">' + (none ? 'Add' : 'Change') + '</button>';
+    let radHTML = '';
+    if (!none) {
+      const coords = (useGps && capturedLocation) ? capturedLocation : (a && a.ll && isFinite(a.ll.lat) && isFinite(a.ll.lng) ? a.ll : null);
+      if (coords) {
+        const dist = haversineKm(SHOP_LAT, SHOP_LNG, coords.lat, coords.lng);
+        const distStr = dist.toFixed(2);
+        if (dist <= DELIVERY_RADIUS_KM) {
+          radHTML = '<div class="rad-badge ok">&#10003; Delivery available (~' + distStr + ' km &middot; within ' + DELIVERY_RADIUS_KM + ' km radius)</div>';
+        } else {
+          radHTML = '<div class="rad-badge warn">&#9888; Outside ' + DELIVERY_RADIUS_KM + ' km radius (~' + distStr + ' km away) <button type="button" class="rad-switch" onclick="setFulfil(\'pickup\')">Switch to FREE Pickup</button></div>';
+        }
+      } else {
+        radHTML = '<div class="rad-badge info">&#128205; Share GPS pin to confirm ' + DELIVERY_RADIUS_KM + ' km Seven Wells delivery radius</div>';
+      }
+    }
+    document.getElementById('cartAddr').innerHTML = '<div class="ca-t"><div class="ca-l">' + (none ? 'No delivery address yet' : 'Deliver to ' + escapeHTML(name === 'Current' ? 'current location' : name)) + '</div>' + (none || !sub ? '' : '<div class="ca-a">' + escapeHTML(sub) + '</div>') + radHTML + '</div><button type="button" class="ca-c" onclick="changeAddr()">' + (none ? 'Add' : 'Change') + '</button>';
   }
   function renderLoc(){ renderHeader(); if (locOpen) renderPage(); if (cartOpen && typeof paintSteps === 'function') { try { paintSteps(); } catch (e) {} } }
 
@@ -3625,7 +3756,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     document.body.classList.toggle('pg-open', !!on);
     if (on) { document.body.classList.remove('cat-hide', 'scr-down'); try { fabClose(); } catch (e) {} }
     Array.prototype.forEach.call(document.body.children, function(el){
-      if (el.id === 'botNav' || el.id === 'reorderPage' || el.id === 'catsPage' || el.id === 'locPage' || el.id === 'cartPage' || el.id === 'favPage' || el.id === 'profilePage' || el.id === 'ordersPage' || el.id === 'notifPage' || el.id === 'waPop' || el.id === 'posterOv' || el.id === 'cfOv' || el.id === 'cfSheet' || el.id === 'fabCol' || el.id === 'fabMore' || el.id === 'topSrch' || el.id === 'listSheet' || el.id === 'hrtSheet' || el.id === 'ptSheet' || el.id === 'peSheet' || el.id === 'tcOv' || el.id === 'genOv' || el.id === 'toast' || el.tagName === 'SCRIPT') return;
+      if (el.id === 'botNav' || el.id === 'reorderPage' || el.id === 'catsPage' || el.id === 'locPage' || el.id === 'cartPage' || el.id === 'favPage' || el.id === 'profilePage' || el.id === 'ordersPage' || el.id === 'notifPage' || el.id === 'waPop' || el.id === 'posterOv' || el.id === 'cfOv' || el.id === 'cfSheet' || el.id === 'couponSheet' || el.id === 'fabCol' || el.id === 'fabMore' || el.id === 'topSrch' || el.id === 'listSheet' || el.id === 'hrtSheet' || el.id === 'ptSheet' || el.id === 'peSheet' || el.id === 'tcOv' || el.id === 'genOv' || el.id === 'toast' || el.tagName === 'SCRIPT') return;
       if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert');
     });
     document.body.style.overflow = on ? 'hidden' : '';
@@ -3783,20 +3914,259 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   function cartSaveSel(){ const sel = items.filter(x => cartSel.has(x)); if (sel.length) openSave(sel); }
   function changeQty(i, d){ const it = items[i]; if (!it) return; if (d < 0 && (it.qty || 1) <= 1) { cartDelItems([it]); return; } it.qty = Math.min(99, Math.max(1, (it.qty || 1) + d)); render(); }
   function changeAddr(){ openLoc(); }
-  // Delivery note on the Cart page (Dec 1): free above Rs 1,000, Rs 30 below, minimum order Rs 500, only these areas. Price lines use reference prices (items without one are not counted) and show only when SHOW_PRICES is true.
-  const MIN_ORDER = 500, FREE_DELIVERY = 1000, DELIVERY_FEE = 30;
+  // Standard delivery fee: flat Rs 10 within 1.5 km of Seven Wells (counter pickup FREE).
+  // Apollo-style discount & cashback meter based on total cart MRP value:
+  //   <= Rs 1,000 : 10% off + 2% cashback
+  //   1,001-1,500 : 15% off + 2% cashback
+  //   > Rs 1,500  : 18% off + 2% cashback
+  //   Genuine generics: up to 36% off + 4% cashback
+  const MIN_ORDER = 0, DELIVERY_FEE = 10;
+  const SHOP_LAT = 13.0932, SHOP_LNG = 80.2884, DELIVERY_RADIUS_KM = 1.5;
+  const SLOT_KEY = 'huda_delivery_slot_v1';
+  const COUPON_KEY = 'huda_coupon_v1';
+  const COUPONS = [
+    { code: 'HUDA10', minMrp: 0, offPct: 10, cbPct: 2, genericOnly: false, title: '10% off + 2% cashback', desc: 'On any branded medicine order. Others give only 10% off below \u20b91,000.' },
+    { code: 'HUDA15', minMrp: 1001, offPct: 15, cbPct: 2, genericOnly: false, title: '15% off + 2% cashback', desc: 'Unlocks when your Cart MRP is \u20b91,001 or above.' },
+    { code: 'HUDA18', minMrp: 1501, offPct: 18, cbPct: 2, genericOnly: false, title: '18% off + 2% cashback', desc: 'Best branded offer on Cart MRP of \u20b91,501 or above.' },
+    { code: 'GEN36', minMrp: 0, offPct: 36, cbPct: 4, genericOnly: true, title: 'Up to 36% off + 4% cashback', desc: 'For genuine generic alternatives (Cipla, Intas, Leeford, Elder & more). Pharmacist applies on eligible generics.' }
+  ];
+  function haversineKm(lat1, lng1, lat2, lng2){
+    const toRad = function(d){ return d * Math.PI / 180; };
+    const R = 6371, dLat = toRad(lat2 - lat1), dLng = toRad(lng2 - lng1);
+    const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+  function getCartDiscountInfo(mrpTotal){
+    const m = Math.max(0, Math.round(Number(mrpTotal) || 0));
+    if (m >= 1501) {
+      return { mrp: m, offPct: 18, cbPct: 2, code: 'HUDA18', tierMin: 1501, nextAt: null, nextOff: null, nextCb: null, nextCode: null, rem: 0, barPct: 100, estOff: Math.round(m * 0.18), estCb: Math.round(m * 0.02) };
+    }
+    if (m >= 1001) {
+      return { mrp: m, offPct: 15, cbPct: 2, code: 'HUDA15', tierMin: 1001, nextAt: 1501, nextOff: 18, nextCb: 2, nextCode: 'HUDA18', rem: 1501 - m, barPct: Math.min(100, Math.max(8, Math.round(((m - 1000) / 501) * 100))), estOff: Math.round(m * 0.15), estCb: Math.round(m * 0.02) };
+    }
+    return { mrp: m, offPct: 10, cbPct: 2, code: 'HUDA10', tierMin: 0, nextAt: 1001, nextOff: 15, nextCb: 2, nextCode: 'HUDA15', rem: 1001 - m, barPct: Math.min(100, Math.max(4, Math.round((m / 1001) * 100))), estOff: Math.round(m * 0.10), estCb: Math.round(m * 0.02) };
+  }
+  function getCartMrpTotal(){
+    let total = 0;
+    items.forEach(function(it){
+      let p = Number(it.mrp || it.p || 0);
+      if (!p && it.shopId) {
+        const prod = shopProducts.find(x => x.id === it.shopId);
+        if (prod) p = Number((it.size && prod.mrps && prod.mrps[it.size]) || prod.mrp || prod._p || 0);
+      }
+      total += (p > 0 ? p : 0) * (it.qty || 1);
+    });
+    return Math.round(total);
+  }
+  function getSavedCouponCode(){
+    try { return String(window.localStorage.getItem(COUPON_KEY) || '').trim().toUpperCase(); } catch (e) { return ''; }
+  }
+  function setCouponCode(code){
+    const c = String(code || '').trim().toUpperCase();
+    try {
+      if (c) window.localStorage.setItem(COUPON_KEY, c);
+      else window.localStorage.removeItem(COUPON_KEY);
+    } catch (e) {}
+    try { cartHint(); } catch (e) {}
+    try { paintReview(); } catch (e) {}
+    try { paintCoupons(); } catch (e) {}
+  }
+  function getAppliedCouponState(mrpTotal){
+    const m = Math.max(0, Math.round(Number(mrpTotal) || 0));
+    const code = getSavedCouponCode();
+    if (!code) return { code: '', applied: null, valid: false, shortfall: 0, estOff: 0, estCb: 0 };
+    const found = COUPONS.find(function(x){ return x.code === code; });
+    if (!found) return { code: '', applied: null, valid: false, shortfall: 0, estOff: 0, estCb: 0 };
+    if (m < found.minMrp) {
+      return { code: found.code, applied: found, valid: false, shortfall: found.minMrp - m, estOff: 0, estCb: 0 };
+    }
+    return {
+      code: found.code,
+      applied: found,
+      valid: true,
+      shortfall: 0,
+      estOff: found.genericOnly ? 0 : Math.round(m * (found.offPct / 100)),
+      estCb: found.genericOnly ? 0 : Math.round(m * (found.cbPct / 100))
+    };
+  }
+  function openCoupons(){
+    const err = document.getElementById('cpnErr'); if (err) err.textContent = '';
+    const inp = document.getElementById('cpnInput'); if (inp) inp.value = '';
+    paintCoupons();
+    const o = document.getElementById('couponSheet');
+    if (o) { o.classList.add('on'); o.setAttribute('aria-hidden', 'false'); }
+    try { document.getElementById('couponBox').focus(); } catch (e) {}
+  }
+  function closeCoupons(){
+    const o = document.getElementById('couponSheet');
+    if (o) { o.classList.remove('on'); o.setAttribute('aria-hidden', 'true'); }
+  }
+  function applyCouponFromInput(){
+    const inp = document.getElementById('cpnInput'), err = document.getElementById('cpnErr');
+    const code = String((inp && inp.value) || '').trim().toUpperCase();
+    if (!code) { if (err) err.textContent = 'Enter a coupon code first.'; return; }
+    const found = COUPONS.find(function(x){ return x.code === code; });
+    if (!found) { if (err) err.textContent = 'Invalid coupon code. Try HUDA10, HUDA15, HUDA18 or GEN36.'; return; }
+    const m = getCartMrpTotal();
+    if (m < found.minMrp) {
+      if (err) err.textContent = 'Add \u20b9' + (found.minMrp - m).toLocaleString('en-IN') + ' more Cart MRP to unlock ' + found.code + '.';
+      return;
+    }
+    if (err) err.textContent = '';
+    if (inp) inp.value = '';
+    setCouponCode(found.code);
+    toast(found.code + ' applied!');
+    closeCoupons();
+  }
+  function applyCouponCard(code){
+    const found = COUPONS.find(function(x){ return x.code === code; });
+    const err = document.getElementById('cpnErr');
+    if (!found) return;
+    const m = getCartMrpTotal();
+    if (m < found.minMrp) {
+      if (err) err.textContent = 'Add \u20b9' + (found.minMrp - m).toLocaleString('en-IN') + ' more Cart MRP to unlock ' + found.code + '.';
+      return;
+    }
+    if (err) err.textContent = '';
+    setCouponCode(found.code);
+    toast(found.code + ' applied!');
+    closeCoupons();
+  }
+  function removeCoupon(){
+    setCouponCode('');
+    toast('Coupon removed');
+  }
+  function paintCoupons(){
+    const sum = document.getElementById('cpnSummary'), list = document.getElementById('cpnList');
+    if (!sum || !list) return;
+    const total = getCartMrpTotal();
+    const d = getCartDiscountInfo(total);
+    const cs = getAppliedCouponState(total);
+    let sh = '<div class="fd-prog-box">';
+    sh += '<div class="fd-prog-head"><span class="fd-tag' + (!d.nextAt ? ' free' : '') + '">' + (d.nextAt ? ('Eligible: ' + d.offPct + '% OFF + ' + d.cbPct + '% CB') : 'Top tier unlocked!') + '</span><span class="fd-mrp">Cart MRP: <b>&#8377;' + total.toLocaleString('en-IN') + '</b></span></div>';
+    if (d.nextAt) {
+      sh += '<div class="fd-next-row"><span>Add <b>&#8377;' + d.rem.toLocaleString('en-IN') + '</b> more to unlock <b>' + d.nextOff + '% off + ' + d.nextCb + '% cashback</b></span></div>';
+    } else {
+      sh += '<div class="fd-next-row"><span><b>18% off + 2% cashback</b> unlocked with <b>HUDA18</b>!</span></div>';
+    }
+    sh += '<div class="fd-prog-bar"><div class="fd-fill' + (!d.nextAt ? ' free' : '') + '" style="width:' + d.barPct + '%"></div></div>';
+    sh += '</div>';
+    sum.innerHTML = sh;
+    list.innerHTML = COUPONS.map(function(c){
+      const unlocked = total >= c.minMrp;
+      const isApplied = cs.code === c.code && cs.valid;
+      const isPaused = cs.code === c.code && !cs.valid;
+      const estOff = c.genericOnly ? 0 : Math.round(total * (c.offPct / 100));
+      const estCb = c.genericOnly ? 0 : Math.round(total * (c.cbPct / 100));
+      let btn = '';
+      if (isApplied) btn = '<button type="button" class="cpn-btn rm" onclick="removeCoupon()">Remove</button>';
+      else if (unlocked) btn = '<button type="button" class="cpn-btn" onclick="applyCouponCard(\'' + c.code + '\')">Apply</button>';
+      else btn = '<button type="button" class="cpn-btn" disabled>Locked</button>';
+      let meta = '';
+      if (isApplied) meta = '&#10003; Applied' + (c.genericOnly ? ' &middot; Up to 36% off + 4% CB on generics' : (total > 0 ? ' &middot; Est. &#8377;' + estOff.toLocaleString('en-IN') + ' off + &#8377;' + estCb.toLocaleString('en-IN') + ' cashback' : ''));
+      else if (isPaused) meta = 'Add &#8377;' + (c.minMrp - total).toLocaleString('en-IN') + ' more MRP to reactivate';
+      else if (!unlocked) meta = 'Add &#8377;' + (c.minMrp - total).toLocaleString('en-IN') + ' more MRP to unlock';
+      else if (c.genericOnly) meta = 'Available for genuine generic switches';
+      else if (total > 0) meta = 'Est. savings: &#8377;' + estOff.toLocaleString('en-IN') + ' off + &#8377;' + estCb.toLocaleString('en-IN') + ' cashback';
+      else meta = 'Valid on any branded medicine order';
+      return '<div class="cpn-card' + (isApplied ? ' on' : (!unlocked ? ' locked' : '')) + '">'
+        + '<div class="cpn-card-top"><span class="cpn-code">' + c.code + '</span>' + btn + '</div>'
+        + '<div class="cpn-title">' + c.title + '</div>'
+        + '<div class="cpn-desc">' + c.desc + '</div>'
+        + '<div class="cpn-meta">' + meta + '</div>'
+        + '</div>';
+    }).join('');
+  }
+  function saveOrderSlot(){
+    try {
+      const el = document.getElementById('deliverySlot');
+      if (el) window.localStorage.setItem(SLOT_KEY, el.value);
+    } catch(e){}
+    try { paintReview(); } catch(e){}
+  }
+  function getOrderSlot(){
+    try { return window.localStorage.getItem(SLOT_KEY) || 'Express (Within 30–45 mins)'; } catch(e){ return 'Express (Within 30–45 mins)'; }
+  }
+  function saveRefillRecord(itms, patient){
+    try {
+      const list = JSON.parse(window.localStorage.getItem('huda_refills_v1') || '[]');
+      const nextDueMs = Date.now() + 30 * 24 * 60 * 60 * 1000;
+      const rec = {
+        id: 'ref_' + Date.now().toString(36),
+        patient: patient || '',
+        items: itms.map(x => ({ name: x.name, qty: x.qty || 1, pack: x.pack || '', shopId: x.shopId || '', p: x.p || 0 })),
+        createdAtMs: Date.now(),
+        nextDueMs: nextDueMs,
+        intervalDays: 30,
+        active: true
+      };
+      list.unshift(rec);
+      if (list.length > 25) list.length = 25;
+      window.localStorage.setItem('huda_refills_v1', JSON.stringify(list));
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'huda-refills-updated', refills: list }, hubOrigin());
+      }
+    } catch(e){}
+  }
   function cartHint(){
     const el = document.getElementById('cartHint');
     if (!el) return;
-    if (!items.length || getFulfil() === 'pickup') { el.style.display = 'none'; return; }
-    let total = 0;
-    items.forEach(function(it){ if (it.p > 0) total += it.p * (it.qty || 1); });
-    if (!(SHOW_PRICES && total > 0)) { el.style.display = 'none'; return; }
-    let h = '';
-    if (total < MIN_ORDER) h = 'Add <b>' + fmt(Math.ceil(MIN_ORDER - total)) + '</b> more to reach the minimum for home delivery.';
-    else if (total < FREE_DELIVERY) h = 'Add <b>' + fmt(Math.ceil(FREE_DELIVERY - total)) + '</b> more for free delivery.';
-    else h = 'Your order gets <b>free delivery</b>.';
-    h += '<small>Based on reference prices. We confirm the final bill on WhatsApp.</small>';
+    if (!items.length) { el.style.display = 'none'; return; }
+    const pk = getFulfil() === 'pickup';
+    const total = getCartMrpTotal();
+    const d = getCartDiscountInfo(total);
+    const cs = getAppliedCouponState(total);
+    const hasGeneric = items.some(function(it){ return !!it.swFrom; });
+    let h = '<div class="fd-prog-box">';
+    h += '<div class="fd-prog-head">'
+      + '<span class="fd-tag' + (!d.nextAt ? ' free' : '') + '">' + (cs.valid ? (cs.code + ' Applied') : ('Current: ' + d.offPct + '% + ' + d.cbPct + '% CB')) + '</span>'
+      + '<span class="fd-mrp">Cart MRP: <b>&#8377;' + total.toLocaleString('en-IN') + '</b></span>'
+      + '</div>';
+    if (d.nextAt) {
+      h += '<div class="fd-next-row"><span>Add <b>&#8377;' + d.rem.toLocaleString('en-IN') + '</b> more to unlock <b>' + d.nextOff + '% off + ' + d.nextCb + '% cashback</b></span></div>';
+    } else {
+      h += '<div class="fd-next-row"><span>&#127881; <b>18% off + 2% cashback</b> tier unlocked!</span></div>';
+    }
+    h += '<div class="fd-prog-bar"><div class="fd-fill' + (!d.nextAt ? ' free' : '') + '" style="width:' + d.barPct + '%"></div></div>';
+    h += '<div class="fd-cur-line">'
+      + (d.nextAt
+        ? '<span>Eligible now: <strong>' + d.offPct + '% off + ' + d.cbPct + '% cashback</strong></span><span>Code: <b>' + d.code + '</b></span>'
+        : '<span>Top branded tier unlocked</span><span>Code: <b>HUDA18</b></span>')
+      + '</div>';
+    if (cs.valid && cs.applied) {
+      h += '<button type="button" class="cpn-row ok" onclick="openCoupons()">'
+        + '<span class="cpn-row-l">'
+        + '<span class="cpn-row-t">&#10003; ' + cs.code + ' applied &middot; ' + (cs.applied.genericOnly ? 'Up to 36% off + 4% CB' : (cs.applied.offPct + '% off + ' + cs.applied.cbPct + '% CB')) + '</span>'
+        + '<span class="cpn-row-s">' + (cs.applied.genericOnly ? 'Applies on eligible genuine generics' : (total > 0 ? 'Est. &#8377;' + cs.estOff.toLocaleString('en-IN') + ' off + &#8377;' + cs.estCb.toLocaleString('en-IN') + ' cashback (when delivered &amp; paid)' : 'Discount active on final bill')) + '</span>'
+        + '</span>'
+        + '<span class="cpn-row-cta">Change</span>'
+        + '</button>';
+    } else if (cs.applied && !cs.valid) {
+      h += '<button type="button" class="cpn-row warn" onclick="openCoupons()">'
+        + '<span class="cpn-row-l">'
+        + '<span class="cpn-row-t">' + cs.code + ' paused &middot; Add &#8377;' + cs.shortfall.toLocaleString('en-IN') + ' more</span>'
+        + '<span class="cpn-row-s">Switch to ' + d.code + ' now to get ' + d.offPct + '% off + ' + d.cbPct + '% cashback.</span>'
+        + '</span>'
+        + '<span class="cpn-row-cta">Change</span>'
+        + '</button>';
+    } else {
+      h += '<button type="button" class="cpn-row" onclick="openCoupons()">'
+        + '<span class="cpn-row-l">'
+        + '<span class="cpn-row-t">&#127991;&#65039; Apply coupon to get discount</span>'
+        + '<span class="cpn-row-s">Tap to open Coupons &amp; apply <b>' + d.code + '</b> for ' + d.offPct + '% off + ' + d.cbPct + '% cashback</span>'
+        + '</span>'
+        + '<span class="cpn-row-cta">Apply &rarr;</span>'
+        + '</button>';
+    }
+    if (hasGeneric) {
+      h += '<div class="fd-gen-tip">&#10003; Genuine generic selected! Apply <b>GEN36</b> for up to <b>36% off + 4% cashback</b> on eligible generics.</div>';
+    }
+    h += '<div class="fd-sub">'
+      + (pk
+        ? '&#128717;&#65039; Counter pickup at Seven Wells is <b>always FREE</b>.'
+        : '&#128666; Standard delivery fee: <b>&#8377;' + DELIVERY_FEE + '</b> (within ' + DELIVERY_RADIUS_KM + ' km of Seven Wells).')
+      + '</div>';
+    h += '</div>';
     el.innerHTML = h;
     el.style.display = '';
   }
@@ -3897,6 +4267,9 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     const on = String(document.getElementById('cartNote').value || '').replace(/\s+/g, ' ').trim().slice(0, 240);
     const pickup = getFulfil() === 'pickup';
     const refillMonthly = !!document.getElementById('cartRemind').checked;
+    const slotEl = document.getElementById('deliverySlot');
+    const chosenSlot = (!pickup && slotEl) ? slotEl.value : '';
+    const combinedNotes = [chosenSlot ? ('Time Slot: ' + chosenSlot) : '', on ? ('Note: ' + on) : ''].filter(Boolean).join(' | ').slice(0, 280);
     const oi = getInfo(), sp = selPerson(), hasRx = cartHasRx();
     const dest = chosenAddr();
     let addressLabel = '', addressText = '', addressMapUrl = '';
@@ -3919,6 +4292,9 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       if (it.pack) line += ' [' + String(it.pack).trim() + ']';
       return line.slice(0, 180);
     });
+    const mrpNow = getCartMrpTotal();
+    const csNow = getAppliedCouponState(mrpNow);
+    const couponLabel = csNow.valid && csNow.applied ? (csNow.code + ' (' + csNow.applied.title + ')') : '';
     const orderPayload = {
       localOrderNo: rno,
       itemsSummaryLines: itemsSummaryLines,
@@ -3930,17 +4306,22 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       patientName: sp ? sp.name : '',
       patientMeta: sp ? personSub(sp) : ageSex(profile.age, profile.sex),
       doctorName: (oi.doc && hasRx) ? oi.doc : '',
-      notes: on,
+      notes: combinedNotes,
       refillMonthly: refillMonthly,
       rxNeeded: hasRx,
       rxHow: hasRx ? (rxHow || (attachedRx ? 'app' : (pickup ? 'store' : 'app'))) : 'none',
       rxFileId: attachedRx ? attachedRx.rxFileId : '',
       rxFileName: attachedRx ? attachedRx.rxFileName : '',
+      couponCode: (csNow.valid && csNow.code) ? csNow.code : '',
+      couponSummary: couponLabel,
       redeemRequested: !!(cbRedeemOn && syncedCustomer && syncedCustomer.cashbackBalance > 0),
     };
 
     const finishSuccess = (displayNo) => {
       logOrder(items, displayNo || rno); saveOrder(items);
+      if (refillMonthly) {
+        saveRefillRecord(items, sp ? sp.name : profile.name);
+      }
       renderLists();
       items.length = 0;
       attachedRx = null; cbRedeemOn = false; rxHow = '';
@@ -3978,7 +4359,20 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     // Standalone fallback when opened outside Huda Hub
     const out = ['*Medicine request #' + rno + '*', ''];
     itemsSummaryLines.forEach(l => out.push(l));
-    if (on) out.push('', '_Note: ' + on + '_');
+    const mrpTot = getCartMrpTotal();
+    const dInfo = getCartDiscountInfo(mrpTot);
+    const csWa = getAppliedCouponState(mrpTot);
+    const dFee = pickup ? 0 : DELIVERY_FEE;
+    out.push('', '*Cart MRP Total:* ₹' + mrpTot);
+    if (csWa.valid && csWa.applied) {
+      out.push('*Coupon Applied:* ' + csWa.code + ' — ' + csWa.applied.title);
+    } else {
+      out.push('*Coupon Applied:* None (Eligible for ' + dInfo.code + ' — ' + dInfo.offPct + '% off + ' + dInfo.cbPct + '% cashback)');
+    }
+    out.push('*Delivery Charge:* ' + (pickup ? 'FREE (Store Pickup)' : '₹' + dFee + ' (Standard within 1.5 km)'));
+    if (chosenSlot) out.push('*Delivery Slot:* ' + chosenSlot);
+    if (on) out.push('*Delivery Note:* ' + on);
+    if (refillMonthly) out.push('*Refill:* Remind every month');
     out.push('', '*Order type:* ' + (pickup ? 'Pick up at shop' : 'Home delivery'));
     if (addressText) out.push('*Address:* ' + addressText + (addressMapUrl ? '\n' + addressMapUrl : ''));
     window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(out.join('\n')), '_blank', 'noopener');
@@ -3991,73 +4385,86 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
 
   // ---- Quick add shop: products come from shop-products.json with instant embedded fallback ----
   const ICON_ALL = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2.2"/><path d="M17.5 3.8l3.6 6.2h-7.2z"/><circle cx="7" cy="17" r="3.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="2.2"/></svg>';
-  const SHOP_CATS = [['Fever','\uD83C\uDF21\uFE0F'],['Pain relief','\uD83D\uDCAA'],['Cold & cough','\uD83E\uDD27'],['Digestion','\uD83C\uDF4B'],['Vitamins & energy','\u26A1'],['First aid','\uD83E\uDE79'],['Skin care','\uD83E\uDDF4'],['Eye, ear & mouth','\uD83D\uDC41\uFE0F'],['Baby care','\uD83D\uDC76'],['Daily needs','\uD83D\uDED2'],['Medical supplies','\uD83E\uDE7A']];
+  const SHOP_CATS = [['Fever','\uD83C\uDF21\uFE0F'],['Pain relief','\uD83D\uDCAA'],['Cold & cough','\uD83E\uDD27'],['Digestion','\uD83C\uDF4B'],['Vitamins & energy','\u26A1'],['Oral care','\uD83E\uDEA5'],['First aid','\uD83E\uDE79'],['Skin care','\uD83E\uDDF4'],['Eye, ear & mouth','\uD83D\uDC41\uFE0F'],['Ayurveda & herbal','\uD83C\uDF3F'],["Women's care",'\uD83C\uDF38'],['Baby care','\uD83D\uDC76'],['Daily needs','\uD83D\uDED2'],['Medical supplies','\uD83E\uDE7A']];
   const SHOP_PRODUCTS_FALLBACK = [
-    {"id":"dolo-650","name":"Dolo","cat":"Fever","ref":"Dolo 650mg","freq":true,"forms":[{"f":"Tablet","sizes":["500 mg","650 mg","1000 mg"],"def":"650 mg"},{"f":"Syrup","sizes":["60 ml"]}]},
-    {"id":"calpol-650","name":"Calpol","cat":"Fever","ref":"Calpol 650mg","freq":true,"forms":[{"f":"Tablet","sizes":["500 mg","650 mg"],"def":"650 mg"},{"f":"Syrup","sizes":["60 ml"]}]},
-    {"id":"crocin-650","name":"Crocin","cat":"Fever","ref":"Crocin 650mg","sizes":["500 mg","650 mg","1000 mg"],"def":"650 mg"},
-    {"id":"calpol-drops","name":"Calpol Drops 15 ml","cat":"Fever","ref":"Calpol Drops 15ml"},
-    {"id":"dr-morepen-thermometer","name":"Dr Morepen Digital Thermometer","cat":"Fever","ref":"","fmcg":true},
-    {"id":"volini-gel-30","name":"Volini Gel","cat":"Pain relief","ref":"Volini Gel 30gm","sizes":["10 g","15 g","30 g","50 g","75 g","100 g"],"def":"30 g"},
-    {"id":"moov-30","name":"Moov","cat":"Pain relief","ref":"Moov 30gm","sizes":["10 g","20 g","30 g","50 g","75 g"],"def":"30 g"},
-    {"id":"zandu-balm-30","name":"Zandu Balm","cat":"Pain relief","ref":"Zandu Balm 30gm","sizes":["10 g","30 g","50 g"],"def":"30 g"},
-    {"id":"iodex-balm","name":"Iodex Balm","cat":"Pain relief","ref":"","sizes":["8 g","16 g","40 g"],"def":"16 g"},
-    {"id":"volini-spray","name":"Volini Spray","cat":"Pain relief","ref":"","sizes":["15 g","35 g","60 g"],"def":"35 g"},
-    {"id":"knee-cap","name":"Knee Cap","cat":"Pain relief","ref":"","sizes":["S","M","L","XL"],"def":"M","fmcg":true},
-    {"id":"karvol-plus","name":"Karvol Plus","cat":"Cold & cough","ref":"Karvol Plus","freq":true},
-    {"id":"strepsils-orange","name":"Strepsils Orange","cat":"Cold & cough","ref":"Strepsils (Orange)"},
-    {"id":"vicks-vaporub","name":"Vicks VapoRub","cat":"Cold & cough","ref":"","sizes":["5 g","10 g","25 g","50 g","110 g"],"def":"25 g"},
-    {"id":"vicks-inhaler","name":"Vicks Inhaler","cat":"Cold & cough","ref":"Vicks Inhaler"},
-    {"id":"betadine-gargle","name":"Betadine Gargle","cat":"Cold & cough","ref":"","sizes":["50 ml","100 ml"],"def":"50 ml"},
-    {"id":"nasivion-saline-spray","name":"Nasivion Saline Nasal Spray","cat":"Cold & cough","ref":""},
-    {"id":"eno-lemon","name":"Eno Lemon Sachet","cat":"Digestion","ref":"Eno Lemon Sachet","freq":true},
-    {"id":"digene-gel-mint","name":"Digene Gel Mint","cat":"Digestion","ref":"Digene Gel (Mint) 200ml","freq":true,"sizes":["200 ml","450 ml"],"def":"200 ml"},
-    {"id":"gelusil-mps","name":"Gelusil MPS","cat":"Digestion","ref":"Gelusil MPS Tab","forms":[{"f":"Tablet","sizes":[]},{"f":"Liquid","sizes":["200 ml","400 ml"]}]},
-    {"id":"hajmola-130","name":"Hajmola","cat":"Digestion","ref":"Hajmola 130's","sizes":["50's","130's"],"def":"130's"},
-    {"id":"electral-orange","name":"Electral ORS Orange","cat":"Digestion","ref":"Electral 21.8gm Orange","forms":[{"f":"Powder","sizes":["4.4 g","21.8 g"],"def":"21.8 g"},{"f":"Liquid","sizes":["200 ml"]}]},
-    {"id":"pudin-hara-pearls","name":"Pudin Hara Pearls","cat":"Digestion","ref":"Pudin Hara Pearls (Dabur)"},
-    {"id":"cremaffin-mixed-fruit-sf","name":"Cremaffin Mixed Fruit Sugar-Free","cat":"Digestion","ref":"","sizes":["100 ml","170 ml"],"def":"100 ml"},
-    {"id":"glucon-d-orange","name":"Glucon-D Orange","cat":"Vitamins & energy","ref":"Glucon D 22gm Orange","sizes":["22 g","125 g","200 g","450 g","1 kg"],"def":"22 g","fmcg":true},
-    {"id":"zincovit-tabs","name":"Zincovit","cat":"Vitamins & energy","ref":"Zincovit Tabs","forms":[{"f":"Tablet","sizes":[]},{"f":"Syrup","sizes":["200 ml"]},{"f":"Drops","sizes":["15 ml"]}]},
-    {"id":"revital-30","name":"Revital","cat":"Vitamins & energy","ref":"Revital 30's","sizes":["30's","60's"],"def":"30's"},
-    {"id":"becosules-capsules","name":"Becosules Capsules","cat":"Vitamins & energy","ref":"Becosules"},
-    {"id":"limcee-orange-500","name":"Limcee Orange 500 mg","cat":"Vitamins & energy","ref":"Limcee"},
-    {"id":"neurobion-forte","name":"Neurobion Forte","cat":"Vitamins & energy","ref":"Neurobion Forte"},
-    {"id":"evion-400","name":"Evion","cat":"Vitamins & energy","ref":"Evion 400mg","sizes":["200 mg","400 mg","600 mg"],"def":"400 mg"},
-    {"id":"shelcal-500","name":"Shelcal","cat":"Vitamins & energy","ref":"Shelcal 500mg","sizes":["250 mg","500 mg"],"def":"500 mg"},
-    {"id":"supradyn-daily","name":"Supradyn Daily","cat":"Vitamins & energy","ref":"Supradyn"},
-    {"id":"dettol-125","name":"Dettol","cat":"First aid","ref":"Dettol 125ml","sizes":["60 ml","125 ml","250 ml","550 ml","1 L"],"def":"125 ml"},
-    {"id":"savlon-200","name":"Savlon","cat":"First aid","ref":"Savlon 200ml","sizes":["50 ml","100 ml","200 ml","500 ml","1 L"],"def":"200 ml"},
-    {"id":"betadine-oint-20","name":"Betadine Ointment","cat":"First aid","ref":"Betadine 20gm Ointment","sizes":["15 g","20 g","125 g"],"def":"20 g"},
-    {"id":"betadine-solution","name":"Betadine Solution","cat":"First aid","ref":"","sizes":["100 ml","500 ml"],"def":"100 ml"},
-    {"id":"burnol-cream","name":"Burnol Cream","cat":"First aid","ref":"","sizes":["10 g","20 g"],"def":"10 g"},
-    {"id":"hansaplast-washproof-bandages","name":"Hansaplast Washproof Bandages","cat":"First aid","ref":"","sizes":["10's","20's","100's"],"def":"10's","fmcg":true},
-    {"id":"wash-proof-adhesive-bandages","name":"Wash Proof Adhesive Bandages","cat":"First aid","ref":"","sizes":["10's","20's","100's"],"def":"100's","fmcg":true},
-    {"id":"gauze-swab","name":"Gauze Swab","cat":"First aid","ref":"","sizes":["5 cm","7.5 cm","10 cm"],"def":"7.5 cm","fmcg":true},
-    {"id":"roller-bandage","name":"Roller Bandage","cat":"First aid","ref":"","sizes":["5 cm","7.5 cm","10 cm","15 cm"],"def":"10 cm","fmcg":true},
-    {"id":"elastic-crepe-bandage","name":"Elastic Crepe Bandage","cat":"First aid","ref":"","sizes":["6 cm","8 cm","10 cm","15 cm"],"def":"10 cm","fmcg":true},
-    {"id":"microporous-surgical-tape","name":"Microporous Surgical Tape","cat":"First aid","ref":"","sizes":["1.25 cm","2.5 cm","5 cm","7.5 cm"],"def":"2.5 cm","fmcg":true},
-    {"id":"alcohol-swabs","name":"Alcohol Swabs","cat":"First aid","ref":"","fmcg":true},
-    {"id":"boroline-antiseptic-cream","name":"Boroline Antiseptic Cream","cat":"Skin care","ref":"","sizes":["21 g","40 g"],"def":"21 g"},
-    {"id":"lacto-calamine-lotion","name":"Lacto Calamine Lotion","cat":"Skin care","ref":"","sizes":["30 ml","60 ml","120 ml"],"def":"60 ml","fmcg":true},
-    {"id":"vaseline-skin-jelly","name":"Vaseline Skin Jelly","cat":"Skin care","ref":"","sizes":["7 g","21 g","42 g","85 g"],"def":"42 g","fmcg":true},
-    {"id":"nivea-soft-moisturizer","name":"Nivea Soft Moisturizer","cat":"Skin care","ref":"","sizes":["50 ml","100 ml","200 ml"],"def":"100 ml","fmcg":true},
-    {"id":"candid-dusting-powder","name":"Candid Dusting Powder","cat":"Skin care","ref":"Candid Dusting Powder","sizes":["30 g","60 g","100 g"],"def":"30 g"},
-    {"id":"odomos-liquid-45","name":"Odomos Liquid 45 ml","cat":"Skin care","ref":"Odomos Liquid 45ml","fmcg":true},
-    {"id":"pampers-active-l-18","name":"Pampers Active Baby Large","cat":"Baby care","ref":"Pampers Active Baby Large 18's","freq":true,"sizes":["18's","42's","50's","78's"],"def":"18's","fmcg":true},
-    {"id":"cerelac-multigrain-fruit","name":"Cerelac Multigrain Fruit","cat":"Baby care","ref":"Cerelac Multigrain Fruit","fmcg":true},
-    {"id":"himalaya-baby-soap","name":"Himalaya Gentle Baby Soap","cat":"Baby care","ref":"Himalaya Gentle Baby Soap 125gm","sizes":["75 g","125 g"],"def":"125 g","fmcg":true},
-    {"id":"vicks-babyrub","name":"Vicks Baby Rub","cat":"Baby care","ref":"Vicks Babyrub 50ml","sizes":["10 ml","25 ml","50 ml"],"def":"50 ml"},
-    {"id":"himalaya-baby-powder","name":"Himalaya Baby Powder","cat":"Baby care","ref":"","sizes":["50 g","100 g","200 g","400 g"],"def":"100 g","fmcg":true},
-    {"id":"johnsons-baby-oil","name":"Johnson’s Baby Oil","cat":"Baby care","ref":"","sizes":["50 ml","100 ml","200 ml"],"def":"100 ml","fmcg":true},
-    {"id":"dove-bar","name":"Dove Bar","cat":"Daily needs","ref":"","sizes":["50 g","75 g","100 g"],"def":"100 g","fmcg":true},
-    {"id":"pepsodent-germicheck","name":"Pepsodent Germicheck+","cat":"Daily needs","ref":"","sizes":["100 g","200 g"],"def":"100 g","fmcg":true},
-    {"id":"closeup-red-hot","name":"Closeup Red Hot","cat":"Daily needs","ref":"","sizes":["100 g","150 g"],"def":"100 g","fmcg":true},
-    {"id":"cadbury-dairy-milk","name":"Cadbury Dairy Milk","cat":"Daily needs","ref":"","fmcg":true},
-    {"id":"durex-extra-safe-condoms","name":"Durex Extra Safe Condoms","cat":"Daily needs","ref":"","sizes":["3's","10's"],"def":"3's","fmcg":true},
-    {"id":"ab-cotton","name":"AB Cotton","cat":"First aid","ref":"","sizes":["S","M"],"def":"S","fmcg":true},
-    {"id":"biocetamol-syrup","name":"Biocetamol Syrup","cat":"Fever","ref":"","sizes":["125 mg","250 mg (DS)"],"def":"250 mg (DS)","imgs":{"125 mg":"biocetamol-syrup-125"}},
-    {"id":"omnigel-spray","name":"Omnigel Spray","cat":"Pain relief","ref":"Omnigel Spray 20gm","sizes":["20 gm","35 gm","55 gm","75 gm"],"def":"20 gm"}
+    {"id":"dolo-650","name":"Dolo","cat":"Fever","ref":"Dolo 650mg","freq":true,"pack":"15 Tablets","mrp":32.28,"forms":[{"f":"Tablet","sizes":["500 mg","650 mg","1000 mg"],"def":"650 mg"},{"f":"Syrup","sizes":["60 ml"]}],"mrps":{"500 mg":22,"650 mg":32.28,"1000 mg":45,"60 ml":38,"Tablet 500 mg":22,"Tablet 650 mg":32.28,"Tablet 1000 mg":45,"Syrup 60 ml":38},"imgs":{"Syrup 60 ml":"dolo-syrup-60ml","Tablet 500 mg":"dolo-500","Tablet 1000 mg":"dolo-1000"}},
+    {"id":"calpol-650","name":"Calpol","cat":"Fever","ref":"Calpol 650mg","freq":true,"pack":"15 Tablets","mrp":32.24,"forms":[{"f":"Tablet","sizes":["500 mg","650 mg"],"def":"650 mg"},{"f":"Syrup","sizes":["60 ml"]},{"f":"Drops","sizes":["15 ml"]}],"mrps":{"500 mg":22,"650 mg":32.24,"60 ml":38,"15 ml":30.98,"Tablet 500 mg":22,"Tablet 650 mg":32.24,"Syrup 60 ml":38,"Drops 15 ml":30.98},"imgs":{"Syrup 60 ml":"calpol-syrup-60ml","Drops 15 ml":"calpol-drops","Tablet 500 mg":"calpol-500"}},
+    {"id":"crocin-650","name":"Crocin","cat":"Fever","ref":"Crocin 650mg","pack":"15 Tablets","mrp":33.76,"sizes":["500 mg","650 mg","1000 mg"],"def":"650 mg","mrps":{"500 mg":23,"650 mg":33.76,"1000 mg":48},"imgs":{"500 mg":"crocin-500","1000 mg":"crocin-1000"}},
+    {"id":"calpol-drops","name":"Calpol Drops 15 ml","cat":"Fever","ref":"Calpol Drops 15ml","pack":"15 ml Drops","mrp":30.98},
+    {"id":"dr-morepen-thermometer","name":"Dr Morepen Digital Thermometer","cat":"Fever","ref":"","pack":"1 Unit","mrp":249,"fmcg":true},
+    {"id":"volini-gel-30","name":"Volini Gel","cat":"Pain relief","ref":"Volini Gel 30gm","pack":"30 g Tube","mrp":156,"sizes":["10 g","15 g","30 g","50 g","75 g","100 g"],"def":"30 g","mrps":{"10 g":65,"15 g":95,"30 g":156,"50 g":210,"75 g":280,"100 g":350,"Gel 10 g":65,"Gel 15 g":95,"Gel 30 g":156,"Gel 50 g":210,"Gel 75 g":280,"Gel 100 g":350,"Spray 15 g":85,"Spray 35 g":165,"Spray 60 g":255},"forms":[{"f":"Gel","sizes":["10 g","15 g","30 g","50 g","75 g","100 g"],"def":"30 g"},{"f":"Spray","sizes":["15 g","35 g","60 g"],"def":"35 g"}],"imgs":{"Spray 15 g":"volini-spray","Spray 35 g":"volini-spray","Spray 60 g":"volini-spray"}},
+    {"id":"moov-30","name":"Moov","cat":"Pain relief","ref":"Moov 30gm","pack":"30 g Tube","mrp":159,"sizes":["10 g","20 g","30 g","50 g","75 g"],"def":"30 g","mrps":{"10 g":65,"20 g":110,"30 g":159,"50 g":220,"75 g":290}},
+    {"id":"zandu-balm-30","name":"Zandu Balm","cat":"Pain relief","ref":"Zandu Balm 30gm","pack":"30 g Jar","mrp":120,"sizes":["10 g","30 g","50 g"],"def":"30 g","mrps":{"10 g":45,"30 g":120,"50 g":180}},
+    {"id":"iodex-balm","name":"Iodex Balm","cat":"Pain relief","ref":"","pack":"16 g Jar","mrp":80,"sizes":["8 g","16 g","40 g"],"def":"16 g","mrps":{"8 g":45,"16 g":80,"40 g":165}},
+    {"id":"volini-spray","name":"Volini Spray","cat":"Pain relief","ref":"","pack":"35 g Spray","mrp":165,"sizes":["15 g","35 g","60 g"],"def":"35 g","mrps":{"15 g":85,"35 g":165,"60 g":255}},
+    {"id":"knee-cap","name":"Knee Cap","cat":"Pain relief","ref":"","pack":"1 Pair","mrp":170,"sizes":["S","M","L","XL"],"def":"M","mrps":{"S":170,"M":170,"L":170,"XL":190},"fmcg":true},
+    {"id":"karvol-plus","name":"Karvol Plus","cat":"Cold & cough","ref":"Karvol Plus","freq":true,"pack":"10 Inhalant Caps","mrp":151.5},
+    {"id":"strepsils-orange","name":"Strepsils Orange","cat":"Cold & cough","ref":"Strepsils (Orange)","pack":"8 Lozenges","mrp":28},
+    {"id":"vicks-vaporub","name":"Vicks VapoRub","cat":"Cold & cough","ref":"","pack":"25 g Jar","mrp":95,"sizes":["5 g","10 g","25 g","50 g","110 g"],"def":"25 g","mrps":{"5 g":25,"10 g":45,"25 g":95,"50 g":170,"110 g":320}},
+    {"id":"vicks-inhaler","name":"Vicks Inhaler","cat":"Cold & cough","ref":"Vicks Inhaler","pack":"0.5 ml Keyring","mrp":69},
+    {"id":"betadine-gargle","name":"Betadine Gargle","cat":"Cold & cough","ref":"","pack":"50 ml Bottle","mrp":133,"sizes":["50 ml","100 ml"],"def":"50 ml","mrps":{"50 ml":133,"100 ml":235}},
+    {"id":"nasivion-saline-spray","name":"Nasivion Saline Nasal Spray","cat":"Cold & cough","ref":"","pack":"20 ml Spray","mrp":75},
+    {"id":"eno-lemon","name":"Eno Lemon Sachet","cat":"Digestion","ref":"Eno Lemon Sachet","freq":true,"pack":"5 g Sachet","mrp":10},
+    {"id":"digene-gel-mint","name":"Digene Gel Mint","cat":"Digestion","ref":"Digene Gel (Mint) 200ml","freq":true,"pack":"200 ml Bottle","mrp":175.28,"sizes":["200 ml","450 ml"],"def":"200 ml","mrps":{"200 ml":175.28,"450 ml":320}},
+    {"id":"gelusil-mps","name":"Gelusil MPS","cat":"Digestion","ref":"Gelusil MPS Tab","pack":"10 Chewable Tabs","mrp":27.22,"forms":[{"f":"Tablet","sizes":[]},{"f":"Liquid","sizes":["200 ml","400 ml"]}],"mrps":{"200 ml":125,"400 ml":215,"Liquid 200 ml":125,"Liquid 400 ml":215},"imgs":{"Liquid 200 ml":"gelusil-liquid-200ml","Liquid 400 ml":"gelusil-liquid-200ml"}},
+    {"id":"hajmola-130","name":"Hajmola","cat":"Digestion","ref":"Hajmola 130's","pack":"130 Tablets","mrp":70,"sizes":["50's","130's"],"def":"130's","mrps":{"50's":35,"130's":70}},
+    {"id":"electral-orange","name":"Electral ORS Orange","cat":"Digestion","ref":"Electral 21.8gm Orange","pack":"21.8 g Sachet","mrp":22.66,"forms":[{"f":"Powder","sizes":["4.4 g","21.8 g"],"def":"21.8 g"},{"f":"Liquid","sizes":["200 ml"]}],"mrps":{"4.4 g":7,"21.8 g":22.66,"200 ml":35,"Powder 4.4 g":7,"Powder 21.8 g":22.66,"Liquid 200 ml":35},"imgs":{"Liquid 200 ml":"electral-liquid-200ml"}},
+    {"id":"pudin-hara-pearls","name":"Pudin Hara Pearls","cat":"Digestion","ref":"Pudin Hara Pearls (Dabur)","pack":"10 Pearls Strip","mrp":30},
+    {"id":"cremaffin-mixed-fruit-sf","name":"Cremaffin Mixed Fruit Sugar-Free","cat":"Digestion","ref":"","pack":"100 ml Syrup","mrp":160,"sizes":["100 ml","170 ml"],"def":"100 ml","mrps":{"100 ml":160,"170 ml":270}},
+    {"id":"glucon-d-orange","name":"Glucon-D Orange","cat":"Vitamins & energy","ref":"Glucon D 22gm Orange","pack":"22 g Sachet","mrp":10,"sizes":["22 g","125 g","200 g","450 g","1 kg"],"def":"22 g","mrps":{"22 g":10,"125 g":48,"200 g":75,"450 g":160,"1 kg":320},"fmcg":true},
+    {"id":"zincovit-tabs","name":"Zincovit","cat":"Vitamins & energy","ref":"Zincovit Tabs","pack":"15 Tablets","mrp":107.67,"forms":[{"f":"Tablet","sizes":[]},{"f":"Syrup","sizes":["200 ml"]},{"f":"Drops","sizes":["15 ml"]}],"mrps":{"200 ml":145,"15 ml":65,"Syrup 200 ml":145,"Drops 15 ml":65},"imgs":{"Syrup 200 ml":"zincovit-syrup-200ml","Drops 15 ml":"zincovit-drops-15ml"}},
+    {"id":"revital-30","name":"Revital","cat":"Vitamins & energy","ref":"Revital 30's","pack":"30 Capsules","mrp":330,"sizes":["30's","60's"],"def":"30's","mrps":{"30's":330,"60's":620}},
+    {"id":"becosules-capsules","name":"Becosules Capsules","cat":"Vitamins & energy","ref":"Becosules","pack":"20 Capsules","mrp":68.6},
+    {"id":"limcee-orange-500","name":"Limcee Orange 500 mg","cat":"Vitamins & energy","ref":"Limcee","pack":"15 Chewable Tabs","mrp":24.84},
+    {"id":"neurobion-forte","name":"Neurobion Forte","cat":"Vitamins & energy","ref":"Neurobion Forte","pack":"30 Tablets","mrp":47.53},
+    {"id":"evion-400","name":"Evion","cat":"Vitamins & energy","ref":"Evion 400mg","pack":"10 Capsules","mrp":98.52,"sizes":["200 mg","400 mg","600 mg"],"def":"400 mg","mrps":{"200 mg":55,"400 mg":98.52,"600 mg":135},"imgs":{"200 mg":"evion-200","600 mg":"evion-600"}},
+    {"id":"shelcal-500","name":"Shelcal","cat":"Vitamins & energy","ref":"Shelcal 500mg","pack":"15 Tablets","mrp":163.45,"sizes":["250 mg","500 mg"],"def":"500 mg","mrps":{"250 mg":95,"500 mg":163.45},"imgs":{"250 mg":"shelcal-250"}},
+    {"id":"supradyn-daily","name":"Supradyn Daily","cat":"Vitamins & energy","ref":"Supradyn","pack":"15 Tablets","mrp":68.39},
+    {"id":"dettol-125","name":"Dettol","cat":"First aid","ref":"Dettol 125ml","pack":"125 ml Bottle","mrp":80.52,"sizes":["60 ml","125 ml","250 ml","550 ml","1 L"],"def":"125 ml","mrps":{"60 ml":42,"125 ml":80.52,"250 ml":145,"550 ml":280,"1 L":480}},
+    {"id":"savlon-200","name":"Savlon","cat":"First aid","ref":"Savlon 200ml","pack":"200 ml Bottle","mrp":101,"sizes":["50 ml","100 ml","200 ml","500 ml","1 L"],"def":"200 ml","mrps":{"50 ml":35,"100 ml":55,"200 ml":101,"500 ml":230,"1 L":410}},
+    {"id":"betadine-oint-20","name":"Betadine Ointment","cat":"First aid","ref":"Betadine 20gm Ointment","pack":"20 g Tube","mrp":132.3,"sizes":["15 g","20 g","125 g"],"def":"20 g","mrps":{"15 g":95,"20 g":132.3,"125 g":460,"Ointment 15 g":95,"Ointment 20 g":132.3,"Ointment 125 g":460,"Solution 100 ml":140,"Solution 500 ml":490,"Gargle 50 ml":133,"Gargle 100 ml":235},"forms":[{"f":"Ointment","sizes":["15 g","20 g","125 g"],"def":"20 g"},{"f":"Solution","sizes":["100 ml","500 ml"],"def":"100 ml"},{"f":"Gargle","sizes":["50 ml","100 ml"],"def":"50 ml"}],"imgs":{"Solution 100 ml":"betadine-solution","Solution 500 ml":"betadine-solution","Gargle 50 ml":"betadine-gargle","Gargle 100 ml":"betadine-gargle"}},
+    {"id":"betadine-solution","name":"Betadine Solution","cat":"First aid","ref":"","pack":"100 ml Bottle","mrp":140,"sizes":["100 ml","500 ml"],"def":"100 ml","mrps":{"100 ml":140,"500 ml":490}},
+    {"id":"burnol-cream","name":"Burnol Cream","cat":"First aid","ref":"","pack":"10 g Tube","mrp":35,"sizes":["10 g","20 g"],"def":"10 g","mrps":{"10 g":35,"20 g":65}},
+    {"id":"hansaplast-washproof-bandages","name":"Hansaplast Washproof Bandages","cat":"First aid","ref":"","pack":"10 Strips","mrp":30,"sizes":["10's","20's","100's"],"def":"10's","mrps":{"10's":30,"20's":60,"100's":250},"fmcg":true},
+    {"id":"wash-proof-adhesive-bandages","name":"Wash Proof Adhesive Bandages","cat":"First aid","ref":"","pack":"100 Strips","mrp":180,"sizes":["10's","20's","100's"],"def":"100's","mrps":{"10's":20,"20's":40,"100's":180},"fmcg":true},
+    {"id":"gauze-swab","name":"Gauze Swab","cat":"First aid","ref":"","pack":"7.5 cm (100 Swabs)","mrp":140,"sizes":["5 cm","7.5 cm","10 cm"],"def":"7.5 cm","mrps":{"5 cm":95,"7.5 cm":140,"10 cm":180},"fmcg":true},
+    {"id":"roller-bandage","name":"Roller Bandage","cat":"First aid","ref":"","pack":"10 cm Roll","mrp":225,"sizes":["5 cm","7.5 cm","10 cm","15 cm"],"def":"10 cm","mrps":{"5 cm":11.25,"7.5 cm":160,"10 cm":225,"15 cm":340},"fmcg":true},
+    {"id":"elastic-crepe-bandage","name":"Elastic Crepe Bandage","cat":"First aid","ref":"","pack":"10 cm Bandage","mrp":384,"sizes":["6 cm","8 cm","10 cm","15 cm"],"def":"10 cm","mrps":{"6 cm":253,"8 cm":330,"10 cm":384,"15 cm":506},"fmcg":true},
+    {"id":"microporous-surgical-tape","name":"Microporous Surgical Tape","cat":"First aid","ref":"","pack":"2.5 cm Roll","mrp":61.66,"sizes":["1.25 cm","2.5 cm","5 cm","7.5 cm"],"def":"2.5 cm","mrps":{"1.25 cm":30.86,"2.5 cm":61.66,"5 cm":110,"7.5 cm":160},"fmcg":true},
+    {"id":"alcohol-swabs","name":"Alcohol Swabs","cat":"First aid","ref":"","pack":"100 Swabs","mrp":150,"fmcg":true},
+    {"id":"boroline-antiseptic-cream","name":"Boroline Antiseptic Cream","cat":"Skin care","ref":"","pack":"21 g Tube","mrp":45,"sizes":["21 g","40 g"],"def":"21 g","mrps":{"21 g":45,"40 g":85}},
+    {"id":"lacto-calamine-lotion","name":"Lacto Calamine Lotion","cat":"Skin care","ref":"","pack":"60 ml Bottle","mrp":140,"sizes":["30 ml","60 ml","120 ml"],"def":"60 ml","mrps":{"30 ml":75,"60 ml":140,"120 ml":250},"fmcg":true},
+    {"id":"vaseline-skin-jelly","name":"Vaseline Skin Jelly","cat":"Skin care","ref":"","pack":"42 g Jar","mrp":85,"sizes":["7 g","21 g","42 g","85 g"],"def":"42 g","mrps":{"7 g":12,"21 g":45,"42 g":85,"85 g":150},"fmcg":true},
+    {"id":"nivea-soft-moisturizer","name":"Nivea Soft Moisturizer","cat":"Skin care","ref":"","pack":"100 ml Tub","mrp":200,"sizes":["50 ml","100 ml","200 ml"],"def":"100 ml","mrps":{"50 ml":105,"100 ml":200,"200 ml":360},"fmcg":true},
+    {"id":"candid-dusting-powder","name":"Candid Dusting Powder","cat":"Skin care","ref":"Candid Dusting Powder","pack":"30 g Bottle","mrp":103.1,"sizes":["30 g","60 g","100 g"],"def":"30 g","mrps":{"30 g":103.1,"60 g":165,"100 g":240}},
+    {"id":"odomos-liquid-45","name":"Odomos Liquid 45 ml","cat":"Skin care","ref":"Odomos Liquid 45ml","pack":"45 ml Vaporizer","mrp":85,"fmcg":true},
+    {"id":"pampers-active-l-18","name":"Pampers Active Baby Large","cat":"Baby care","ref":"Pampers Active Baby Large 18's","freq":true,"pack":"18 Diapers","mrp":449,"sizes":["18's","42's","50's","78's"],"def":"18's","mrps":{"18's":449,"42's":899,"50's":1049,"78's":1499},"fmcg":true},
+    {"id":"cerelac-multigrain-fruit","name":"Cerelac Multigrain Fruit","cat":"Baby care","ref":"Cerelac Multigrain Fruit","pack":"300 g Refill","mrp":330,"fmcg":true},
+    {"id":"himalaya-baby-soap","name":"Himalaya Gentle Baby Soap","cat":"Baby care","ref":"Himalaya Gentle Baby Soap 125gm","pack":"125 g Bar","mrp":90,"sizes":["75 g","125 g"],"def":"125 g","mrps":{"75 g":55,"125 g":90},"fmcg":true},
+    {"id":"vicks-babyrub","name":"Vicks Baby Rub","cat":"Baby care","ref":"Vicks Babyrub 50ml","pack":"50 ml Tub","mrp":215,"sizes":["10 ml","25 ml","50 ml"],"def":"50 ml","mrps":{"10 ml":55,"25 ml":120,"50 ml":215}},
+    {"id":"himalaya-baby-powder","name":"Himalaya Baby Powder","cat":"Baby care","ref":"","pack":"100 g Bottle","mrp":120,"sizes":["50 g","100 g","200 g","400 g"],"def":"100 g","mrps":{"50 g":65,"100 g":120,"200 g":215,"400 g":390},"fmcg":true},
+    {"id":"johnsons-baby-oil","name":"Johnson’s Baby Oil","cat":"Baby care","ref":"","pack":"100 ml Bottle","mrp":140,"sizes":["50 ml","100 ml","200 ml"],"def":"100 ml","mrps":{"50 ml":75,"100 ml":140,"200 ml":260},"fmcg":true},
+    {"id":"dove-bar","name":"Dove Bar","cat":"Daily needs","ref":"","pack":"100 g Bar","mrp":75,"sizes":["50 g","75 g","100 g"],"def":"100 g","mrps":{"50 g":35,"75 g":55,"100 g":75},"fmcg":true},
+    {"id":"pepsodent-germicheck","name":"Pepsodent Germicheck+","cat":"Oral care","ref":"","pack":"100 g Tube","mrp":65,"sizes":["100 g","200 g"],"def":"100 g","mrps":{"100 g":65,"200 g":125},"fmcg":true},
+    {"id":"closeup-red-hot","name":"Closeup Red Hot","cat":"Oral care","ref":"","pack":"100 g Tube","mrp":70,"sizes":["100 g","150 g"],"def":"100 g","mrps":{"100 g":70,"150 g":105},"fmcg":true},
+    {"id":"cadbury-dairy-milk","name":"Cadbury Dairy Milk","cat":"Daily needs","ref":"","pack":"24 g Bar","mrp":20,"fmcg":true},
+    {"id":"durex-extra-safe-condoms","name":"Durex Extra Safe Condoms","cat":"Daily needs","ref":"","pack":"3 Pack","mrp":95,"sizes":["3's","10's"],"def":"3's","mrps":{"3's":95,"10's":285},"fmcg":true},
+    {"id":"ab-cotton","name":"AB Cotton","cat":"First aid","ref":"","pack":"25 g Roll (S)","mrp":27,"sizes":["S","M"],"def":"S","mrps":{"S":27,"M":28},"fmcg":true},
+    {"id":"biocetamol-syrup","name":"Biocetamol Syrup","cat":"Fever","ref":"","pack":"60 ml Syrup","mrp":42.83,"sizes":["125 mg","250 mg (DS)"],"def":"250 mg (DS)","mrps":{"125 mg":23.7,"250 mg (DS)":42.83},"imgs":{"125 mg":"biocetamol-syrup-125"}},
+    {"id":"omnigel-spray","name":"Omnigel Spray","cat":"Pain relief","ref":"Omnigel Spray 20gm","pack":"20 gm Spray","mrp":121.5,"sizes":["20 gm","35 gm","55 gm","75 gm"],"def":"20 gm","mrps":{"20 gm":121.5,"35 gm":148.9,"55 gm":247.05,"75 gm":281.37}},
+    {"id":"sensodyne-fresh-gel","name":"Sensodyne Fresh Gel","cat":"Oral care","ref":"Sensodyne Fresh Gel 40gm","pack":"40 g Tube","mrp":95,"sizes":["40 g","75 g"],"def":"40 g","mrps":{"40 g":95,"75 g":160},"fmcg":true},
+    {"id":"listerine-mouthwash","name":"Listerine Cavity Fighter","cat":"Oral care","ref":"Listerine Cavityfighter 80ml","pack":"80 ml Bottle","mrp":70,"sizes":["80 ml","250 ml"],"def":"80 ml","mrps":{"80 ml":70,"250 ml":185},"fmcg":true},
+    {"id":"whisper-choice-wings","name":"Whisper Choice Wings","cat":"Women's care","ref":"Whisper Choice Wings 18's","pack":"18 Pads","mrp":110,"sizes":["18's","30's"],"def":"18's","mrps":{"18's":110,"30's":175},"fmcg":true},
+    {"id":"stayfree-advanced-night","name":"Stayfree Advanced All Night","cat":"Women's care","ref":"Stayfree Advanced All Night 28's","pack":"28 Pads","mrp":355,"sizes":["14's","28's"],"def":"28's","mrps":{"14's":185,"28's":355},"fmcg":true},
+    {"id":"dabur-honitus","name":"Dabur Honitus","cat":"Ayurveda & herbal","ref":"Dabur Honitus Hot Sip","pack":"100 ml Syrup","mrp":95,"forms":[{"f":"Syrup","sizes":["100 ml"]},{"f":"Sachet","sizes":["Hot Sip"]}],"mrps":{"Syrup 100 ml":95,"Sachet Hot Sip":9},"fmcg":true},
+    {"id":"dabur-chyawanprash","name":"Dabur Chyawanprash","cat":"Ayurveda & herbal","ref":"Dabur Chyawanprash 500gm Sugar Free","pack":"500 g Jar","mrp":225,"sizes":["500 g","1 kg"],"def":"500 g","mrps":{"500 g":225,"1 kg":415},"fmcg":true},
+    {"id":"isabgol-psyllium","name":"Isabgol Husk","cat":"Ayurveda & herbal","ref":"Isabgol 100gm","pack":"100 g Pack","mrp":22,"sizes":["100 g","200 g"],"def":"100 g","mrps":{"100 g":22,"200 g":44},"fmcg":true},
+    {"id":"kayam-churna","name":"Kayam Churna","cat":"Ayurveda & herbal","ref":"Kayam Churna 100gm","pack":"100 g Pack","mrp":105,"fmcg":true},
+    {"id":"saridon-tablet","name":"Saridon","cat":"Pain relief","ref":"Saridon","pack":"10 Tablets","mrp":55},
+    {"id":"eno-regular","name":"Eno Regular Sachet","cat":"Digestion","ref":"Eno Regular Sachet","pack":"5 g Sachet","mrp":10},
+    {"id":"digene-tablets","name":"Digene Chewable Tablets","cat":"Digestion","ref":"Digene Tab","pack":"15 Tablets","mrp":29.2},
+    {"id":"otrivin-advance-spray","name":"Otrivin Advance Nasal Spray","cat":"Cold & cough","ref":"Otrivin Advance Nasal Spray","pack":"10 ml Spray","mrp":240},
+    {"id":"ensure-diabetes-care","name":"Ensure Diabetes Care","cat":"Vitamins & energy","ref":"Ensure Diabetes Chocolate Refil 200gm","pack":"200 g Refill","mrp":540,"sizes":["200 g","400 g"],"def":"200 g","mrps":{"200 g":540,"400 g":990},"fmcg":true}
   ];
   let shopProducts = SHOP_PRODUCTS_FALLBACK.map(p => Object.assign({}, p));
 
@@ -4070,7 +4477,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
         settled = true;
         reject(new Error('timeout'));
       }, timeoutMs || 6000);
-      let opts = { credentials: 'same-origin' };
+      let opts = { credentials: 'same-origin', cache: 'no-cache' };
       let ctrl = null;
       try {
         if (typeof AbortController === 'function') {
@@ -4148,7 +4555,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   function shopCard(p){
     return '<div class="pcard">'
       + '<div class="pimg"><div class="ph" aria-hidden="true">' + shopEmoji(p.cat) + '</div>'
-      + '<img src="images/shop/' + escapeHTML(p.id) + '.jpg" data-id="' + escapeHTML(p.id) + '" alt="' + escapeHTML(p.name) + '" loading="lazy" onerror="shopImgFail(this)">'
+      + (function(){ const imgId = (p.imgs && p.def && p.imgs[p.def]) || p.id; const src = shopImgSrc(imgId); return src ? '<img src="' + escapeHTML(src) + '" data-id="' + escapeHTML(imgId) + '" alt="' + escapeHTML(p.name) + '" loading="lazy" onerror="shopImgFail(this)">' : '<img data-id="' + escapeHTML(imgId) + '" alt="' + escapeHTML(p.name) + '" loading="lazy" style="display:none" onerror="shopImgFail(this)">'; })()
       + '<button type="button" class="pheart" data-h="' + escapeHTML(p.id) + '" aria-pressed="false" aria-label="Save ' + escapeHTML(p.name) + ' to my Wishlist" onclick="shopHeart(\'' + escapeHTML(p.id) + '\')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button></div>'
       + '<div class="pname" role="button" tabindex="0" onclick="pcompTog(this)" onkeydown="if(event.key===\'Enter\')pcompTog(this)">' + escapeHTML(p.name) + ((p.rx || p._r) ? RX_MARK : '') + '</div>'
       + (p._bill && SP_BY_ID[p._bill] && SP_BY_ID[p._bill].pk ? '<div class="ppack">' + escapeHTML(SP_BY_ID[p._bill].pk) + '</div>' : '')
@@ -4160,9 +4567,20 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   }
 
   // No photo uploaded yet: try .png once, then drop the broken image so the placeholder tile stays
+  const SHOP_IMG_EXT = {"ab-cotton":"jpg","alcohol-swabs":"jpg","b-bdinsulinesyringeu40":"jpg","b-bectodineoint10gm":"jpg","b-belladonaplaster":"jpg","b-bloodlancetbiopoint":"jpg","b-boricacidip100gms":"jpg","b-btexoint":"jpg","b-calacare65ml":"jpg","b-calagylotion100ml":"jpg","b-calzac500tab":"jpg","b-canetsurgicaltape":"jpg","b-capsicumplaster":"jpg","b-civinaltab":"jpg","b-clearwaxeardrops":"jpg","b-cloveoilip2ml":"jpg","b-cofsilstabborange":"jpg","b-compbenzointrip":"jpg","b-corncaps":"jpg","b-diclofengel":"jpg","b-digescon150mlsyrup":"jpg","b-dynafix10cmx46m":"jpg","b-earbuds":"jpg","b-eldolucsoluctn100ml":"jpg","b-enauniqinhaler":"jpg","b-eucalyptusoilip":"jpg","b-everfreshmouthwash":"jpg","b-ferrogenztab":"jpg","b-genvolpluscap":"jpg","b-glycerinip":"jpg","b-histacmpschewabletab":"jpg","b-hydrogenperoxidesoluip10":"jpg","b-ichthammolglycerinbpc":"jpg","b-iodinetinctureip66":"jpg","b-liquidparaffinip":"jpg","b-menzymesyp200ml":"jpg","b-micropore1":"jpg","b-neuvitamin400cap":"jpg","b-nivabionfortetab":"jpg","b-orasoregel":"jpg","b-preprodercap":"jpg","b-protitaspowderchocolate":"jpg","b-protitaspowderkesarpista":"jpg","b-rancosuleslsyp200ml":"jpg","b-ranpregacard":"jpg","b-rbxaidplaster":"jpg","b-refreshvisioneyedrops":"jpg","b-rexlyteorangae21g":"jpg","b-saibol":"jpg","b-skinshinesoap75gm":"jpg","b-snehcald360k":"jpg","b-softhandslatexexamgloves":"jpg","b-suwaxeardrops":"jpg","b-tetmitassoap75gms":"jpg","b-welsettab":"jpg","b-whitefieldsointip":"jpg","b-zinkwittab":"jpg","becosules-capsules":"jpg","betadine-gargle":"jpg","betadine-oint-20":"png","betadine-solution":"jpg","biocetamol-syrup-125":"jpg","biocetamol-syrup":"jpg","boroline-antiseptic-cream":"jpg","burnol-cream":"jpg","cadbury-dairy-milk":"jpg","calpol-500":"jpg","calpol-650":"png","calpol-drops":"jpg","calpol-syrup-60ml":"jpg","candid-dusting-powder":"jpg","cerelac-multigrain-fruit":"png","closeup-red-hot":"jpg","cremaffin-mixed-fruit-sf":"jpg","crocin-1000":"jpg","crocin-500":"jpg","crocin-650":"png","dettol-125":"png","digene-gel-mint":"png","dolo-1000":"jpg","dolo-500":"jpg","dolo-650":"png","dolo-syrup-60ml":"jpg","dove-bar":"jpg","dr-morepen-thermometer":"jpg","durex-extra-safe-condoms":"jpg","elastic-crepe-bandage":"jpg","electral-liquid-200ml":"jpg","electral-orange":"png","eno-lemon":"png","evion-200":"jpg","evion-400":"jpg","evion-600":"jpg","gauze-swab":"jpg","gelusil-liquid-200ml":"jpg","gelusil-mps":"png","glucon-d-orange":"jpg","hajmola-130":"png","hansaplast-washproof-bandages":"jpg","himalaya-baby-powder":"jpg","himalaya-baby-soap":"png","iodex-balm":"jpg","johnsons-baby-oil":"jpg","karvol-plus":"png","knee-cap":"jpg","lacto-calamine-lotion":"jpg","limcee-orange-500":"jpg","listerine-mouthwash":"jpg","microporous-surgical-tape":"jpg","moov-30":"png","nasivion-saline-spray":"jpg","neurobion-forte":"jpg","nivea-soft-moisturizer":"jpg","odomos-liquid-45":"png","omnigel-spray":"jpg","pampers-active-l-18":"png","pepsodent-germicheck":"jpg","pudin-hara-pearls":"jpg","revital-30":"png","roller-bandage":"jpg","savlon-200":"png","sensodyne-fresh-gel":"jpg","shelcal-250":"jpg","shelcal-500":"jpg","strepsils-orange":"png","supradyn-daily":"jpg","vaseline-skin-jelly":"jpg","vicks-babyrub":"png","vicks-inhaler":"jpg","vicks-vaporub":"jpg","volini-gel-30":"png","volini-spray":"jpg","wash-proof-adhesive-bandages":"jpg","whisper-choice-wings":"jpg","zandu-balm-30":"png","zincovit-drops-15ml":"jpg","zincovit-syrup-200ml":"jpg","zincovit-tabs":"png"};
+  const SHOP_IMG_VER = '3';
+  function shopImgSrc(id){ const e = SHOP_IMG_EXT[id]; return e ? ('images/shop/' + id + '.' + e + '?v=' + SHOP_IMG_VER) : ''; }
   function shopImgFail(el){
-    if (!el.getAttribute('data-tried')) { el.setAttribute('data-tried', '1'); el.src = 'images/shop/' + el.getAttribute('data-id') + '.png'; }
-    else if (el.parentNode) el.parentNode.removeChild(el);
+    const id = el.getAttribute('data-id') || '';
+    if (!id) { el.style.display = 'none'; return; }
+    if (!el.getAttribute('data-tried')) {
+      el.setAttribute('data-tried', '1');
+      const alt = shopImgSrc(id);
+      if (alt && el.getAttribute('src') !== alt) { el.src = alt; return; }
+      el.src = 'images/shop/' + id + '.png';
+    } else {
+      el.style.display = 'none';
+    }
   }
 
   // ---- Cheaper generic pop-up (Dec 5): generic-map.json lists, for a brand, the generic(s) our pharmacist has matched (ids from special-items.json).
@@ -4655,9 +5073,34 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
       const sc = els[k].querySelector('.psz'), keep = sc ? sc.scrollLeft : 0;
       els[k].innerHTML = h;
       if (p && p.forms) shopGenArt(p, sz, els[k].closest('.pcard') && els[k].closest('.pcard').querySelector('.pimg'));
-      if (p && p.imgs) {   // a size can have its own photo (imgs: {size label: file name without .jpg}); sizes without one use the card photo
-        const im = els[k].closest('.pcard') && els[k].closest('.pcard').querySelector('.pimg img');
-        if (im) { const f = 'images/shop/' + (p.imgs[sz] || p.id) + '.jpg'; if (im.getAttribute('src') !== f) { im.removeAttribute('data-tried'); im.setAttribute('src', f); } }
+      const pbox = els[k].closest('.pcard') && els[k].closest('.pcard').querySelector('.pimg');
+      if (p && pbox) {
+        const im = pbox.querySelector('img');
+        if (im) {
+          const imgId = (p.imgs && p.imgs[sz]) ? p.imgs[sz] : p.id;
+          const f = shopImgSrc(imgId);
+          if (!f) {
+            im.style.display = 'none';
+            im.removeAttribute('src');
+          } else if (im.getAttribute('data-id') !== imgId || im.getAttribute('src') !== f || im.style.display === 'none') {
+            im.loading = 'eager';
+            im.style.display = '';
+            im.setAttribute('data-id', imgId);
+            im.removeAttribute('data-tried');
+            im.setAttribute('src', f);
+          }
+        }
+        // Always reflect the currently selected strength / form / pack size clearly on the card image
+        let vb = pbox.querySelector('.pvar-b');
+        const showBadge = !!sz && ((p.sizes && p.sizes.length > 1) || (p.forms && p.forms.length > 1));
+        if (showBadge) {
+          if (!vb) { vb = document.createElement('span'); vb.className = 'pvar-b'; vb.setAttribute('aria-hidden', 'true'); pbox.appendChild(vb); }
+          const hasFormImg = !(pbox.querySelector('.pform'));
+          vb.style.display = hasFormImg ? '' : 'none';
+          vb.textContent = sz;
+        } else if (vb) {
+          vb.remove();
+        }
       }
       const sn = els[k].querySelector('.psz');
       if (sn) { if (sc) sn.scrollLeft = keep; else { const on = sn.querySelector('.on'); if (on) { const L = on.getBoundingClientRect().left - sn.getBoundingClientRect().left; if (L + on.offsetWidth > sn.clientWidth) sn.scrollLeft = L - (sn.clientWidth - on.offsetWidth) / 2; } } }
@@ -4693,7 +5136,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   }
   function shopGenArt(p, sz, box){   // show or remove the sample drawing inside .pimg
     if (!box) return;
-    const fi = shopFormIdx(p, sz), own = p && p.imgs && p.imgs[sz];
+    const fi = shopFormIdx(p, sz), own = p && ((p.imgs && p.imgs[sz]) || (fi === 0 && !!shopImgSrc(p.id)));
     let g = box.querySelector('.pform');
     if (fi > 0 && !own) {
       const html = genArtFor(p.forms[fi].f) + '<small>Sample picture</small>';
@@ -4718,14 +5161,22 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   function pcompTog(el){ const c = el.closest('.pcard'); if (c) c.classList.toggle('open'); }
   function shopLaterItem(p){
     const sz = shopSize(p);
-    const it = { name: sz ? p.name + ' ' + sz : p.name, pack: '', qty: 1, shopId: p.id };
+    const it = { name: sz ? p.name + ' ' + sz : p.name, pack: p.pack || '', qty: 1, shopId: p.id };
     if (sz) it.size = sz;
     const spx = shopSpecial(p, sz);
-    if (spx) { it.bid = spx.id; if (spx.m) it.manufacturer = spx.m; }
+    if (spx) {
+      it.bid = spx.id;
+      if (spx.m) it.manufacturer = spx.m;
+      if (spx.pk) it.pack = spx.pk;
+      if (spx.mrp) { it.mrp = spx.mrp; it.p = spx.mrp; }
+      if (spx.sp) it.p = spx.sp;
+    }
     const isDef = !sz || sz === p.def;
     if (p._c && isDef) it.composition = p._c;
     if (p._m) it.manufacturer = p._m;
-    if (p._p && isDef) it.p = p._p;
+    const sizeMrp = (sz && p.mrps && p.mrps[sz]) ? p.mrps[sz] : (p.mrp || p._p);
+    if (sizeMrp) { it.mrp = sizeMrp; if (!it.p) it.p = sizeMrp; }
+    else if (p._p && isDef && !it.p) it.p = p._p;
     return it;
   }
   // Heart on a shop card: saves the shown size to the default Wishlist (the first list on the Quick order page > Lists) and shows a pop-up
@@ -4801,14 +5252,22 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     const i = shopFind(id, sz);
     if (i < 0) {
       if (d < 0) return;
-      const it = { name: sz ? p.name + ' ' + sz : p.name, pack: '', qty: 1, shopId: id };
+      const it = { name: sz ? p.name + ' ' + sz : p.name, pack: p.pack || '', qty: 1, shopId: id };
       if (sz) it.size = sz;
       const spx = shopSpecial(p, sz);
-      if (spx) { it.bid = spx.id; if (spx.m) it.manufacturer = spx.m; }
+      if (spx) {
+        it.bid = spx.id;
+        if (spx.m) it.manufacturer = spx.m;
+        if (spx.pk) it.pack = spx.pk;
+        if (spx.mrp) { it.mrp = spx.mrp; it.p = spx.mrp; }
+        if (spx.sp) it.p = spx.sp;
+      }
       const isDef = !sz || sz === p.def;    // catalog details (ref) belong to the usual size only
       if (p._c && isDef) it.composition = p._c;
       if (p._m) it.manufacturer = p._m;
-      if (p._p && isDef) it.p = p._p;
+      const sizeMrp = (sz && p.mrps && p.mrps[sz]) ? p.mrps[sz] : (p.mrp || p._p);
+      if (sizeMrp) { it.mrp = sizeMrp; if (!it.p) it.p = sizeMrp; }
+      else if (p._p && isDef && !it.p) it.p = p._p;
       items.push(it);
       const gl = genLookup(id, sz, '');
       if (gl.length) setTimeout(() => genPop(p.name + (sz ? ' ' + sz : ''), gl, () => shopFind(id, sz)), 0);
@@ -4846,14 +5305,22 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   let cartOpen = false, cartClosing = false, cartFocus = null;
   // Buy now (Dec 18): the item goes to the Buy now page of the cart, not into the cart itself
   function shopMakeItem(p, sz){
-    const it = { name: sz ? p.name + ' ' + sz : p.name, pack: '', qty: 1, shopId: p.id };
+    const it = { name: sz ? p.name + ' ' + sz : p.name, pack: p.pack || '', qty: 1, shopId: p.id };
     if (sz) it.size = sz;
     const spx = shopSpecial(p, sz);
-    if (spx) { it.bid = spx.id; if (spx.m) it.manufacturer = spx.m; }
+    if (spx) {
+      it.bid = spx.id;
+      if (spx.m) it.manufacturer = spx.m;
+      if (spx.pk) it.pack = spx.pk;
+      if (spx.mrp) { it.mrp = spx.mrp; it.p = spx.mrp; }
+      if (spx.sp) it.p = spx.sp;
+    }
     const isDef = !sz || sz === p.def;
     if (p._c && isDef) it.composition = p._c;
     if (p._m) it.manufacturer = p._m;
-    if (p._p && isDef) it.p = p._p;
+    const sizeMrp = (sz && p.mrps && p.mrps[sz]) ? p.mrps[sz] : (p.mrp || p._p);
+    if (sizeMrp) { it.mrp = sizeMrp; if (!it.p) it.p = sizeMrp; }
+    else if (p._p && isDef && !it.p) it.p = p._p;
     return it;
   }
   function buyHas(it){ const k = itemKey(it); return CONT.some(function(id){ return stores[id].some(function(y){ return itemKey(y) === k; }); }); }
@@ -5697,7 +6164,28 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
           if (cartOpen) hideCart();
           openSub(sec);
         } catch (err) {}
+      } else if (sec === 'cart') {
+        try { openCart(); } catch (err) {}
       }
+    } else if (e.data.type === 'huda-add-items-to-cart') {
+      const itms = Array.isArray(e.data.items) ? e.data.items : [];
+      let added = 0;
+      itms.forEach(function(x){
+        const k = itemKey(x);
+        const existing = items.find(function(y){ return itemKey(y) === k; });
+        if (existing) {
+          existing.qty = (existing.qty || 1) + (x.qty || 1);
+          added++;
+        } else if (items.length < 50) {
+          items.push(copyItem(x));
+          added++;
+        }
+      });
+      render();
+      if (e.data.openCart) {
+        try { openCart(); } catch(err){}
+      }
+      toast(added ? 'Refill added to cart (' + added + ' medicines)' : 'Refill items already in cart');
     } else if (e.data.type === 'huda-rx-attached') {
       if (e.data.rxFileId) {
         attachedRx = { rxFileId: String(e.data.rxFileId), rxFileName: String(e.data.rxFileName || 'Prescription photo') };
@@ -6006,10 +6494,32 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (rx) h += row('Doctor', oi.doc ? escapeHTML(oi.doc) : '<small>Not given</small>', 'setStep(2,false)');
     if (ro && rx) h += row('Prescription', rxHow === 'store' ? 'I will show it at the shop' : (attachedRx ? 'Attached: ' + escapeHTML(attachedRx.rxFileName) : 'Uploaded in app'));
     h += row('Order', pk ? 'Pick up at shop' : 'Home delivery', 'setStep(3,false)');
-    if (!pk) h += row('Deliver to', dest ? escapeHTML(dest.label) + '<small>' + escapeHTML(oneLine(dest.text)) + '</small>' : (useGps && capturedLocation ? 'Your current location' : '<small>No address yet</small>'));
-    if (document.getElementById('cartRemind').checked) h += row('Refill', 'Remind me every month');
+    const totMrp = getCartMrpTotal();
+    const dInfo = getCartDiscountInfo(totMrp);
+    const csRv = getAppliedCouponState(totMrp);
+    if (totMrp > 0) {
+      h += row('Cart MRP Total', '&#8377;' + totMrp.toLocaleString('en-IN'));
+    }
+    if (csRv.valid && csRv.applied) {
+      const sv = csRv.applied.genericOnly
+        ? '<small>Applied on eligible genuine generics</small>'
+        : (totMrp > 0 ? '<small>Est. &#8377;' + csRv.estOff.toLocaleString('en-IN') + ' off + &#8377;' + csRv.estCb.toLocaleString('en-IN') + ' cashback (when delivered &amp; paid)</small>' : '');
+      h += row('Coupon', '<b style="color:#059669;">' + csRv.code + ' &middot; ' + csRv.applied.title + '</b>' + sv, 'openCoupons()');
+    } else if (csRv.applied && !csRv.valid) {
+      h += row('Coupon', '<b style="color:#B45309;">' + csRv.code + ' paused</b><small>Add &#8377;' + csRv.shortfall.toLocaleString('en-IN') + ' more MRP, or switch to ' + dInfo.code + '.</small>', 'openCoupons()');
+    } else {
+      h += row('Coupon', '<span>Not applied</span><small>Tap Change to apply <b>' + dInfo.code + '</b> (' + dInfo.offPct + '% off + ' + dInfo.cbPct + '% cashback).</small>', 'openCoupons()');
+    }
+    if (!pk) {
+      h += row('Delivery Fee', '&#8377;' + DELIVERY_FEE + ' <small>(Standard within ' + DELIVERY_RADIUS_KM + ' km)</small>');
+      const sl = document.getElementById('deliverySlot');
+      const curSlot = sl ? sl.value : getOrderSlot();
+      if (curSlot) h += row('Delivery Slot', escapeHTML(curSlot), 'setStep(3,false)');
+      h += row('Deliver to', dest ? escapeHTML(dest.label) + '<small>' + escapeHTML(oneLine(dest.text)) + '</small>' : (useGps && capturedLocation ? 'Your current location' : '<small>No address yet</small>'), 'setStep(3,false)');
+    }
+    if (document.getElementById('cartRemind').checked) h += row('Refill Reminder', 'Active monthly refill (Every 30 days)');
     if (cbRedeemOn && syncedCustomer && syncedCustomer.cashbackBalance > 0) h += row('Cashback', 'Use available \u20b9' + syncedCustomer.cashbackBalance);
-    const nt = oneLine(document.getElementById('cartNote').value || ''); if (nt) h += row('Note', escapeHTML(nt));
+    const nt = oneLine(document.getElementById('cartNote').value || ''); if (nt) h += row('Delivery Note', escapeHTML(nt), 'setStep(3,false)');
     return h;
   }
   function rvDel(i){ if (items[i]) cartDelItems([items[i]]); }
@@ -6021,7 +6531,11 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   }
   function closeConfirm(){ const o = document.getElementById('cfSheet'); o.classList.remove('on'); o.setAttribute('aria-hidden', 'true'); }
   function cfSend(){ cfOK = true; closeConfirm(); sendRequest(); }
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && document.getElementById('cfSheet').classList.contains('on')) { e.stopImmediatePropagation(); closeConfirm(); } }, true);
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'Escape') return;
+    if (document.getElementById('couponSheet').classList.contains('on')) { e.stopImmediatePropagation(); closeCoupons(); return; }
+    if (document.getElementById('cfSheet').classList.contains('on')) { e.stopImmediatePropagation(); closeConfirm(); }
+  }, true);
   function paintReview(){
     const body = document.getElementById('rvBody'), box = document.getElementById('rxBox'); if (!body) return;
     const pk = getFulfil() === 'pickup', rx = cartHasRx();
@@ -6558,21 +7072,53 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     if (!askOK('Cancel this pending order?')) return;
     try { window.parent.postMessage({ type: 'huda-cancel-pharmacy-order', orderId: id }, hubOrigin()); } catch (e) {}
   }
+  function buildOrderStepperHTML(st, isPickup){
+    if (st === 'cancelled') {
+      return '<div class="od-cancel-banner"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px; margin-right:6px;"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>Order Cancelled</div>';
+    }
+    const step2Done = ['preparing', 'ready', 'out_for_delivery', 'completed'].includes(st);
+    const step2Active = st === 'confirmed' || st === 'preparing';
+    const step3Done = st === 'completed';
+    const step3Active = isPickup ? (st === 'ready') : (st === 'out_for_delivery' || st === 'ready');
+    const step4Done = st === 'completed';
+
+    const s1Cls = 'done';
+    const s2Cls = step2Done ? 'done' : (step2Active ? 'active' : '');
+    const s3Cls = step3Done ? 'done' : (step3Active ? 'active' : '');
+    const s4Cls = step4Done ? 'done' : '';
+
+    const step3Label = isPickup ? 'Ready at Store' : 'Out for Delivery';
+    const step4Label = isPickup ? 'Collected' : 'Delivered';
+
+    return '<div class="od-stepper" aria-label="Order progress meter">'
+      + '<div class="od-step ' + s1Cls + '"><div class="od-step-dot">&#10003;</div><span class="od-step-lbl">Placed</span></div>'
+      + '<div class="od-step ' + s2Cls + '"><div class="od-step-dot">' + (step2Done ? '&#10003;' : '2') + '</div><span class="od-step-lbl">Packing</span></div>'
+      + '<div class="od-step ' + s3Cls + '"><div class="od-step-dot">' + (step3Done ? '&#10003;' : '3') + '</div><span class="od-step-lbl">' + step3Label + '</span></div>'
+      + '<div class="od-step ' + s4Cls + '"><div class="od-step-dot">' + (step4Done ? '&#10003;' : '4') + '</div><span class="od-step-lbl">' + step4Label + '</span></div>'
+      + '</div>';
+  }
   function cloudOrderCardHTML(o){
     const dt = o.createdAtMs ? new Date(o.createdAtMs).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Recent';
     const st = String(o.status || 'pending');
     const lines = Array.isArray(o.itemLines) ? o.itemLines : [];
+    const isPickup = o.deliveryMode === 'pickup';
     const billParts = [];
     if (o.billAmount > 0) billParts.push('<span>Bill: <b>&#8377;' + Number(o.billAmount).toLocaleString('en-IN') + '</b> (' + (o.paymentStatus === 'paid' ? 'Paid' : 'Unpaid') + ')</span>');
-    if (o.cashbackEarned > 0) billParts.push('<span>Cashback earned: <b>+&#8377;' + Number(o.cashbackEarned).toLocaleString('en-IN') + '</b></span>');
+    if (o.cashbackEarned > 0) billParts.push('<span>Cashback: <b>+&#8377;' + Number(o.cashbackEarned).toLocaleString('en-IN') + '</b></span>');
     if (o.cashbackRedeemed > 0) billParts.push('<span>Redeemed: <b>-&#8377;' + Number(o.cashbackRedeemed).toLocaleString('en-IN') + '</b></span>');
-    if (o.rxFileName) billParts.push('<span>Rx/Photo: <b>' + escapeHTML(o.rxFileName) + '</b></span>');
-    return '<div class="od-card"><div class="od-top"><span class="od-date">' + dt + '</span><span class="od-no">#' + escapeHTML(o.orderNumber || o.orderId || '') + '</span><span class="od-status ' + escapeHTML(st) + '">' + escapeHTML(CLOUD_STATUS_LABELS[st] || st) + '</span></div>'
-      + '<div class="od-n">' + (o.deliveryMode === 'pickup' ? 'Store pickup' : 'Home delivery') + ' &middot; ' + Number(o.itemCount || lines.length || 1) + ' item(s)</div>'
+    if (o.rxFileName) billParts.push('<span>Rx: <b>' + escapeHTML(o.rxFileName) + '</b></span>');
+    return '<div class="od-card">'
+      + '<div class="od-top"><span class="od-date">' + dt + '</span><span class="od-no">#' + escapeHTML(o.orderNumber || o.orderId || '') + '</span><span class="od-status ' + escapeHTML(st) + '">' + escapeHTML(CLOUD_STATUS_LABELS[st] || st) + '</span></div>'
+      + '<div class="od-n">' + (isPickup ? 'Store pickup' : 'Home delivery') + ' &middot; ' + Number(o.itemCount || lines.length || 1) + ' item(s)</div>'
+      + buildOrderStepperHTML(st, isPickup)
+      + (o.ownerNote ? '<div class="od-note-box"><div class="od-note-head"><span class="od-note-dot"></span><span>Pharmacist Live Update</span></div><p class="od-note-msg">' + escapeHTML(o.ownerNote) + '</p></div>' : '')
+      + (o.notes ? '<div class="od-cust-note"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-1px; margin-right:4px;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>' + escapeHTML(o.notes) + '</div>' : '')
       + (billParts.length ? '<div class="od-bill">' + billParts.join('') + '</div>' : '')
-      + (o.ownerNote ? '<p class="freq-note" style="margin:6px 0">' + escapeHTML('Pharmacist note: ' + o.ownerNote) + '</p>' : '')
       + lines.map(l => '<div class="od-it"><span>' + escapeHTML(l) + '</span><span></span></div>').join('')
-      + (st === 'pending' ? '<div class="od-act"><button type="button" class="le-rm" onclick="cancelCloudOrder(\'' + escapeHTML(o.orderId) + '\')">Cancel pending order</button></div>' : '')
+      + '<div class="od-act">'
+      + (st === 'pending' ? '<button type="button" class="le-rm" onclick="cancelCloudOrder(\'' + escapeHTML(o.orderId) + '\')">Cancel pending order</button>' : '')
+      + '<a class="le-sec" href="https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent('Hi, checking on my medicine order #' + (o.orderNumber || o.orderId) + ' status.') + '" target="_blank" rel="noopener">WhatsApp Shop</a>'
+      + '</div>'
       + '</div>';
   }
   function orderCardHTML(o, i){
@@ -6695,7 +7241,7 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
   function getFulfil(){ try { return window.localStorage.getItem(FUL_KEY) === 'pickup' ? 'pickup' : 'delivery'; } catch (e) { return 'delivery'; } }
   function setFulfil(k){
     try { window.localStorage.setItem(FUL_KEY, k === 'pickup' ? 'pickup' : 'delivery'); } catch (e) {}
-    if (k !== 'pickup' && rxHow === 'store') { rxHow = 'wa'; toast('Home delivery needs the prescription on WhatsApp'); }
+    if (k !== 'pickup' && rxHow === 'store') { rxHow = 'app'; toast('Home delivery needs the prescription photo uploaded in app.'); }
     paintFulfil(); cartHint(); paintRxNote();
   }
   function paintFulfil(){
@@ -6707,8 +7253,12 @@ window.addEventListener('appinstalled', function(){ window.__ip = null; if (wind
     const cp = document.getElementById('cartPage'); if (cp) cp.classList.toggle('pickup', k === 'pickup');
     const fi = document.getElementById('fuInfo');
     if (fi) fi.textContent = (k === 'pickup')
-      ? 'We message you when your order is ready. No minimum order. Pay by UPI or cash at the shop.'
-      : 'Delivery in Amman Koil, Kondithope, Mannadi and Sowcarpet. Free above ₹1,000, else ₹30. Minimum order ₹500. Pay by UPI or cash.';
+      ? 'We notify you in the app and on WhatsApp when your medicines are packed and ready. Counter pickup is always FREE.'
+      : 'Doorstep delivery within 1.5 km of Seven Wells. Standard delivery fee: ₹10. Pay by UPI or cash.';
+    const slotBox = document.getElementById('cartSlotBox');
+    if (slotBox) slotBox.style.display = (k === 'pickup') ? 'none' : '';
+    const slotEl = document.getElementById('deliverySlot');
+    if (slotEl) slotEl.value = getOrderSlot();
   }
   function lastReq(lo){
     try {
